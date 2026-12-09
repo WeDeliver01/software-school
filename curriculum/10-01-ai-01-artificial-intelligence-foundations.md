@@ -73,15 +73,49 @@ Students should be able to:
 
 #### Narration script
 
-Artificial intelligence is a broad term for computer systems that perform tasks we usually associate with human intelligence: recognising images, understanding language, making predictions or generating content.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Most AI you use every day is narrow. A spam filter is very good at one task, deciding whether an email is spam, and nothing else. No current system has general intelligence in the human sense.
+*On screen: the module title, then four everyday products appear one by one: an inbox, a photo gallery, a map with an arrival time and a chat window.*
 
-Machine learning is the part of AI where systems learn patterns from data instead of following rules a programmer wrote by hand. Deep learning is a part of machine learning that uses large neural networks. Generative AI uses deep learning to produce new content, such as text, images or code.
+Welcome to the first lesson of the AI Engineering programme. Before we write any code, we need a shared, precise idea of what artificial intelligence actually is, because the term is used loosely everywhere you look.
 
-You can picture these as nested circles: AI on the outside, machine learning inside it, deep learning inside that, and generative AI inside deep learning.
+Here is a practical definition. Artificial intelligence is a broad name for computer systems that perform tasks we usually associate with human intelligence. Recognising what is in a photo. Understanding a sentence. Predicting what will happen next month. Writing a paragraph of text. When a computer does one of those things well enough to be useful, we tend to call it AI.
 
-As an AI engineer, you will hear bold claims about what AI can do. Your job is to ask precise questions. What exactly is the input? What exactly is the output? How do we know it is correct? Those three questions separate engineering from marketing.
+Notice what that definition does not say. It does not say the computer thinks, understands or feels anything. It says the system performs a task. That is the engineering view, and it is the one we will use throughout this programme.
+
+Almost all the AI you use every day is narrow. Your email spam filter is very good at one job: deciding whether a message is spam. Ask it to translate a sentence or recommend a film and it has nothing to offer. No system that exists today has general intelligence in the human sense, the ability to learn and reason across any domain the way a person can. When you read headlines that suggest otherwise, keep this distinction in mind.
+
+*On screen: four nested circles labelled AI, machine learning, deep learning and generative AI.*
+
+Now let us separate four terms that people mix up constantly. Picture four circles, one inside the other.
+
+The outer circle is artificial intelligence, the whole field. Inside it sits machine learning. Machine learning is the part of AI where a system learns patterns from data instead of following rules that a programmer wrote by hand. Instead of writing "if the email contains these words, mark it as spam", you show the system thousands of labelled emails and it works out the pattern itself.
+
+Inside machine learning sits deep learning. Deep learning uses large neural networks with many layers. It is the approach behind modern image recognition, speech recognition and translation.
+
+And inside deep learning sits generative AI. Generative AI uses deep learning models to produce new content: text, images, audio or code. The chat assistants you have probably used are generative AI.
+
+So every generative AI system is a deep learning system, every deep learning system is machine learning, and all of it is AI. But plenty of AI is not machine learning at all, and plenty of machine learning is not deep learning.
+
+*On screen: a table with columns Product, Input, Output and Kind of AI, filled in row by row.*
+
+Let us make this concrete with four products. For each one, I want you to ask what goes in, what comes out and what kind of AI is involved.
+
+First, an email spam filter. The input is the email text and its metadata, such as the sender and the links inside it. The output is a single decision: spam or not spam. This is usually classical machine learning.
+
+Second, the search in your phone's photo gallery. You type "beach" and it finds your beach photos, even though you never labelled them. The input is images, the output is the matching photos, and the technique is deep learning.
+
+Third, the arrival time on a navigation app. The input is your location, current traffic and historical journey data. The output is a number of minutes. That is machine learning, specifically regression, which means predicting a number.
+
+Fourth, a chat assistant. The input is a text prompt, the output is generated text, and the technique is generative AI.
+
+*On screen: three questions in large type. What exactly is the input? What exactly is the output? How do we know it is correct?*
+
+As an AI engineer you will hear bold claims, from vendors, from colleagues and sometimes from your own excitement. Your job is to ask precise questions. What exactly is the input? What exactly is the output? How do we know it is correct?
+
+If someone says their product "uses AI to understand your customers", those three questions turn a vague promise into something you can test. Often the honest answer is less impressive than the marketing, and sometimes it is more useful than you expected. Either way, you now know what you are dealing with.
+
+In your exercise, you will pick five products you use and fill in the same table. Be specific. That habit of precision is the first skill of this programme.
 
 #### Visual direction
 
@@ -134,17 +168,45 @@ Students should be able to:
 
 #### Narration script
 
-The field of AI was named at a workshop at Dartmouth College in 1956. Early researchers were optimistic that human-level intelligence was a few decades away.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Early systems used symbolic reasoning: humans wrote rules, and the computer applied them. In the 1980s, expert systems captured specialist knowledge as thousands of if-then rules. They worked in narrow domains but were expensive to build and broke when they met situations their rules did not cover.
+*On screen: a timeline from 1956 to today, with markers that light up as each era is mentioned.*
 
-Twice, expectations ran far ahead of results, and funding collapsed. These periods are called AI winters.
+In this lesson we take a short tour through the history of artificial intelligence. We are not doing this for trivia. We are doing it because the history teaches a practical lesson about how to judge claims, and that lesson will save you from expensive mistakes.
 
-Progress accelerated after 2012, when a deep neural network won an image recognition competition by a large margin. Three things had come together: large labelled datasets, powerful graphics processors and better training techniques.
+The field got its name in 1956, at a summer workshop at Dartmouth College in the United States. The researchers there were extremely optimistic. Several of them believed that machines with human-level intelligence were only a few decades away. They were wrong by a wide margin, and understanding why is useful.
 
-In 2017, researchers introduced the transformer architecture. It made it practical to train very large language models, which led to the generative AI tools of today.
+*On screen: a flowchart of if-then rules for a loan decision.*
 
-The lesson for engineers is that capability is real, but so is hype. Judge systems by evidence.
+The early approach was symbolic reasoning. Humans wrote down rules and facts, and the computer applied logic to them. In the 1980s, this approach produced expert systems. An expert system captured the knowledge of a specialist, such as a doctor or a geologist, as thousands of if-then rules.
+
+Expert systems genuinely worked in narrow domains, and some companies used them profitably. But they had two serious problems. They were expensive to build, because every rule had to be extracted from an expert and written by hand. And they were brittle. When they met a situation their rules did not cover, they did not degrade gracefully. They simply gave a wrong answer or no answer at all.
+
+*On screen: the Python demonstration from this lesson, a small loan decision function.*
+
+Let me show you that brittleness with a tiny example. Here is a rule-based loan decision written in Python. If the applicant's income is above a threshold and they have no defaults, approve. If they have a default, decline. It looks reasonable.
+
+Now I feed it a case nobody anticipated: a self-employed applicant whose income is irregular and recorded as zero for the month. The rules decline them, even though their annual income is excellent. Nobody wrote a rule for that situation, so the system had nothing sensible to do. Real expert systems failed in exactly this way, just with thousands of rules instead of three.
+
+*On screen: two dips on the timeline, labelled AI winter.*
+
+Twice in the history of the field, expectations ran far ahead of results. Governments and companies had been promised human-level machines, and when the promises were not kept, funding collapsed. These periods are called AI winters. Research continued, but slowly, and the word "AI" became something researchers avoided putting on grant applications.
+
+*On screen: three icons for large labelled datasets, graphics processors and better training methods, joining together at 2012.*
+
+Then things changed. In 2012, a deep neural network won a major image recognition competition by a large margin over every other approach. That moment is often treated as the start of the modern era.
+
+It happened because three things came together at once. First, large labelled datasets, such as millions of images tagged with what they contain. Second, graphics processors, originally built for video games, turned out to be very good at the arithmetic neural networks need. Third, researchers had found better training techniques that made deep networks practical. Each of these existed in some form before. Together they changed what was possible.
+
+In 2017, researchers published the transformer architecture. Transformers made it practical to train very large language models on huge amounts of text, and they led directly to the generative AI tools you use today. You will study transformers properly in AI 04 and AI 05.
+
+*On screen: the words "capability is real" and "so is hype" side by side.*
+
+So what is the lesson for an engineer? It is this: capability is real, and so is hype. Both have been true at every stage of this history. The researchers in 1956 were brilliant, and they were still wrong about timing. Expert systems were useful, and they were still oversold.
+
+Today's models are far more capable than anything that came before, and the same pattern applies. Some claims you hear will be accurate. Some will be wildly optimistic. You will not be able to tell which is which by how confident the speaker sounds.
+
+The only reliable approach is to judge systems by evidence. What did it do on real inputs? How often was it right? Where did it fail? Throughout this programme you will learn to collect that evidence yourself, and that skill matters more than any particular technique, because techniques change and the need for evidence does not.
 
 #### Visual direction
 
@@ -204,17 +266,55 @@ Students should be able to:
 
 #### Narration script
 
-Not every problem needs machine learning, and not every AI problem needs a large language model.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Rule-based systems are best when the rules are known, stable and must be followed exactly. VAT calculation is a rule. You should never let a model guess it.
+*On screen: three columns headed Rules, Predictive machine learning and Generative AI.*
 
-Predictive machine learning is best when there is historical data and a pattern too complex to write by hand, such as predicting which customers are likely to cancel.
+One of the most valuable things you can do as an AI engineer is to choose the right kind of system for a problem. That includes recognising when a problem does not need AI at all. In this lesson you will learn to make that choice deliberately.
 
-Generative AI is best when the output is open-ended content: drafting an email, summarising a document or answering a question in natural language.
+Let us start with a statement that may surprise you at the beginning of an AI course. Not every problem needs machine learning, and not every AI problem needs a large language model. Using a more complex tool than necessary costs money, adds failure modes and makes the system harder to explain.
 
-A good engineer often combines them. A support system might use rules to route urgent tickets, a classifier to tag topics and a language model to draft replies, with a human approving each reply.
+*On screen: a VAT calculation shown as a single line of code.*
 
-Choosing the simplest approach that meets the need saves cost, improves reliability and makes the system easier to explain.
+The first family is rule-based systems. A rule-based system follows logic that a person wrote explicitly. These are the right choice when the rules are known, stable and must be followed exactly.
+
+Value-added tax is a perfect example. The rate is defined by law. The calculation is exact. You should never let a model estimate it, because a model that is right ninety-nine times out of a hundred is wrong on the hundredth invoice, and that invoice is a legal problem. Payroll tax, discount rules and eligibility criteria written into a contract all belong here.
+
+*On screen: a chart of customers with a highlighted group labelled likely to cancel.*
+
+The second family is predictive machine learning. This is the right choice when you have historical data and a pattern that is too complex to write by hand.
+
+Consider predicting which customers are likely to cancel a subscription. Nobody can write a precise rule for that. It depends on usage, complaints, payment history, contract length and dozens of other signals interacting in complicated ways. But if you have records of past customers and whether they cancelled, a model can learn the pattern and give each current customer a risk score. Fraud detection, demand forecasting and pricing estimates are similar.
+
+*On screen: a draft email being written in a chat window.*
+
+The third family is generative AI. This is the right choice when the output is open-ended content. Drafting a reply to a customer. Summarising a long document. Answering a question in natural language. Turning rough notes into a tidy report. There is no single correct output, and the value is in producing something useful and fluent.
+
+*On screen: a support ticket flowing through three boxes: a rule, a classifier and a language model, then a human approval step.*
+
+Real systems often combine these. Imagine a support system for an online shop. A simple rule routes any ticket marked urgent, or any ticket mentioning a payment failure, straight to a senior agent. A trained classifier tags the remaining tickets by topic: delivery, returns, product questions. A language model drafts a reply using the shop's policies. And a human agent reads the draft and approves or edits it before it is sent.
+
+Each component does the job it is best at. The rule is cheap and predictable. The classifier is fast and measurable. The language model handles the open-ended writing. The human provides judgement and accountability.
+
+*On screen: five problems listed, each with a blank space for the chosen approach.*
+
+Let us practise with five problems. Pause the video after each one and decide before I give my answer.
+
+Calculating payroll tax. That is rules. The law defines it exactly.
+
+Detecting fraudulent card transactions. That is predictive machine learning. The patterns are complex and change over time, and there is plenty of historical data with known outcomes. Rules may still be used alongside the model, for example to block transactions from sanctioned countries.
+
+Summarising meeting notes. That is generative AI. The output is open-ended text.
+
+Routing emails marked urgent. That is rules. If the email has an urgent flag, route it. No model is needed.
+
+Forecasting next month's stock needs. That is predictive machine learning, specifically regression, using past sales, seasonality and promotions.
+
+*On screen: the phrase "the simplest approach that meets the need".*
+
+Here is the principle to take away: choose the simplest approach that meets the need. Simple systems cost less to run. They fail in fewer ways. They are easier to test. And they are easier to explain to a manager, a customer or a regulator.
+
+In your module project, a recommendation that a problem should be solved with rules instead of AI can earn full marks, as long as you justify it well. Good judgement is the skill being assessed, not enthusiasm for the newest tool.
 
 #### Visual direction
 
@@ -262,15 +362,49 @@ Students should be able to:
 
 #### Narration script
 
-Machine learning finds a relationship between inputs and outputs from examples.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-The inputs are called features. For house prices, features might be floor area, number of bedrooms and suburb. The output we want to predict is called the label, here the price.
+*On screen: a table of houses with columns for floor area, bedrooms, suburb and price.*
 
-During training, the algorithm adjusts a model so that its predictions on the training examples are as close as possible to the real labels. Once trained, the model makes predictions for new examples it has never seen.
+In this lesson we look at how a machine actually learns from data. You will learn four words that appear in almost every machine learning conversation: features, labels, training and prediction. You will also learn why we always hold some data back, and what it means when a model overfits.
 
-We always keep some data aside as a test set. If we only measured performance on the data the model learned from, we would be marking a student's exam using the questions they had memorised.
+At its core, machine learning finds a relationship between inputs and outputs from examples. Instead of you writing the rule, the algorithm works out an approximation of the rule by looking at many cases where the answer is known.
 
-A model that memorises the training data instead of learning the general pattern is overfitting. It looks excellent in training and performs poorly on new data. Detecting and preventing overfitting is a core skill you will develop in AI 03.
+The inputs are called features. If we want to predict house prices, the features might be floor area, number of bedrooms and the suburb. The output we want to predict is called the label. Here, the label is the price.
+
+*On screen: a scatter plot of floor area against price, with a straight line being adjusted until it fits.*
+
+During training, the algorithm starts with a model that makes poor guesses. It compares its predictions with the real labels in the training examples, measures how wrong it is and adjusts the model to reduce that error. It repeats this until the predictions on the training examples are as close as possible to the true prices.
+
+Once trained, the model can make predictions for new examples it has never seen. You give it the floor area, bedrooms and suburb of a house that is about to go on the market, and it gives you an estimated price. That step is called prediction, or inference.
+
+*On screen: the dataset split into two blocks, labelled training set and test set.*
+
+Now here is a rule you must never break. We always keep some data aside as a test set, and the model never learns from it.
+
+Why? Think about how you would assess a student. If you gave them the exam questions to study in advance, and then marked them on those exact questions, a perfect score would tell you nothing. They might understand the subject, or they might simply have memorised the answers. To know whether they really learned, you test them on questions they have not seen.
+
+Models are the same. If we only measured performance on the data the model trained on, we would be marking a student's exam using the questions they had memorised. The test set gives us an honest estimate of how the model will perform on new data in the real world.
+
+*On screen: two curves, one fitting the training points smoothly and one wiggling through every point exactly.*
+
+A model that memorises the training data instead of learning the general pattern is overfitting. Picture a curve that bends and twists to pass through every single training point exactly, including the noise and the odd cases. On the training data it looks perfect. On new data it makes wild predictions, because it learned the noise as if it were the pattern.
+
+The warning sign of overfitting is a big gap between the training score and the test score. Excellent on training, poor on test.
+
+*On screen: the scikit-learn code from this lesson's demonstration, with the two scores highlighted.*
+
+Let us see this in code. We have a small dataset of houses. We use scikit-learn's train test split function to hold back a portion of the rows as the test set. Then we create a linear regression model and call fit on the training features and training labels. That is training.
+
+Next we call score on the training data and on the test data. The score for regression is called R squared, where one is perfect and zero means the model is no better than always guessing the average price. Look at the two numbers. They are close to each other, which tells us the model has learned a general pattern rather than memorising.
+
+Finally, we call predict on a new house and get an estimated price. That is the whole workflow in a few lines: split, fit, score, predict. You will use this pattern hundreds of times.
+
+*On screen: the words features, label, training, test set and overfitting, each with a one-line definition.*
+
+Let us recap. Features are the inputs. The label is what we want to predict. Training adjusts the model to fit the training examples. The test set is held back to give an honest measure. And overfitting is memorising instead of learning, which shows up as a gap between training and test performance.
+
+In AI 03 you will learn several techniques to detect and prevent overfitting, including cross-validation and regularisation. For now, make one habit automatic: every time you see a model's score, ask which data it was measured on.
 
 #### Visual direction
 
@@ -335,15 +469,49 @@ Students should be able to:
 
 #### Narration script
 
-Machine learning methods fall into three broad families.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Supervised learning uses labelled examples. If the label is a category, such as spam or not spam, the task is classification. If the label is a number, such as a price, the task is regression.
+*On screen: three panels titled Supervised, Unsupervised and Reinforcement.*
 
-Unsupervised learning has no labels. The algorithm looks for structure on its own, for example grouping customers with similar buying habits. This is called clustering.
+Machine learning methods fall into three broad families, and knowing which family a problem belongs to tells you what data you need and what kind of result to expect. In this lesson we cover all three, plus a fourth practical category that has become very important for AI engineers.
 
-Reinforcement learning trains an agent by trial and error. The agent takes actions, receives rewards or penalties and learns a strategy that earns the most reward over time. It is used in robotics and games, and it is also part of how language models are tuned to follow instructions helpfully.
+*On screen: a stack of emails, each with a tag saying spam or not spam.*
 
-In most business applications you will build, supervised learning is the starting point, and large language models add a fourth, practical category: using a pre-trained model for a task through instructions, with little or no training of your own.
+The first family is supervised learning. In supervised learning, every training example comes with the correct answer, the label. The model learns to map inputs to those labels.
+
+Supervised learning has two main types, and the difference depends on what the label is. If the label is a category, the task is classification. Spam or not spam. Approved or declined. Which of five product categories a support ticket belongs to. If the label is a number, the task is regression. A house price. The number of units we will sell next week. The minutes until a delivery arrives.
+
+A simple test: if you can list all the possible answers, it is classification. If the answer could be any number in a range, it is regression.
+
+*On screen: a scatter of dots representing customers, which separates into coloured groups.*
+
+The second family is unsupervised learning. Here there are no labels at all. The algorithm looks for structure in the data on its own.
+
+The most common example is clustering. Imagine a retailer with thousands of customers. Nobody has labelled them, but the retailer suspects there are different types. Clustering groups customers with similar behaviour, for example frequent small purchases versus rare large ones. The algorithm does not know what the groups mean. A person looks at the groups afterwards and gives them useful names, such as "loyal regulars" or "occasional big spenders".
+
+*On screen: a simple game where an agent moves on a grid, collecting rewards and avoiding penalties.*
+
+The third family is reinforcement learning. Here, an agent learns by trial and error. It takes actions in an environment, receives rewards or penalties and gradually learns a strategy that earns the most reward over time.
+
+Reinforcement learning is used in robotics, in game-playing systems and in some control problems. It is also part of how language models are tuned to follow instructions helpfully. After pre-training, a model's responses are rated, and those ratings act as a reward signal that shapes its behaviour.
+
+*On screen: a fourth panel appears, titled Using a pre-trained model.*
+
+In most business applications you build, supervised learning is the starting point. But large language models have added a fourth, very practical category. Instead of collecting data and training your own model, you use a model that someone else has already trained, and you tell it what to do with instructions.
+
+For example, to classify support tickets, you could train a classifier on thousands of labelled tickets. Or you could send each ticket to a language model with a clear instruction listing the categories, and get a good result with no training at all. Often the best approach is to start with the instruction-based method, measure it, and only train your own model if you need lower cost, higher speed or better accuracy on your specific data. You will learn to make that trade-off in AI 06.
+
+*On screen: the clustering code from this lesson's demonstration, followed by the plot of customer groups.*
+
+Let us finish with a demonstration of unsupervised learning. We have a small customer dataset with two columns: annual spend and visit frequency. There are no labels.
+
+We use scikit-learn's KMeans with three clusters. We call fit, and the algorithm assigns each customer to one of three groups by finding three centre points and placing each customer with its nearest centre. Then we plot the customers coloured by their cluster.
+
+Look at the result. One group visits often but spends modestly. Another visits rarely and spends a lot. A third does neither. The algorithm did not know any of that. It simply found the structure. Interpreting it, and deciding what the business should do about it, is still your job.
+
+*On screen: the business examples listed under each family.*
+
+To check your understanding, give one business example of each family. Supervised classification: deciding whether an insurance claim needs review. Supervised regression: predicting monthly electricity usage. Unsupervised: grouping products that are often bought together. Reinforcement: a warehouse robot learning efficient routes. And using a pre-trained model: drafting product descriptions from a list of features.
 
 #### Visual direction
 
@@ -400,15 +568,53 @@ Students should be able to:
 
 #### Narration script
 
-Every AI system is limited by its data. A model trained on poor data will make poor predictions, however advanced the algorithm.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Structured data lives in tables with defined columns, like a sales database. Unstructured data includes text, images and audio. Semi-structured data, such as JSON, has some structure but flexible fields.
+*On screen: a polished machine learning model shown as a machine, fed by a pipe of dirty, broken data.*
 
-Common quality problems include missing values, duplicates, inconsistent formats, outliers and labels that are simply wrong.
+Every AI system is limited by its data. You can use the most advanced algorithm available, but if you train it on poor data it will make poor predictions. In this lesson you will learn to recognise the types of data you will work with and the quality problems that appear in almost every real dataset.
 
-Data can also be unrepresentative. If a loan model is trained mostly on applicants from one region, it may perform badly or unfairly for others.
+*On screen: three examples side by side: a sales table, a paragraph of customer feedback with a photo, and a block of JSON.*
 
-Professional teams spend a large share of their time understanding and preparing data. That work is not a distraction from AI engineering. It is AI engineering.
+Let us start with the three broad types of data.
+
+Structured data lives in tables with defined columns. A sales database is structured: every row is a sale, and every sale has a date, a product, a quantity and a price. Structured data is the easiest to work with in classical machine learning.
+
+Unstructured data has no fixed format. Text documents, emails, images, audio recordings and video are all unstructured. Most of the information in an organisation is unstructured, and much of modern AI, especially deep learning and language models, exists to make use of it.
+
+Semi-structured data sits in between. JSON, which you met in the software programme, is a good example. It has structure, with keys and values, but the fields can vary from one record to the next. An order from a web shop might have a gift message field, while another order does not.
+
+*On screen: a messy table with problems highlighted one at a time.*
+
+Now let us look at the problems you will find. I want you to learn to spot these by inspection before you write any code.
+
+Missing values. A customer's age is blank, or a sale has no region. You will need to decide whether to drop those rows, fill in a sensible value or keep them and mark them as missing.
+
+Duplicates. The same order appears twice because a system retried an upload. If you do not remove duplicates, your totals and your model will both be wrong.
+
+Inconsistent formats. One row says "Gauteng", another says "GP" and a third says "gauteng " with a trailing space. Dates appear as 2026-03-01 in one file and 01/03/2026 in another. Prices are stored as text, such as "R1,200", instead of numbers.
+
+Outliers. A sale with a quantity of ten thousand, when every other sale is under fifty. It might be a genuine bulk order, or it might be a typing mistake. You need to investigate rather than guess.
+
+Wrong labels. In a dataset of support tickets labelled by topic, some were labelled carelessly. If a fifth of your labels are wrong, your model will learn the mistakes.
+
+*On screen: a map with most data points clustered in one region and very few elsewhere.*
+
+There is a subtler problem too: data can be unrepresentative. Suppose a loan model is trained mostly on applicants from one region or one income group. It may perform badly, or unfairly, for everyone else, because it has barely seen them. Nothing in the data looks broken. Every row is accurate. The problem is who is missing.
+
+This matters ethically and commercially. A model that works well for some customers and badly for others will produce unfair outcomes, and those customers will notice. You will return to this when we cover bias in lesson 15.
+
+*On screen: the demonstration dataset opened in a spreadsheet view, with a list of problems being written beside it.*
+
+For this lesson's demonstration, I open a deliberately messy sales file. Before writing any cleaning code, I scroll through it and list every problem I can see. Region names spelled three different ways. Two identical rows near the top. Prices with currency symbols and commas. A date in the future. A negative quantity. A blank product name.
+
+That list is valuable. It becomes your cleaning plan, and later your test cases, because every problem you fix should be checked by code so it cannot quietly return.
+
+*On screen: the sentence "That work is not a distraction from AI engineering. It is AI engineering."*
+
+Here is the most important point of the lesson. Professional teams spend a large share of their time understanding and preparing data. Beginners sometimes see this as boring groundwork before the real work starts. It is not. Understanding your data is how you discover what is possible, what will go wrong and whether the problem is worth solving at all.
+
+That work is not a distraction from AI engineering. It is AI engineering. In the next few lessons you will set up your tools and learn the Python libraries that make this work fast and repeatable.
 
 #### Visual direction
 
@@ -456,13 +662,51 @@ Students should be able to:
 
 #### Narration script
 
-AI projects depend on many libraries, and versions matter. Each project should have its own environment.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-We use uv to create the project and manage dependencies, because it is fast and records exact versions in a lock file. Plain venv and pip also work.
+*On screen: a terminal window and a project folder tree side by side.*
 
-Jupyter notebooks are ideal for exploration: you run code in cells and see tables and charts immediately. Production code, however, belongs in Python modules with tests. A common professional pattern is to explore in a notebook, then move stable code into modules.
+In this lesson you set up a proper Python environment for AI work. This is practical, and it will save you hours of frustration later. Follow along on your own machine and pause whenever you need to.
 
-Later in this module you will use an API key to call a language model. A key is like a password that can spend money. It must never be written in code or committed to Git. Store it in an environment variable or a .env file that Git ignores.
+AI projects depend on many libraries: NumPy, Pandas, scikit-learn, plotting tools and SDKs for calling models. Each of these has versions, and versions matter. A notebook that runs perfectly today can break next month because a library changed. The solution is to give every project its own isolated environment with recorded versions.
+
+*On screen: the uv commands from this lesson typed into the terminal one at a time.*
+
+We use a tool called uv to create projects and manage dependencies. It is fast, and it records the exact version of every library in a lock file, so you and anyone else can recreate the same environment later. If you prefer plain venv and pip, they also work, and the lesson notes show the equivalent commands.
+
+First, create a new project with uv init, followed by the project name. Move into the new folder. You will see a pyproject file, which lists your project's dependencies, and a few starter files.
+
+Next, add the libraries you need with uv add. For this module that is numpy, pandas, matplotlib, scikit-learn, jupyter and the anthropic SDK. uv installs them into an environment inside the project folder and writes the exact versions to the lock file.
+
+*On screen: the lock file opened briefly, then closed.*
+
+You do not need to read the lock file, but you must commit it to Git. It is what makes your project reproducible. When a teammate clones your repository and runs uv sync, they get exactly the same versions you have.
+
+*On screen: a Jupyter notebook opening in the browser, with a cell running and a table appearing below it.*
+
+Now start Jupyter with uv run jupyter lab. A notebook opens in your browser. A notebook is made of cells. You type code into a cell, run it and see the result immediately underneath: a number, a table or a chart. This makes notebooks ideal for exploration, when you are trying to understand a dataset or test an idea.
+
+But notebooks have weaknesses. Cells can be run out of order, so the notebook's state may not match what you see on the page. They are hard to test and awkward to review in Git. So here is the professional pattern: explore in a notebook, and once some code is stable, move it into a Python module with tests. The notebook then imports from that module. You will see this pattern throughout the programme.
+
+*On screen: a red warning box with the words "A key is like a password that can spend money."*
+
+Later in this module you will call a language model through an API. To do that you need an API key. I want to be very clear about this: an API key is like a password that can spend money. Anyone who has your key can run requests on your account, and you pay for them.
+
+So a key must never be written in your code and must never be committed to Git. Keys pushed to public repositories are found by automated scanners within minutes. This is not a rare event.
+
+*On screen: a .env file being created, followed by the .gitignore file with .env added to it.*
+
+Instead, store the key in an environment variable. The simplest approach on your own machine is a file named .env in your project folder, containing one line: the variable name, ANTHROPIC_API_KEY, an equals sign and your key. Then add .env to your .gitignore file so Git never tracks it.
+
+Check that it worked: run git status and make sure .env does not appear in the list of files to commit. If it does, stop and fix your .gitignore before doing anything else.
+
+The SDK reads the key from the environment automatically, so your code never contains it. When you deploy an application later, you set the same environment variable in your hosting platform's settings instead of using a file.
+
+*On screen: a checklist: project created, libraries added, lock file committed, notebook running, .env ignored.*
+
+Before moving on, check each item on this list. Your project exists. Your libraries are installed. Your lock file is committed. Jupyter runs and you can execute a cell. And your .env file exists and is ignored by Git.
+
+If any step failed, the troubleshooting section of the lesson notes covers the common problems, such as the uv command not being found after installation. Get this working now, because every lesson from here on assumes it.
 
 #### Visual direction
 
@@ -520,13 +764,49 @@ Students should be able to:
 
 #### Narration script
 
-Almost every AI library is built on NumPy. Images, embeddings and model weights are all arrays of numbers.
+*Full lecture script, about 4 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-A NumPy array stores numbers of one type in a compact block of memory. Operations apply to the whole array at once. This is called vectorisation, and it is far faster than a Python loop.
+*On screen: an image broken into a grid of pixel numbers, then a list of numbers labelled embedding, then a grid labelled model weights.*
 
-Every array has a shape. A list of five prices has shape (5,). A table of 100 customers with 3 features has shape (100, 3). Many bugs in AI code are shape mismatches, so checking shape is a habit you should build now.
+Almost every AI library is built on NumPy. Images, text embeddings and the weights inside a neural network are all, underneath, arrays of numbers. If you are comfortable with NumPy, a great deal of AI code becomes much easier to read and debug.
 
-Broadcasting lets NumPy combine arrays of different shapes in sensible ways, such as adding VAT to every price in one line.
+*On screen: a Python list and a NumPy array side by side, with the array shown as a compact block of memory.*
+
+A NumPy array stores numbers of one type, packed together in a compact block of memory. That is different from a Python list, which can hold anything and stores each item separately. Because the array is compact and uniform, NumPy can run operations on the whole array at once using fast compiled code.
+
+This is called vectorisation. Instead of writing a loop that visits each number, you write one expression that applies to all of them. It is shorter to read and often a hundred times faster.
+
+*On screen: the first part of the demonstration code, creating an array of prices and printing its shape.*
+
+Let us look at the code. We import numpy as np, which is the universal convention. We create an array of five prices with np.array. Now we print the array's shape. It is a tuple containing one number: five. That means one dimension with five elements.
+
+Next we create a table of customers: three customers, each with three features, such as age, annual spend and number of visits. Its shape is three by three. If we had a hundred customers, the shape would be one hundred by three.
+
+*On screen: the word shape in large type, with three example shapes underneath.*
+
+I want you to build a habit right now. Whenever something goes wrong in AI code, print the shape. A large share of bugs in machine learning are shape mismatches: you passed a single row when the function expected a table, or a table with the columns and rows swapped. Checking shape takes one second and finds the problem immediately.
+
+*On screen: indexing and slicing examples, with the selected elements highlighted in the array.*
+
+Now indexing and slicing. Square brackets select elements. Prices with zero in brackets gives the first price. Prices with a slice, one colon three, gives the second and third prices. Remember that the end of a slice is not included.
+
+For a two-dimensional table, you give a row and a column separated by a comma. The first row, all columns. All rows, the second column. That second pattern, a colon followed by a column number, is how you pull a single feature out of a dataset, and you will use it constantly.
+
+*On screen: a boolean mask applied to the prices array, keeping only the values above a threshold.*
+
+You can also select with a condition. Write prices greater than one hundred, and NumPy gives you an array of true and false values, one for each price. Use that inside the brackets, and you get only the prices above one hundred. This is called boolean masking, and it is how you filter data without a loop.
+
+*On screen: a VAT multiplication applied to every price at once, with arrows showing the single number stretching across the array.*
+
+Finally, broadcasting. Broadcasting lets NumPy combine arrays of different shapes in sensible ways. The simplest case is multiplying an array by a single number. Prices multiplied by 1.15 adds fifteen per cent VAT to every price in one line. The single number is stretched across the whole array.
+
+It works for more complex shapes too. If you have a table of customers and an array containing the average of each column, subtracting one from the other subtracts each column's average from every value in that column. That is the first step of standardising data, which you will do often in AI 03.
+
+*On screen: a timing comparison between a Python loop and the vectorised version, showing the large difference.*
+
+To show you why this matters, the demonstration times two versions of the same calculation on a million numbers: one with a Python loop and one vectorised. The vectorised version is dramatically faster. When you work with real datasets, that difference is the gap between waiting a fraction of a second and waiting a minute.
+
+In the exercise you will practise creating arrays, checking shapes, filtering with masks and using broadcasting. Remember the habit: when in doubt, print the shape.
 
 #### Visual direction
 
@@ -586,13 +866,55 @@ Students should be able to:
 
 #### Narration script
 
-Pandas provides the DataFrame, a table with labelled columns, built on NumPy.
+*Full lecture script, about 4 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-The first steps with any dataset are always the same: load it, look at the first rows, check column types and count missing values. head, info and describe answer most of those questions.
+*On screen: a DataFrame displayed as a table with labelled columns and a numbered index.*
 
-Cleaning follows. Remove exact duplicates. Convert text such as "R1,200" into numbers. Decide what to do with missing values: drop the rows, fill them with a sensible value or flag them. That decision depends on the problem, and you should record why you made it.
+Pandas is the library you will use most for working with tabular data. It provides the DataFrame: a table with labelled columns, built on top of NumPy. In this lesson you will load, inspect, clean and summarise a real-looking sales dataset.
 
-Finally, groupby lets you summarise: sales by region, average order value by month, customer count by segment.
+*On screen: the first lines of the demonstration code, reading a CSV file and calling head.*
+
+The first steps with any dataset are always the same, so make them a routine.
+
+Load it. Read the CSV file into a DataFrame with pd.read_csv.
+
+Look at it. Call head to see the first five rows. Do the columns make sense? Do the values look like what you expected?
+
+Check the types. Call info. This shows every column, its data type and how many non-missing values it has. Here is our first discovery: the price column has the type object, which means Pandas is treating it as text. That is because some prices are written as "R1,200", with a currency symbol and a comma.
+
+Summarise. Call describe for numeric columns. You get the count, mean, minimum, maximum and quartiles. Look at the minimum quantity: it is negative. That is suspicious, and we note it.
+
+Count missing values. Call isna followed by sum. This gives the number of missing values per column. The region column has several gaps.
+
+*On screen: a list titled Cleaning plan, with each problem from the inspection written as a step.*
+
+Those few commands answer most of the first questions about a dataset. Now we clean.
+
+Remove exact duplicates with drop_duplicates. Print the number of rows before and after, so you know how many were removed.
+
+Convert text prices to numbers. We remove the "R" and the commas using string replacement, then convert the column with pd.to_numeric. Check the type again with info. Now it is a number.
+
+Standardise categories. The region column has "Gauteng", "GP" and "gauteng " with trailing spaces. We strip spaces, convert to a consistent case and map abbreviations to full names.
+
+*On screen: three options for missing values: drop, fill and flag, with an example of each.*
+
+Then decide what to do with missing values. You have three main options. Drop the rows. Fill them with a sensible value, such as the most common region or the median price. Or keep the rows and add a column that flags the value as missing, so later analysis can treat those rows separately.
+
+There is no universally correct choice. It depends on the problem. If only a handful of rows are missing a region and the region matters for your analysis, dropping them may be fine. If a third of the rows are missing it, dropping them would throw away too much data and might bias the result.
+
+What matters is that you make the decision deliberately and record why. Write a short comment or a note in your report: "Dropped 12 rows with missing region, 0.4 per cent of the data, because region is required for the regional analysis." Someone reviewing your work, including you in six months, will need that explanation.
+
+*On screen: a groupby result showing total sales by region, then average order value by month.*
+
+Finally, summarise with groupby. Groupby splits the data into groups, applies a calculation to each group and combines the results.
+
+Group by region and sum the sales to get total sales per region. Group by month and take the mean to get the average order value per month. Group by customer segment and count to see how many customers are in each.
+
+These summaries answer real business questions, and they are often the first useful output of a data project. Before anyone builds a model, someone usually asks: what are our sales by region? You can now answer that in one line.
+
+*On screen: the cleaning steps collected into a single function named clean_sales.*
+
+One last professional habit. Once your cleaning steps work, collect them into a function, such as clean_sales, that takes the raw DataFrame and returns the clean one. Then you can run it again when new data arrives, test it and reuse it in your module project. Cleaning code that only exists as scattered notebook cells is fragile. Cleaning code in a function is an asset.
 
 #### Visual direction
 
@@ -654,13 +976,51 @@ Students should be able to:
 
 #### Narration script
 
-A good chart answers a specific question. Before plotting, say what the question is.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Use a line chart for change over time, a bar chart to compare categories, a histogram to see how values are distributed and a scatter plot to see the relationship between two numbers.
+*On screen: four chart types in a grid: a line chart, a bar chart, a histogram and a scatter plot.*
 
-Visualisation is also a debugging tool. A histogram of ages that has a spike at zero, or a scatter plot with a point far from the rest, often reveals data problems that summary numbers hide.
+A good chart answers a specific question. A poor chart shows data without a point. In this lesson you will learn to choose the right chart for a question, build the four most useful chart types with Matplotlib and use charts to find problems that summary numbers hide.
 
-Label every axis, include units and give each chart a title that states what it shows. A chart that needs explanation has not done its job.
+Here is the first rule: before you plot anything, say what the question is. Not "let us look at the sales data", but "how did monthly sales change over the year?" or "which region sells the most?" The question tells you which chart to use.
+
+*On screen: a line chart of monthly sales, with the question written above it.*
+
+Use a line chart for change over time. Monthly sales, daily website visits, weekly support tickets. The horizontal axis is time, and the line shows the trend. Lines work because our eyes follow them naturally and pick up rises, falls and seasonal patterns.
+
+*On screen: a bar chart comparing total sales across five regions.*
+
+Use a bar chart to compare categories. Sales by region. Tickets by topic. Revenue by product. Each category gets a bar, and the length shows the value. Sort the bars from largest to smallest unless the categories have a natural order, because a sorted bar chart answers "which is biggest?" at a glance.
+
+*On screen: a histogram of order values, showing most orders clustered at lower values with a long tail.*
+
+Use a histogram to see how values are distributed. A histogram splits a numeric column into ranges, called bins, and shows how many values fall in each. A histogram of order values might show that most orders are small, with a long tail of a few very large ones. That shape tells you whether the average is a useful summary, and it often shows you something you did not expect.
+
+*On screen: a scatter plot of advertising spend against sales, with a rising pattern.*
+
+Use a scatter plot to see the relationship between two numbers. Each point is one row. Plot advertising spend against sales, and you can see whether higher spend goes with higher sales. A scatter plot is often the first thing to draw before building a regression model, because it shows whether there is any pattern to learn.
+
+*On screen: a histogram of customer ages with a tall spike at zero.*
+
+Visualisation is also a debugging tool, and this is where many beginners miss its value.
+
+Look at this histogram of customer ages. There is a tall spike at zero. No real customers are zero years old. What happened is that a system filled missing ages with zero. If you had only looked at the average age, you would have seen a slightly low number and moved on. The histogram makes the problem obvious.
+
+*On screen: a scatter plot with one point far away from all the others.*
+
+Here is a scatter plot of order quantity against order value. Most points form a neat band, and one point sits far away on its own. That is an outlier. It might be a genuine bulk order or a data entry error, but either way you now know it exists and can investigate before it distorts a model.
+
+*On screen: the Matplotlib demonstration code, with title, axis labels and units highlighted.*
+
+Let us walk through the code. We import matplotlib's pyplot module as plt. For the line chart, we call plt.plot with the months and the sales. Then we add a title, label the horizontal axis "Month" and the vertical axis "Sales in rand", and call plt.show.
+
+The bar chart uses plt.bar, the histogram uses plt.hist with a number of bins, and the scatter plot uses plt.scatter. The structure is the same each time: create the chart, then label it.
+
+*On screen: a badly labelled chart and the same chart properly labelled, side by side.*
+
+That brings us to the final rule. Label every axis, include units and give each chart a title that states what it shows. Compare these two charts. The first has no title and its axes say "x" and "y". The second says "Monthly sales, January to December 2026", with axes labelled "Month" and "Sales in rand". Only the second can be pasted into a report and understood.
+
+If a chart needs a paragraph of explanation before anyone understands it, it has not done its job. In the exercise, you will build each of the four chart types for the sales dataset you cleaned in the previous lesson, and write the question each one answers above it.
 
 #### Visual direction
 
@@ -719,15 +1079,51 @@ Students should be able to:
 
 #### Narration script
 
-A neural network is a function made of many simple units called neurons, arranged in layers.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Each neuron multiplies its inputs by weights, adds them together with a bias and passes the result through an activation function, which lets the network learn curved, non-linear patterns.
+*On screen: a single neuron drawn as a circle, with three input arrows, each labelled with a weight.*
 
-The first layer receives the input, such as the pixels of an image. Hidden layers transform it. The output layer produces the prediction.
+Neural networks power image recognition, speech recognition, translation and the language models you will build with later in this programme. In this lesson we look at how they work at a high level. You do not need any maths beyond multiplication and addition to follow it. AI 04 covers the details properly.
 
-Training measures how wrong the predictions are using a loss function, then nudges every weight slightly in the direction that reduces the loss. This process, gradient descent with backpropagation, repeats millions of times.
+A neural network is a function. It takes numbers in and gives numbers out. Inside, it is made of many small, simple units called neurons, arranged in layers.
 
-Modern networks have millions or billions of weights. That is why they need large datasets and specialised hardware, and why AI 04 covers them in depth.
+*On screen: the neuron's calculation shown step by step: inputs multiplied by weights, added together with a bias, then passed through a curve.*
+
+Let us look at one neuron. It receives several inputs, which are numbers. Each input has a weight, which is also a number. The neuron multiplies each input by its weight and adds the results together. Then it adds one more number, called the bias.
+
+If we stopped there, a neuron would just be a weighted sum, and a network of weighted sums can only learn straight-line relationships. The world is not made of straight lines. So the neuron passes its result through an activation function. An activation function bends the output. A very common one, called ReLU, simply turns any negative number into zero and leaves positive numbers alone. That small bend, repeated across many neurons, lets the network learn curved and complicated patterns.
+
+*On screen: a network with an input layer, two hidden layers and an output layer, with connections between every neuron in neighbouring layers.*
+
+Now arrange neurons into layers. The first layer receives the input. For an image, that is the pixel values. For a house price model, that is the features. The layers in the middle are called hidden layers. Each hidden layer takes the outputs of the previous layer and transforms them. The final layer is the output layer, which produces the prediction: a price, a probability or a category.
+
+What do the hidden layers learn? In image networks, early layers tend to learn simple things, such as edges. Later layers combine edges into shapes and shapes into objects. Nobody programs that. It emerges from training.
+
+*On screen: a loss value shown as a number that decreases as a training loop runs.*
+
+So how does training work? We start with random weights, which means the network's predictions are nonsense. We show it a batch of training examples and measure how wrong its predictions are using a loss function. The loss is a single number: high when the predictions are bad, low when they are good.
+
+Then comes the clever part. Using a method called backpropagation, the network works out, for every single weight, whether nudging that weight up or down would reduce the loss. It then nudges every weight a tiny amount in the helpful direction. That is gradient descent.
+
+One nudge does very little. But the process repeats, thousands or millions of times, over many batches of data. Gradually the loss falls and the predictions improve.
+
+*On screen: a hillside with a ball rolling down into a valley, labelled loss.*
+
+A useful picture is a ball on a hilly landscape, in fog. The height is the loss. You cannot see the bottom of the valley, but you can feel which way the ground slopes under your feet. So you take a small step downhill, feel the slope again and take another step. Gradient descent is exactly that, in a landscape with millions of dimensions, one for each weight.
+
+*On screen: the TensorFlow Playground website with a circular dataset.*
+
+Let us see it happen. This is TensorFlow Playground, a free website that trains a small network in your browser. The dataset is two groups of points: one group in a circle in the middle and the other in a ring around it.
+
+First I try a network with no hidden layers. Press play. It can only draw a straight line, so it fails: there is no straight line that separates a circle from a ring.
+
+Now I add one hidden layer with four neurons and press play again. Watch the background colours. The boundary bends, and within a few seconds it forms a rough circle around the inner points. More neurons gave the network more capacity to learn a curved pattern.
+
+*On screen: a comparison of a small network with hundreds of weights and a modern model with billions.*
+
+That playground network has a few dozen weights. Modern networks have millions, and large language models have billions. Each weight must be adjusted during training, using a great deal of data, so that the network learns real patterns instead of memorising. That is why deep learning needs large datasets and specialised hardware, and why training a large model from scratch is something only a few organisations do.
+
+As an AI engineer, you will mostly use networks that others have trained. But understanding what is inside them helps you reason about why they fail, why they cost what they cost and what they can and cannot learn.
 
 #### Visual direction
 
@@ -775,15 +1171,51 @@ Students should be able to:
 
 #### Narration script
 
-A large language model, or LLM, is trained on a very large amount of text to predict the next piece of text, one token at a time.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-A token is a chunk of text, often a word or part of a word. The model reads the input as tokens and generates its answer token by token, each time choosing a likely continuation.
+*On screen: a sentence being written one piece at a time, with a list of possible next words and their probabilities shown at each step.*
 
-Training happens in stages. Pre-training on broad text gives the model knowledge of language and the world. Further training on examples and human feedback teaches it to follow instructions and to be helpful and safe.
+You have almost certainly used a chat assistant built on a large language model. In this lesson you will learn what such a model actually does, what tokens and context windows are and how these models are trained. This understanding will shape every design decision you make when you build with them.
 
-Every model has a context window: the maximum amount of text, measured in tokens, it can consider at once, including your instructions, any documents you provide and its own answer.
+A large language model, or LLM, is a neural network trained on a very large amount of text to do one thing: predict the next piece of text.
 
-Because the model generates likely text rather than looking up facts, it can produce confident statements that are wrong. You will learn to design systems that reduce and detect this.
+Give it the beginning of a sentence, such as "The capital of France is", and it predicts what is likely to come next. It produces a score for every possible next piece, picks one, adds it to the text and repeats. Word by word, or more precisely token by token, it builds a response.
+
+That may sound too simple to explain what these systems can do. But to predict text well across billions of documents, a model has to absorb a great deal about grammar, facts, reasoning patterns and how people write about almost every topic. Prediction at that scale turns out to be remarkably powerful.
+
+*On screen: a tokeniser visualiser splitting a sentence into coloured chunks.*
+
+Let us look at tokens. A token is a chunk of text, often a whole word, sometimes part of a word, sometimes a punctuation mark. Common English words are usually a single token. Rare or long words are split into several pieces.
+
+The model never sees letters or words directly. It sees a sequence of tokens. It reads your input as tokens and generates its answer token by token.
+
+*On screen: the same idea written in English, isiZulu and Python code, with the token count shown beneath each.*
+
+Tokens matter for a practical reason: you pay for them, and limits are measured in them. Let us compare three texts of similar length. An English paragraph, the same paragraph in isiZulu and a short Python function.
+
+The token counts are different. Languages that appeared less often in the training data are usually split into more, smaller tokens, so the same meaning costs more tokens. Code has its own patterns too. When you estimate the cost of an application that serves users in several languages, you need to account for this, and you should measure it on your own text rather than assuming.
+
+*On screen: a long horizontal bar representing the context window, divided into sections for system instructions, documents, conversation history and the answer.*
+
+Every model has a context window. This is the maximum amount of text, measured in tokens, that the model can consider at once. Everything counts toward it: your instructions, any documents you include, the conversation so far and the answer the model generates.
+
+Modern context windows are large, often hundreds of thousands of tokens. But they are not unlimited, and filling them costs money and time. Much of AI application engineering is deciding what goes into the context window for each request. You will spend a whole module, AI 07, on retrieving the right information to put there.
+
+*On screen: a diagram of two training stages: pre-training on broad text, then instruction tuning with examples and feedback.*
+
+Now, how is a model like this built? Training happens in stages.
+
+The first stage is pre-training. The model learns to predict the next token on a vast amount of text. This gives it broad knowledge of language and the world. But a model that has only been pre-trained is not a helpful assistant. Ask it a question and it might continue with more questions, because that is what text on the internet often does.
+
+The second stage teaches it to be an assistant. The model is trained further on examples of good responses to instructions, and on feedback from people who compare responses and say which is better. This teaches it to follow instructions, to be helpful and to decline harmful requests. The details vary between providers, but the shape is similar.
+
+*On screen: the phrase "likely text, not looked-up facts" in large type.*
+
+Here is the most important consequence for an engineer. A language model generates likely text. It does not look up facts in a database. Most of the time, likely text and correct text are the same. But not always.
+
+When the model lacks the information, or when a question pushes it to be very specific, it can produce a confident, fluent statement that is simply wrong. An invented reference. A made-up policy. A plausible but false number. This is called hallucination, and we will study it in lesson 15.
+
+You cannot remove this behaviour by asking nicely. You design around it: give the model the information it needs, check its outputs and keep people involved where errors would matter. Much of this programme teaches you exactly how to do that.
 
 #### Visual direction
 
@@ -831,15 +1263,57 @@ Students should be able to:
 
 #### Narration script
 
-You can use a language model in your own software by calling its API over HTTP. The provider runs the model. Your program sends a request and receives a response.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-We use the Anthropic Python SDK. It reads the API key from the ANTHROPIC_API_KEY environment variable, so the key never appears in your code.
+*On screen: a diagram of your program sending a request over the internet to a model provider, and a response coming back.*
 
-A request names the model, sets a maximum number of output tokens and sends a list of messages. A system prompt can set the role and rules for the conversation.
+This is the lesson where you write code that talks to a language model. By the end, you will have sent a request from Python, read the response, recorded the cost and handled errors properly.
 
-The response contains the generated content, a stop reason and a usage record with the input and output tokens, which determine the cost. Log usage from the start. Engineers who ignore cost get unpleasant surprises.
+First, the big picture. You do not run the model on your laptop. The provider runs it on their infrastructure. Your program sends a request over HTTP to the provider's API, and the API sends back a response. From your program's point of view, a language model is a web service.
 
-Network calls can fail. The SDK retries some errors automatically, but your code should still handle failures and show a sensible message.
+*On screen: the terminal, showing uv add anthropic, then the .env file from lesson 7 with the key hidden.*
+
+We use the Anthropic Python SDK. You added it to your project in lesson 7. The SDK reads your API key from the ANTHROPIC_API_KEY environment variable automatically. That means the key never appears in your code. If you set up your .env file earlier, you are ready.
+
+*On screen: the demonstration code, with each part of the request highlighted in turn.*
+
+Let us read the code together. We import anthropic and create a client. Notice that we pass no key. The client finds it in the environment.
+
+Then we call client.messages.create. A request has a few essential parts.
+
+The model name says which model to use. The lesson notes give the current recommended model. Model names change over time, so keep the name in one place in your code, such as a constant or a setting, rather than scattered across files.
+
+max_tokens sets the maximum number of tokens the model may generate in its answer. It is a safety limit on length and cost.
+
+The system prompt sets the role and the rules for the conversation. Here we say the assistant helps a small hardware store answer customer questions, keeps answers short and says when it does not know.
+
+And messages is the conversation itself: a list of messages, each with a role, user or assistant, and content. For a single question, it is one user message.
+
+*On screen: the printed response object, with the content, stop reason and usage fields highlighted.*
+
+Now the response. It contains three things you should always look at.
+
+The content is a list of blocks. For a simple text answer, we loop through the blocks and print the text of each text block. You will meet other kinds of blocks, such as tool calls, in AI 06, which is why the content is a list rather than a single string.
+
+The stop reason tells you why the model stopped. "end_turn" means it finished naturally. "max_tokens" means it hit your length limit and the answer is probably cut off. Always check this, because a truncated answer can look complete at first glance.
+
+The usage record tells you how many input tokens and output tokens the request used. Those numbers determine the cost.
+
+*On screen: a small log line printed after each request, showing tokens and an estimated cost.*
+
+Log usage from the start, even in your first experiments. Write a small function that records the input and output tokens for every request, and multiplies them by the current prices to estimate the cost. Engineers who ignore cost until an application is in production get unpleasant surprises, often in the form of a large bill caused by a loop that ran far more times than expected.
+
+*On screen: the error handling code, catching API errors and printing a friendly message.*
+
+Finally, errors. Network calls can fail. The provider might be busy, your connection might drop or your key might be wrong. The SDK automatically retries some temporary errors, such as rate limits and server overload, a few times with a delay. But some errors will still reach your code.
+
+So wrap the call in a try block. Catch the SDK's API error types. For an authentication error, tell the user to check their key. For a rate limit or overload error that persists after the retries, show a message saying the service is busy and to try again shortly. Never show a raw stack trace to a user, and never let an unhandled error crash your application.
+
+*On screen: a checklist: key from environment, model name in one place, stop reason checked, usage logged, errors handled.*
+
+Let us recap the checklist. The key comes from the environment. The model name lives in one place. You check the stop reason. You log usage. You handle errors.
+
+In the exercise, you will extend this script into a small command-line assistant that answers questions about a fictional shop, logs the cost of each request and prints a running total when you quit.
 
 #### Visual direction
 
@@ -910,15 +1384,59 @@ Students should be able to:
 
 #### Narration script
 
-A prompt is a specification. The model cannot read your mind, so state what you need as you would for a capable new colleague.
+*Full lecture script, about 4 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Good prompts give context: who the audience is and why the task matters. They give a clear task, constraints such as length and tone, and the format of the output.
+*On screen: two prompts side by side. On the left: "Write a product description." On the right: a detailed prompt with audience, task, constraints and format.*
 
-Examples are powerful. Showing one or two examples of the input and the output you want often works better than a long description.
+A prompt is a specification. That is the most useful way to think about it. The model cannot read your mind, so whatever you leave unsaid, it will fill in with its own guess. In this lesson you will learn to write clear prompts and, just as important, to improve them with evidence instead of guesswork.
 
-Treat prompting as engineering. Keep a small set of test inputs, run the prompt against all of them after each change and compare the results. Changing a prompt to fix one case can break another.
+Imagine handing a task to a capable new colleague on their first day. They are smart, but they know nothing about your business, your customers or what you mean by "good". What would you tell them? Write that.
 
-Finally, prompts belong in version control, like code.
+*On screen: the four parts of a good prompt listed: context, task, constraints and format.*
+
+A good prompt usually covers four things.
+
+Context. Who is the audience, and why does the task matter? "This description will appear on the product page of a hardware store whose customers are mostly home DIY enthusiasts and small contractors."
+
+The task. Say exactly what to produce. "Write a product description for the item below."
+
+Constraints. Length, tone and anything to avoid. "Between 60 and 90 words. Practical and plain, not salesy. Do not invent specifications that are not in the product data."
+
+Format. What should the output look like? "Return only the description as plain text, with no heading."
+
+*On screen: an example input and output pair placed inside the prompt.*
+
+Examples are powerful. Often, showing one or two examples of an input and the output you want works better than a long description of the style. The model picks up the length, structure and tone from the example. Choose examples that are representative, and if you give more than one, make them varied, so the model does not copy one example too closely.
+
+*On screen: a table with five products as rows and three prompt versions as columns.*
+
+Now the most important part of the lesson: treat prompting as engineering.
+
+The beginner's approach is to try a prompt on one input, look at the result, tweak the wording, try again on the same input, and stop when that one result looks nice. The problem is that a change that fixes one case can quietly break another. You will not notice until a customer does.
+
+The engineering approach is different. Keep a small set of test inputs, chosen to be realistic and varied, including awkward cases. Every time you change the prompt, run it against all of them and compare the results side by side.
+
+*On screen: version one of the prompt and its five outputs, with problems marked.*
+
+Let us do exactly that. We have five products from the hardware store: a cordless drill, a tin of paint, a pack of screws, a garden hose and a safety helmet.
+
+Version one of the prompt simply says, "Write a product description for this product." Look at the outputs. They vary wildly in length. Two of them invent features, such as claiming the paint is waterproof when the product data says nothing about it. One reads like an advertisement full of exclamation marks.
+
+*On screen: version two, with the added audience and constraints, and its outputs.*
+
+Version two adds the audience, a word limit and the instruction not to invent specifications. Now the lengths are consistent and the invented claims are gone. But the screws description is awkward, because there is very little product data, and the model pads it with filler.
+
+*On screen: version three, with an example and guidance for sparse data, and its outputs.*
+
+Version three adds one example of a good description and a line saying that when product data is limited, a shorter description is fine. Now all five outputs are usable.
+
+We record the three versions and their results in a table. That table is evidence. If someone asks why the prompt says what it says, you can show them.
+
+*On screen: a prompts folder in a Git repository, with a commit history.*
+
+Finally, prompts belong in version control, like code. Store them in files, not buried in strings across your application. Commit changes with messages explaining why you made them. When something goes wrong in production, you will want to know exactly which prompt was running and what changed.
+
+In the exercise, you will take a deliberately weak prompt for summarising customer reviews, build a test set of six reviews and improve the prompt in at least three recorded iterations.
 
 #### Visual direction
 
@@ -978,15 +1496,59 @@ Students should be able to:
 
 #### Narration script
 
-Every AI system makes mistakes. Your job is to know how it fails and design around it.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-A hallucination is output that is fluent and confident but false or unsupported, such as an invented citation, a made-up policy or a wrong figure. It is more likely when the model lacks the information or the question pushes it to be specific.
+*On screen: a confident chat answer citing a policy document, with the citation crossed out and the words "this document does not exist".*
 
-Bias enters through data, labels and design choices. A hiring model trained on historical decisions can learn historical discrimination. A system tested mainly on one language may work poorly for others.
+Every AI system makes mistakes. That is not a reason to avoid AI. It is a reason to understand exactly how it fails, so you can design around those failures. In this lesson we cover three of the most important limitations: hallucination, bias and uncertainty, and the practical mitigations for each.
 
-Mitigations include grounding the model in trusted documents, asking it to say when it does not know, checking outputs with rules or a second step, testing on diverse inputs and keeping a human in the loop for decisions that affect people.
+*On screen: three examples of hallucination: an invented citation, a made-up refund policy and a wrong figure.*
 
-No mitigation removes the risk entirely. Communicate limitations honestly to users.
+Start with hallucination. A hallucination is output that is fluent and confident but false or unsupported by any source. The model invents a citation to a paper that does not exist. It describes a refund policy your company never had. It gives a specific number that is simply wrong.
+
+Remember from lesson 12 why this happens. A language model generates likely text. When it has the relevant information, likely text is usually correct. When it does not, it can still produce text that sounds right, because sounding right is what it was trained to do.
+
+Hallucination is more likely in two situations: when the model lacks the information, such as private company details it never saw in training, and when a question pushes it to be very specific, such as asking for exact dates, figures or names.
+
+*On screen: the demonstration, showing a question about a fictional company's returns policy asked twice.*
+
+Let us see this. We ask a model about the returns policy of a fictional company, Mthembu Hardware, which does not exist anywhere online. In the first request, we give it no information. The answer may well be a confident, reasonable-sounding policy: thirty days, receipt required, and so on. Every detail is invented.
+
+In the second request, we include the actual policy text in the prompt and tell the model to answer only from it. Now the answer matches the policy, and when we ask about something the policy does not cover, it says it does not know. That second approach is called grounding, and it is one of the most effective mitigations you have.
+
+*On screen: three sources of bias: data, labels and design choices.*
+
+Next, bias. Bias in AI means the system performs differently, and often unfairly, for different groups. It enters in several ways.
+
+Through data. A hiring model trained on years of past hiring decisions will learn the patterns in those decisions, including any historical discrimination. If one group was rarely hired in the past, the model may learn to rank them lower.
+
+Through labels. If the people who labelled the training data held consistent assumptions, the model learns those assumptions.
+
+Through design choices. A system tested mainly on English may work poorly for isiXhosa or Afrikaans speakers. A face detection system tested mainly on one skin tone may miss others. Nobody intended it, but nobody checked either.
+
+*On screen: a model's output with a confidence score that looks precise but is not well calibrated.*
+
+Then uncertainty. Models often do not know what they do not know. A classifier can give a high confidence score to a wrong answer. A language model can sound equally certain whether it is right or wrong. You cannot judge reliability by tone.
+
+*On screen: a list of mitigations, each with a small icon.*
+
+So what do we do? Here are the practical mitigations.
+
+Ground the model in trusted documents, so it answers from real information.
+
+Instruct it to say when it does not know, and test that it actually does.
+
+Check outputs with rules or a second step. If the answer must contain a price, check the price against your database.
+
+Test on diverse inputs: different languages, different customer types, unusual cases. Measure performance separately for each group, not just overall.
+
+Keep a human in the loop for decisions that affect people, such as credit, hiring, medical advice or anything with legal consequences.
+
+*On screen: the sentence "No mitigation removes the risk entirely."*
+
+No mitigation removes the risk entirely. Grounded models can still misread a document. Tested systems can still meet a situation the tests missed. So be honest with users. Tell them when they are interacting with AI, tell them what it can get wrong and give them a way to reach a person.
+
+You will build all of these mitigations properly in later modules: grounding in AI 07, evaluation and fairness testing in AI 09. For now, the habit to build is simple: whenever you see an AI output, ask how you would know if it were wrong.
 
 #### Visual direction
 
@@ -1034,15 +1596,53 @@ Students should be able to:
 
 #### Narration script
 
-Responsible AI is not a separate activity. It is part of building the system correctly.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Fairness asks whether the system treats people and groups equitably. Transparency asks whether people know AI is involved and can understand the basis for decisions that affect them. Accountability asks who is responsible when the system causes harm.
+*On screen: four words arranged in a square: fairness, transparency, accountability and privacy.*
 
-Privacy matters in every AI project, because AI systems are hungry for data. Collect only the personal information you need, which is data minimisation, use it only for the purpose people agreed to and protect it.
+Responsible AI is not a separate activity that happens after the real engineering is finished. It is part of building the system correctly, in the same way that security is. A system that works technically but harms the people it affects is a failed system. In this lesson we cover the principles and then build something practical.
 
-When you send data to an external API, you are sharing it with a third party. Check the provider's data terms, remove personal information you do not need and tell users what happens to their data.
+*On screen: a loan approval chart showing different approval rates for two groups.*
 
-When a system makes decisions about people, such as credit or hiring, they should be able to ask for a human review.
+Let us start with four principles.
+
+Fairness asks whether the system treats people and groups equitably. If a loan model approves one group at a much lower rate than another with similar financial circumstances, that is a fairness problem, whatever the model's overall accuracy.
+
+Transparency asks two questions. Do people know AI is involved? And can they understand the basis for decisions that affect them? A customer who is declined should be able to find out why, in terms they understand.
+
+Accountability asks who is responsible when the system causes harm. "The algorithm did it" is never an acceptable answer. A named person or team must own each AI system, monitor it and respond when something goes wrong.
+
+Privacy asks whether personal information is handled lawfully and respectfully. Privacy deserves extra attention, because AI systems are hungry for data.
+
+*On screen: a form with many fields, most of them crossed out, leaving only the fields actually needed.*
+
+Two privacy ideas will guide your work. The first is data minimisation. Collect and use only the personal information you actually need for the purpose. If your support assistant needs an order number to look up a delivery, it does not need the customer's ID number or date of birth.
+
+The second is purpose limitation and consent. Use personal information only for the purpose people agreed to. If customers gave you their phone numbers for delivery updates, using those numbers to train a marketing model is a different purpose, and you would need a lawful basis for it.
+
+*On screen: data flowing from your application to an external API, crossing a boundary labelled third party.*
+
+Here is a point that many developers miss. When you send data to an external API, including a language model API, you are sharing it with a third party. That has consequences.
+
+Before you build, check the provider's data terms: how long they keep requests, whether they use them for training and where the data is processed. Remove personal information you do not need before sending it. And tell your users, clearly, what happens to their data.
+
+*On screen: the redaction code from this lesson's demonstration.*
+
+Let us build something practical: a redaction function that masks personal information before text is sent to an API.
+
+We write a function called redact. It uses regular expressions to find three kinds of information. South African ID numbers, which are thirteen digits. Phone numbers, in formats such as 082 555 1234 or with the plus 27 country code. And email addresses.
+
+Each match is replaced with a placeholder, such as ID REDACTED, PHONE REDACTED or EMAIL REDACTED. The model still understands that the customer provided a phone number, but never sees the number itself.
+
+*On screen: test messages and their redacted versions, including one case the function misses.*
+
+Now we test it on sample messages, because a redaction function you have not tested is a false sense of security. A message with an email and a phone number: both masked. A message with an ID number in the middle of a sentence: masked. A message with a phone number written with dashes between the groups: our first version misses it. So we fix the pattern and add that message to the tests.
+
+This is the right mindset. Redaction is never perfect. Names, addresses and account details in free text are much harder to detect reliably. So redaction is one layer of protection, alongside data minimisation, careful provider choice and clear communication, not a guarantee on its own.
+
+*On screen: a decision about a person, with a button labelled "Request a human review".*
+
+One final principle. When a system makes decisions about people, such as credit, hiring, insurance or access to services, those people should be able to ask for a human review. Automated decisions should not be the final word on things that significantly affect someone's life. In the next lesson, you will see that the law in South Africa and elsewhere increasingly requires exactly this.
 
 #### Visual direction
 
@@ -1107,15 +1707,65 @@ Students should be able to:
 
 #### Narration script
 
-AI systems are subject to existing law, and new AI-specific law is arriving.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-In South Africa, the Protection of Personal Information Act, POPIA, governs personal information. Its conditions include accountability, purpose specification, minimality, security safeguards and openness. Section 71 gives people protection against decisions with legal or similarly significant effects based solely on automated processing, subject to exceptions and safeguards.
+*On screen: a stack of documents labelled POPIA, the South African national AI policy framework and the EU AI Act.*
 
-South Africa has published a national AI policy framework, and further regulation is developing. Check the current position for any real project.
+AI systems do not exist outside the law. Existing laws, such as privacy and consumer protection law, already apply to them, and new laws written specifically for AI are arriving. In this lesson you will learn how POPIA applies to AI in South Africa, how the EU AI Act classifies systems by risk and what documentation an organisation should keep.
 
-The EU AI Act takes a risk-based approach. Some uses are prohibited, high-risk uses such as hiring and credit scoring carry strict obligations, and systems such as chatbots must tell users they are interacting with AI. It can apply to organisations outside the EU that serve EU users.
+Before we start, an important note. This lesson is not legal advice, and the law in this area is changing. Your professional duty as an engineer is to recognise when an AI feature raises legal questions and to involve the right people early. You do not need to be a lawyer. You do need to know when to call one.
 
-This lesson is not legal advice. Your professional duty is to recognise when an AI feature raises legal questions and to involve the right people early.
+*On screen: the conditions of POPIA listed, with the ones most relevant to AI highlighted.*
+
+In South Africa, the Protection of Personal Information Act, POPIA, governs how personal information is processed. If your AI system processes personal information, POPIA applies.
+
+Several of its conditions matter directly for AI work. Accountability: the organisation is responsible for compliance. Purpose specification: personal information must be collected for a specific, lawful purpose. Minimality: only information that is adequate, relevant and not excessive for that purpose. Security safeguards: the information must be protected. And openness: people must be told what is happening with their information.
+
+Notice how closely these match the principles from the last lesson. Data minimisation is minimality. Purpose limitation is purpose specification.
+
+*On screen: section 71 summarised in plain language.*
+
+Section 71 of POPIA is especially relevant. It gives people protection against decisions that have legal consequences, or that affect them to a substantial degree, when those decisions are based solely on automated processing that profiles them, for example their creditworthiness or performance at work. There are exceptions, such as where appropriate safeguards are in place, including a chance for the person to make representations about the decision.
+
+For an engineer, the practical message is clear. If your system makes significant decisions about people automatically, involve legal advice early, and design in human review and a way for people to respond.
+
+*On screen: the phrase "check the current position" beside a calendar.*
+
+South Africa has also published a national AI policy framework, and further regulation is being developed. For any real project, check the current position at the time you build. What was true when this lesson was recorded may have moved on.
+
+*On screen: a pyramid with four levels: prohibited, high risk, limited risk with transparency obligations and minimal risk.*
+
+Now the European Union's AI Act. Even if you work in South Africa, this matters, because it can apply to organisations outside the EU whose AI systems are used by people in the EU. Many South African companies serve European customers.
+
+The AI Act takes a risk-based approach. Picture a pyramid.
+
+At the top are prohibited uses, which are banned outright, such as certain kinds of social scoring and manipulative systems.
+
+Below that are high-risk uses, such as AI used in hiring, credit scoring, education and access to essential services. These carry strict obligations: risk management, data quality, documentation, human oversight, accuracy and logging.
+
+Then there are systems with transparency obligations. Chatbots, for example, must make it clear to users that they are interacting with AI, and certain AI-generated content must be labelled.
+
+At the bottom are minimal-risk systems, such as spam filters, with no specific new obligations.
+
+*On screen: five example systems placed onto the pyramid one by one.*
+
+Let us classify five systems together. Pause after each one.
+
+A spam filter: minimal risk.
+
+A CV screening tool that ranks job applicants: high risk, because it affects access to employment.
+
+A customer service chatbot: transparency obligations. Users must be told it is AI.
+
+A credit scoring model: high risk, because it affects access to credit.
+
+A recipe generator: minimal risk.
+
+*On screen: a list of documents an organisation should keep for each AI system.*
+
+Finally, documentation. Whatever the law requires in your situation, good practice is to keep a record for every AI system. What is its purpose? What data does it use, and where did that data come from? How was it evaluated, and what were the results, including results for different groups? What are its known limitations? Who owns it? How is it monitored, and how can people challenge its decisions?
+
+That record helps you meet legal obligations, and it also helps your own team. In AI 09 you will write one of these, called a model card, for a system you have built.
 
 #### Visual direction
 
@@ -1163,13 +1813,63 @@ Students should be able to:
 
 #### Narration script
 
-An AI engineer builds production software that uses AI models. Data scientists focus more on analysis and modelling. Machine learning researchers create new methods. In practice, roles overlap.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-An AI feature follows a lifecycle: define the problem and success measures, check data and feasibility, build a simple baseline, evaluate, iterate, deploy with safeguards and monitor in production.
+*On screen: three overlapping circles labelled AI engineer, data scientist and machine learning researcher.*
 
-Notice that evaluation appears before deployment and again after it. Unlike ordinary code, AI behaviour is probabilistic, so you cannot prove correctness by reading the code. You measure it on representative examples.
+You are training to become an AI engineer. In this lesson we look at what that role involves, how it differs from related roles and the lifecycle every AI feature follows. This lifecycle is the backbone of the rest of the programme.
 
-The rest of this programme follows this lifecycle, from data and models in AI 02 to AI 04, to applications, retrieval and agents in AI 05 to AI 08, and evaluation and production in AI 09.
+An AI engineer builds production software that uses AI models. The focus is on delivering working, reliable, safe systems to real users. That means software engineering skills, such as APIs, testing, deployment and monitoring, combined with a solid understanding of how models behave and fail.
+
+A data scientist focuses more on analysis and modelling: exploring data, testing hypotheses, building models and communicating findings to the business.
+
+A machine learning researcher creates new methods: new architectures, training techniques and algorithms, often published as research papers.
+
+In practice, these roles overlap a great deal, and job titles vary between companies. A small company might have one person doing all three. What matters is that you understand which skills each part of the work needs.
+
+*On screen: a circular lifecycle diagram with seven stages.*
+
+Now the lifecycle of an AI feature. Let us walk through it stage by stage.
+
+Define the problem and the success measures. What exactly are we trying to achieve, and how will we know if we have succeeded? Not "use AI for support", but "reduce the time to first response on support tickets by half, without lowering customer satisfaction".
+
+Check data and feasibility. Do we have the data we need? Is it good enough? Is AI even the right approach, or would rules do the job?
+
+Build a simple baseline. Start with the simplest thing that could work, such as a few rules, a basic model or a single prompt. The baseline gives you something to measure improvements against.
+
+Evaluate. Measure the baseline on a representative set of examples.
+
+Iterate. Improve the approach, and evaluate again after each change.
+
+Deploy with safeguards. Release it with limits, logging, human review where needed and a way to switch it off.
+
+Monitor in production. Watch how it performs on real inputs over time, because the real world changes.
+
+*On screen: the word evaluate highlighted at two points on the cycle, before and after deployment.*
+
+Notice that evaluation appears twice: before deployment and again after it, through monitoring. This is one of the biggest differences between AI engineering and ordinary software engineering.
+
+With ordinary code, you can often reason about correctness by reading the code and writing tests with exact expected outputs. AI behaviour is probabilistic. The same model can give different outputs for similar inputs, and you cannot prove it is correct by reading its weights. You measure it, on examples that represent the real world, and you keep measuring after release.
+
+*On screen: the lifecycle applied to support ticket categorisation, with an artefact appearing at each stage.*
+
+Let us walk through the lifecycle for a real feature: automatically categorising support tickets for an online shop.
+
+Define: tickets should be tagged as delivery, returns, payment, product question or other, with at least ninety per cent accuracy, so agents can be routed correctly. The artefact is a one-page problem statement.
+
+Check data: we have twelve thousand past tickets, but only three thousand were tagged by agents, and some tags are inconsistent. The artefact is a data quality report.
+
+Baseline: a keyword rule set. Evaluated on two hundred carefully labelled tickets, it reaches seventy per cent accuracy. The artefact is the baseline results table.
+
+Iterate: a language model with a clear prompt and category definitions reaches ninety-one per cent, and the remaining errors are mostly tickets that cover two topics. The artefact is an evaluation report with examples of failures.
+
+Deploy: the model's tags go live, with low-confidence tickets sent to a human, and every prediction logged. The artefact is a deployment checklist.
+
+Monitor: accuracy is checked weekly on a sample. The artefact is a dashboard.
+
+*On screen: the programme map, with each module placed on the lifecycle.*
+
+The rest of this programme follows this lifecycle. AI 02 to AI 04 cover data and models. AI 05 to AI 08 cover building applications, retrieval and agents. AI 09 covers evaluation, safety and production. Whenever you are unsure where a lesson fits, come back to this picture.
 
 #### Visual direction
 
@@ -1217,15 +1917,55 @@ Students should be able to:
 
 #### Narration script
 
-"It looks good" is not an evaluation. An evaluation defines what good means and measures it on a fixed set of examples.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-Start with criteria. For a summary, criteria might be: covers the key points, contains no invented facts, stays under 80 words.
+*On screen: the phrase "It looks good" with a red line through it.*
 
-Build an evaluation set of realistic inputs, including difficult and unusual cases. For tasks with a correct answer, such as classification, store the expected label and compute accuracy.
+"It looks good" is not an evaluation. It is an impression, usually formed from a handful of examples you happened to try. In this lesson you will learn to evaluate AI outputs properly: define what good means, build a set of examples and measure.
 
-Some criteria can be checked by code: length, format, required fields. Others need judgement, from a human reviewer or a carefully designed model-based grader with its own checks. You will build those in AI 09.
+An evaluation has three parts: criteria that define good, a fixed set of examples to test on and a method of scoring each output against the criteria.
 
-Report results as numbers and examples, including failures. A result of "17 of 20 correct, failures all on multi-issue emails" tells the team exactly what to improve.
+*On screen: a list of criteria for a summary task.*
+
+Start with criteria. Be specific. For a task that summarises customer complaints, the criteria might be: covers the key points of the complaint; contains no facts that are not in the original; stays under eighty words; and states what the customer wants, such as a refund or a replacement.
+
+Each criterion should be something two reasonable people would agree on when they look at an output. "Good tone" is hard to agree on. "Does not use exclamation marks and does not blame the customer" is much easier.
+
+*On screen: a spreadsheet of evaluation examples, with a column marked difficult.*
+
+Next, build an evaluation set: a collection of realistic inputs that represents what the system will face. Twenty to fifty examples is a good start for a small project.
+
+Make sure it includes difficult and unusual cases, not just typical ones. For a ticket classifier, include tickets that mention two topics, tickets with spelling mistakes, very short tickets, tickets in another language and tickets that do not fit any category. These are exactly the cases where systems fail, and an evaluation set without them will flatter your system.
+
+For tasks with a correct answer, such as classification, store the expected answer alongside each input. That lets you score automatically.
+
+*On screen: the evaluation code from this lesson's demonstration.*
+
+Let us look at the code. We have a list of twenty support tickets, each with the expected category. We loop through them, call our classifier for each one and compare its answer with the expected category. We count how many match and calculate accuracy.
+
+But we do not stop at a single number. We also collect every failure, with the ticket, the expected category and the predicted category, and print them at the end. The failures are where the learning is.
+
+*On screen: three kinds of checks: code checks, human review and model-based grading.*
+
+Some criteria can be checked by code. Is the summary under eighty words? Count them. Is the output valid JSON? Try to parse it. Does it contain all the required fields? Check them. Code checks are fast, cheap and perfectly consistent, so use them wherever you can.
+
+Other criteria need judgement. Does the summary capture the key point? Is the reply polite? For these, you need a human reviewer with a clear rubric, or a carefully designed model-based grader. A model-based grader is a language model that scores outputs against a rubric. It is useful, but it can be wrong in its own ways, so it needs its own checks against human judgement. You will build and validate graders in AI 09.
+
+*On screen: a results summary reading "17 of 20 correct. All three failures are multi-issue emails."*
+
+Finally, report the results as numbers and examples, including the failures. Compare these two reports.
+
+The first says, "The classifier works well."
+
+The second says, "17 of 20 correct, 85 per cent. All three failures were emails that raised two issues, such as a late delivery and a damaged item. The classifier chose only one."
+
+The second report tells the team exactly what to improve. It also gives them a way to check whether the next version is genuinely better: run the same evaluation and compare.
+
+*On screen: an evaluation set file being committed to Git next to the code.*
+
+One more professional habit. Keep your evaluation set fixed and under version control. If you change the examples every time you test, you cannot compare versions. Add new examples deliberately, especially when you find a failure in real use, and note when you did.
+
+In the exercise, you will build a twenty-example evaluation set for the prompt you improved in lesson 14, with at least five difficult cases, and report the results in exactly this format.
 
 #### Visual direction
 
@@ -1286,13 +2026,57 @@ Students should be able to:
 
 #### Narration script
 
-In the module project, you act as an AI engineer advising a small business.
+*Full lecture script, about 5 minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*
 
-You will choose one of the provided business cases, analyse its data, decide where AI would help and where it would not, build a small working prototype and evaluate it.
+*On screen: the module project title, AI Opportunity Assessment, over an image of a small business shopfront.*
 
-The most important skill being assessed is judgement. A recommendation that a problem should be solved with simple rules instead of AI can earn full marks if it is well justified.
+This is the workshop for your module project. In the project, you act as an AI engineer advising a small business on where AI would help and where it would not. In this session I will walk you through the brief, the deliverables and the rubric, and show you the structure of a strong submission.
 
-This workshop walks through the brief, the deliverables and the rubric, and shows an example of a strong submission structure.
+*On screen: three business case cards: a hardware store, a catering company and a clothing retailer.*
+
+You will choose one of the provided business cases. Each one comes with a description of the business, its main problems and a dataset. For example, the hardware store wants to reduce stock that sits on shelves for months, and it receives too many repetitive customer emails.
+
+Your job has five parts. Analyse the business and its data. Identify the opportunities: where AI would help, where simple rules would do and where nothing should change. Choose one opportunity and build a small working prototype. Evaluate the prototype with a proper evaluation set. And write a recommendation backed by evidence.
+
+*On screen: the lifecycle diagram from lesson 18, with the project tasks placed on it.*
+
+Notice that this follows the lifecycle from lesson 18. Define the problem and success measures. Check the data and feasibility. Build a baseline. Evaluate. Recommend whether to deploy and with what safeguards.
+
+You will use almost every lesson in this module. The approach selection from lesson 3. The data inspection and cleaning from lessons 6 and 9. Charts from lesson 10. Calling a model and writing prompts from lessons 13 and 14. Limitations, privacy and regulation from lessons 15 to 17. And evaluation from lesson 19.
+
+*On screen: the rubric, with the judgement criterion highlighted.*
+
+Now the rubric. The full rubric is in your project brief, so I will focus on what matters most.
+
+The most important skill being assessed is judgement. A recommendation that a problem should be solved with simple rules instead of AI can earn full marks if it is well justified. In fact, if you recommend AI for every problem the business has, you will lose marks, because that is not good engineering advice.
+
+The second most important thing is evidence. Every claim in your report should be backed by something: a chart, a data quality finding, an evaluation result or a clear argument. "The model performed well" earns little. "The model classified 46 of 50 emails correctly, and the four failures were all emails about two topics" earns a great deal.
+
+The rubric also rewards honest treatment of risks, including privacy and fairness, and clear communication for a business owner who is not technical.
+
+*On screen: the starter repository folder tree.*
+
+Let me show you the starter repository. Clone it now and follow along.
+
+The data folder contains the dataset for each business case. These are synthetic, made up for teaching, so you can share your work freely.
+
+The notebooks folder has a template notebook with sections for loading, inspecting and visualising the data.
+
+The prototype folder has a script stub with the model client set up, reading the key from the environment as you learned in lesson 7. You write the prompt and the logic.
+
+The evaluation folder has an evaluation set template, with columns for the input, the expected output and notes. Fill it with at least twenty examples, including difficult ones.
+
+And the report folder has the report template, with headings for the summary, the business problem, the data findings, the opportunities, the prototype, the evaluation, the risks and the recommendation.
+
+*On screen: an example of a strong report structure, with a one-page summary at the front.*
+
+A strong submission starts with a one-page summary that a busy business owner could read in two minutes: what you looked at, what you recommend and why. The detail follows. The prototype runs from the instructions in the README on the first try. The evaluation results include failures, not just successes. And the risks section names specific risks with specific mitigations, not generic warnings.
+
+*On screen: the project timeline, with suggested milestones.*
+
+Plan your time. A sensible split is a quarter of your time on understanding the business and the data, a quarter on the prototype, a quarter on evaluation and a quarter on the report. Many students spend most of their time on the prototype and rush the evaluation and report. Do not do that. The evaluation and the recommendation are where most of the marks are.
+
+When you are ready, open the brief and choose your business case. Your AI tutor can help you think through the problem, explain concepts and review your reasoning, but the work you submit must be your own. Good luck.
 
 #### Visual direction
 

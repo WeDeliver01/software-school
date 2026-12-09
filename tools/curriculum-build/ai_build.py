@@ -13,10 +13,35 @@ Source format (ai/NN-*.src.md):
     Q: knowledge-check question     A: its answer           E: evidence statement
   In D: and P: a text starting with "- " is a bullet. A D: or P: line whose text starts with ```
   opens a code block that is copied verbatim, up to its closing ```, into that section.
+
+Full lecture scripts (optional) live in ai/scripts/aiNN.md, one per module:
+  === NN starts the script for lesson NN. Paragraphs are separated by blank lines.
+  A paragraph in italics (*On screen: ...*) is a visual cue for the editor and is not voiced.
+When a lesson has a script, it replaces the short N: narration paragraphs in the output.
 """
 import glob as _glob, os as _os, re as _re
 
 _AI_DIR = _os.path.join(SP, 'ai')
+_AI_SCRIPTS = {}
+
+
+def _ai_load_scripts(module_key):
+    path = _os.path.join(_AI_DIR, 'scripts', f'{module_key}.md')
+    if not _os.path.exists(path):
+        return {}
+    out, cur = {}, None
+    for line in open(path, encoding='utf-8').read().split('\n'):
+        m = _re.match(r'^=== (\d\d)\s*$', line)
+        if m:
+            cur = m.group(1)
+            out[cur] = []
+            continue
+        if cur is None:
+            if line.strip():
+                raise SystemExit(f'{path}: text before the first === NN line')
+            continue
+        out[cur].append(undash(line))
+    return {k: '\n'.join(v).strip() for k, v in out.items()}
 
 
 def _ai_render_items(items):
@@ -93,7 +118,13 @@ def _ai_lesson(head, body_lines, src):
           '#### Learning objectives', '', 'Students should be able to:', '']
     md += [f'- {o}' for o in L['O']]
     md += ['', '#### Narration script', '']
-    md += ['\n\n'.join(L['N']), '', '#### Visual direction', '']
+    script = _AI_SCRIPTS.get(num)
+    if script:
+        words = len(_re.sub(r'^\*On screen:.*$', '', script, flags=_re.M).split())
+        md += [f'*Full lecture script, about {round(words / 140)} minutes at 140 words a minute. Italic lines are on-screen cues and are not voiced.*', '', script]
+    else:
+        md += ['\n\n'.join(L['N'])]
+    md += ['', '#### Visual direction', '']
     md += [f'- {v}' for v in L['V']]
     md += ['', '#### Demonstration', '', _ai_render_items(L['D']), '',
            '#### Practical exercise', '', _ai_render_items(L['P']), '',
@@ -106,7 +137,10 @@ def _ai_lesson(head, body_lines, src):
 
 
 def ai_build_file(path):
+    global _AI_SCRIPTS
     src = _os.path.basename(path)
+    _m = _re.match(r'10-(\d\d)-ai-', src)
+    _AI_SCRIPTS = _ai_load_scripts(f'ai{_m.group(1)}') if _m else {}
     lines = open(path, encoding='utf-8').read().split('\n')
     out, lessons = [], []
     i = 0
