@@ -1,0 +1,188 @@
+@01
+V: A desk buried in 500 sticky notes, each labelled customer_1, customer_2 and so on, collapsing into a single labelled container called customers.
+V: Four shelves appear side by side for list, tuple, set and dictionary, each with an icon for ordered, mutable, unique or key-value.
+V: Comparison table that fills in row by row as each structure is introduced.
+A: Each value needs its own name, so you cannot loop over them, count them, sort them or add a new customer without writing new code. A single collection solves all four problems.
+A: A dictionary (dict).
+A: A set.
+A: A list.
+@02
+V: A row of numbered boxes labelled 0 to 4 holding product names, with an index pointer moving as items are read.
+V: Live code view of append, insert, remove and pop, with the box row animating after each call.
+V: Slicing shown as a highlighted window sliding across the boxes, with the start included and the stop excluded.
+Q: What index does the first item in a Python list have?
+A: 0. Python lists are zero-indexed, so the last item of a list of length n is at index n - 1, or index -1.
+Q: What is the difference between append() and insert()?
+A: append(x) adds x to the end of the list. insert(i, x) places x at position i and shifts later items one place to the right.
+Q: What does prices[1:3] return for prices = [10, 20, 30, 40]?
+A: [20, 30]. The slice starts at index 1 and stops before index 3.
+@03
+V: A tuple drawn as a sealed box with a padlock icon beside an open list box, with an attempted change bouncing off the tuple.
+V: Venn diagram of two customer sets showing union, intersection and difference as each operation is run.
+V: A list with duplicate email addresses passed through set(), with the duplicates fading out.
+Q: Why might you use a tuple instead of a list?
+A: For a fixed group of values that should not change, such as coordinates or a record returned from a function. Tuples are immutable, which prevents accidental changes, and they can be used as dictionary keys.
+Q: What happens to duplicate values when a list is converted to a set?
+A: They are removed. A set keeps only one copy of each value, and it does not keep the original order.
+Q: Which set operation returns items that appear in both sets?
+A: Intersection, written a & b or a.intersection(b).
+@04
+V: A filing cabinet where each drawer label is a key (name, email, balance) and the drawer contents are the values.
+V: Live code view of reading with square brackets and get(), with a missing key producing a KeyError beside get() returning None.
+V: A loop over items() animating each key and value pair moving into a printed report.
+Q: What is the difference between customer["email"] and customer.get("email")?
+A: Square brackets raise a KeyError if the key does not exist. get() returns None, or a default you supply, instead of raising an error.
+Q: Can two entries in one dictionary share the same key?
+A: No. Keys are unique. Assigning to an existing key replaces its value.
+Q: Which method lets you loop over both keys and values at the same time?
+A: items(), as in for key, value in customer.items():
+@05
+V: A conveyor belt carrying list items under a for loop label, with each item highlighted as the loop body runs.
+V: A while loop drawn as a circular track with the condition as a gate that closes when it becomes False.
+V: Side by side runs of break and continue on the same list, showing where the loop exits and where an item is skipped.
+Q: When is a while loop more suitable than a for loop?
+A: When the number of repetitions is not known in advance and the loop must run until a condition changes, such as asking for input until it is valid.
+Q: What causes an infinite loop?
+A: A loop condition that never becomes False, usually because the variable it checks is never updated inside the loop.
+Q: What is the difference between break and continue?
+A: break exits the loop immediately. continue skips the rest of the current iteration and moves on to the next one.
+@06
+V: Grid animation for a nested loop: the outer loop moves down the rows while the inner loop sweeps across each row.
+V: Counter overlay showing the inner body running rows times columns, for example 3 x 4 = 12 executions.
+V: Flowchart of a compound condition with and, or and not inside a loop, used to filter overdue invoices.
+Q: If an outer loop runs 5 times and an inner loop runs 4 times per outer iteration, how many times does the inner body run?
+A: 20 times (5 x 4).
+Q: Why can deeply nested loops become a problem?
+A: They are harder to read and test, and the number of operations grows quickly with input size, which can make the program slow.
+Q: How can you make complex conditions easier to read?
+A: Break them into well-named Boolean variables or helper functions, and use parentheses to make the intended order of evaluation explicit.
+@07
+V: A long repeated block of code collapsing into one named function box that is then called three times.
+V: Anatomy labels on a function definition: def keyword, name, parameters, colon, indented body and return.
+V: Call stack animation showing the program jump into the function and back to the line after the call.
+Q: Why do developers put code into functions?
+A: To reuse logic without copying it, give a block of work a clear name, test it on its own and change it in one place.
+Q: What is the difference between defining and calling a function?
+A: Defining with def creates the function and stores it. Calling it by name with parentheses runs its body.
+Q: What does a function return if it has no return statement?
+A: None.
+@08
+V: A function drawn as a machine with labelled input slots (parameters) and an output chute (return value).
+V: Side by side calls using positional arguments, keyword arguments and a default value, with the bound values shown.
+V: A print-versus-return comparison: the printed value appears on screen, while the returned value flows into a variable for later use.
+Q: What is the difference between a parameter and an argument?
+A: A parameter is the name in the function definition. An argument is the actual value passed when the function is called.
+Q: Why is returning a value usually better than printing it inside a function?
+A: A returned value can be stored, tested and passed to other code. A printed value is only displayed and cannot be reused.
+Q: What is a default parameter value?
+A: A value used when the caller does not supply that argument, as in def greet(name, greeting="Hello"):
+@09
+V: Nested boxes for the global scope and a function's local scope, with variables appearing inside the box where they are created.
+V: A local variable fading out when the function returns, to show its lifetime ending.
+V: A shadowing example where a local total hides the global total, with arrows showing which one each line reads.
+Q: What is a local variable?
+A: A variable created inside a function. It exists only while that function runs and cannot be accessed from outside it.
+Q: Why should you avoid relying on global variables?
+A: Any part of the program can change them, which makes behaviour harder to predict, test and debug. Passing values in and returning results is clearer.
+Q: What happens to a function's local variables after the function returns?
+A: They are discarded. A new set is created the next time the function is called.
+@10
+V: A string drawn as a row of indexed characters, with slicing and negative indices highlighted.
+V: Method chain animation: "  Jane DOE  " passing through strip(), lower() and title() one step at a time.
+V: f-string template with placeholders filling in from variables to build an invoice line.
+Q: Are Python strings mutable?
+A: No. String methods return a new string and leave the original unchanged.
+Q: What does "a,b,c".split(",") return?
+A: The list ["a", "b", "c"].
+Q: Why are f-strings preferred for building output text?
+A: They place variables and expressions directly in the text, which is shorter and easier to read than concatenation and handles conversion to text automatically.
+@11
+V: File lifecycle diagram: open, read or write, close, with the with statement drawn as a box that closes the file automatically.
+V: Terminal and editor side by side as a script appends lines to a CSV file and the file updates live.
+V: Mode cards for "r", "w" and "a", with "w" shown wiping existing contents before writing.
+Q: Why is the with statement recommended when working with files?
+A: It closes the file automatically when the block ends, even if an error occurs, which prevents leaked file handles and lost writes.
+Q: What is the difference between opening a file with "w" and with "a"?
+A: "w" creates the file or erases its existing contents before writing. "a" adds new content to the end and keeps existing contents.
+Q: Which exception is raised when you open a file that does not exist for reading?
+A: FileNotFoundError.
+@12
+V: A program running into a red error wall, then the same program with a try block catching the error and showing a friendly message.
+V: Flow diagram of try, except, else and finally with arrows for the success path and the error path.
+V: Comparison of a bare except catching everything beside a specific except ValueError.
+Q: Why should you catch specific exceptions instead of using a bare except?
+A: A bare except also hides unexpected errors and bugs, such as typos or KeyboardInterrupt. Catching specific exceptions handles only the failures you planned for.
+Q: When does a finally block run?
+A: Always, whether or not an exception occurred, which makes it suitable for clean-up.
+Q: What does raise do?
+A: It signals an error deliberately, for example raise ValueError("Amount must be positive"), so the caller can handle an invalid situation.
+@13
+V: A blueprint labelled Customer class producing three customer objects, each with its own name and balance.
+V: Anatomy labels on a class: class keyword, __init__, self, attributes and methods.
+V: Method call animation showing self pointing to the specific object the method was called on.
+Q: What is the difference between a class and an object?
+A: A class is a blueprint that defines attributes and behaviour. An object is an instance created from that class with its own data.
+Q: What does __init__ do?
+A: It initialises a new object, setting its starting attributes when the object is created.
+Q: What does self refer to inside a method?
+A: The particular object the method is being called on.
+@14
+V: A bank-account object drawn as a vault where the balance can only change through deposit and withdraw buttons.
+V: Attempted direct change of _balance shown with a warning label explaining the convention.
+V: A @property getter shown reading the balance while validation inside withdraw rejects an overdraft.
+Q: What is encapsulation?
+A: Keeping an object's data and the rules that protect it together, and exposing controlled methods instead of letting outside code change internal state directly.
+Q: What does a leading underscore on an attribute name signal in Python?
+A: That the attribute is internal and should not be accessed directly from outside the class. Python does not enforce it, but developers follow the convention.
+Q: Why validate inside a method such as withdraw() rather than in every place it is called?
+A: The rule then lives in one place, so every caller is protected and the rule only needs changing once.
+@15
+V: Class hierarchy diagram with Employee at the top and Manager and Contractor inheriting from it.
+V: An "is a" arrow for inheritance beside a "has a" arrow for composition, using Invoice has LineItems.
+V: Method override shown by calling the same method on two subclasses and getting different output.
+Q: What is the difference between inheritance and composition?
+A: Inheritance models an "is a" relationship, where a subclass reuses and extends a parent class. Composition models a "has a" relationship, where an object contains other objects.
+Q: What does super().__init__() do?
+A: It calls the parent class's initialiser so the inherited attributes are set up before the subclass adds its own.
+Q: Why do many engineers prefer composition over deep inheritance hierarchies?
+A: Composition keeps classes loosely coupled and easier to change. Deep hierarchies spread behaviour across many levels, so a change to a parent can break subclasses unexpectedly.
+@16
+V: A growth chart with O(1), O(log n), O(n), O(n log n) and O(n squared) curves drawn as input size increases.
+V: A step counter running alongside a linear loop and a nested loop for the same input, showing the gap widening.
+V: Everyday analogies on cards: looking up a page number, scanning a list, comparing every pair.
+Q: What does Big O notation describe?
+A: How the running time or memory use of an algorithm grows as the input size grows, focusing on the dominant term.
+Q: What is the time complexity of checking every item in a list once?
+A: O(n), linear time.
+Q: Why does O(n squared) become a problem for large inputs?
+A: The work grows with the square of the input size, so doubling the input roughly quadruples the time.
+@17
+V: Linear search animation checking boxes one by one beside binary search halving a sorted row.
+V: Sorting animation with bars swapping places for a simple sort, then the same data sorted instantly with sorted().
+V: Step counters showing how many comparisons each search used on 1,000 items.
+Q: What condition must be true before binary search can be used?
+A: The data must be sorted.
+Q: What is the time complexity of binary search?
+A: O(log n), because each step halves the remaining search space.
+Q: Why do developers usually use sorted() or list.sort() rather than writing their own sort?
+A: They are well tested and efficient (O(n log n)), and they support custom ordering with the key argument.
+@18
+V: A single long script splitting into modules (models.py, services.py, storage.py, main.py) inside a project folder tree.
+V: Import arrows drawn between modules, with a circular import highlighted as a warning.
+V: Terminal capture creating a virtual environment, installing a package and writing requirements.txt.
+Q: What does if __name__ == "__main__": do?
+A: It runs the block only when the file is executed directly, not when it is imported as a module.
+Q: Why use a virtual environment?
+A: To give each project its own isolated set of installed packages and versions, so projects do not conflict.
+Q: What is requirements.txt used for?
+A: It lists the packages a project depends on, so the environment can be recreated with pip install -r requirements.txt.
+@19
+V: Terminal capture of navigation commands (pwd, ls, cd, mkdir) with the folder tree updating beside it.
+V: Git workflow diagram: working directory, staging area and repository, with add and commit moving changes between them.
+V: A commit history drawn as a timeline with meaningful messages and a branch splitting off and merging back.
+Q: What is the difference between git add and git commit?
+A: git add stages changes for the next commit. git commit records the staged changes as a snapshot in the repository history.
+Q: What makes a good commit message?
+A: A short, specific summary of what changed and why, written in the imperative, for example "Add validation for negative amounts".
+Q: Why should .gitignore exclude files such as .env and virtual environment folders?
+A: They contain secrets or machine-specific, regenerable files that should not be shared or stored in the repository.

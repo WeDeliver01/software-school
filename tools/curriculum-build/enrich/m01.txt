@@ -1,0 +1,68 @@
+@05
+V: Animated ATM flow: card inserted, PIN checked, balance checked, cash dispensed, each step lighting up in order to show sequence.
+V: Split screen: plain-language steps on the left, the same steps as pseudocode on the right, with matching lines highlighted together.
+V: Three icons build on screen for sequence (straight arrow), selection (fork) and repetition (loop), each with a one-line delivery-fee example.
+V: Flowchart of the free-delivery rule drawn shape by shape: oval start, parallelogram input, diamond decision, two rectangles, oval end.
+A: A sequence of instructions to solve a problem. An algorithm is a finite, ordered set of clear steps that produces a result.
+A: Selection. The program chooses a path based on whether a condition is true or false.
+A: A plain-language representation of program logic. It is written for people, so it does not need to run in Python or any other language.
+@06
+V: Screen capture of Visual Studio Code with the explorer, editor, terminal and extensions panels each outlined and labelled as the narration names them.
+V: Animated pipeline: a .py file passes into the Python interpreter box, which reads it line by line and produces output in the terminal.
+V: Folder tree animation building a tidy project folder (main.py, README.md, data/) beside a cluttered desktop of loose files for contrast.
+A: A program for writing and editing source code. It adds features such as syntax highlighting, autocompletion, error hints and an integrated terminal.
+A: It reads Python source code and executes it, translating each instruction into actions the computer performs and reporting errors when it cannot.
+A: .py
+A: They keep related files together, make projects easier to find, share and version control, and stop files from different projects being mixed up.
+@07
+V: Live editor capture: an empty main.py, typing print("Hello, world"), running it, and the output appearing in the terminal with a short highlight.
+V: Callout labels on one print call naming the function name, the parentheses and the string argument.
+V: A deliberate typo (missing closing quote) run on screen, then the error message zoomed in with the line number and error type circled.
+Q: What does the print() function do?
+A: It displays the value passed to it as text in the terminal or console output.
+Q: Why must text values in Python be wrapped in quotation marks?
+A: Quotation marks tell Python the characters are a string value. Without them, Python treats the word as a name, such as a variable or function, and raises a NameError if no such name exists.
+Q: A program fails with SyntaxError: unterminated string literal on line 3. What should you check first?
+A: Line 3, for a string that opens with a quotation mark but never closes, or whose opening and closing quotation marks do not match.
+@08
+V: Labelled boxes appear for each variable (name, age, balance, is_active) with the value dropped inside and the type written on the box lid.
+V: Reassignment animation: the value inside the balance box is replaced while the label stays the same.
+V: A type() call run in the terminal for each value, with str, int, float and bool printed and colour-coded consistently with the boxes.
+A: str (string).
+A: int (integer).
+A: An integer is a whole number with no fractional part, such as 42. A float is a number with a decimal point, such as 42.5.
+A: bool (Boolean), which has only two values: True and False.
+@09
+V: Calculator-style panel showing each arithmetic operator (+, -, *, /, //, %, **) with a worked example and its result.
+V: Terminal capture of input() asking for a price, the user typing 250, and the program printing the value, followed by a type() check showing it is a str.
+V: Before and after view: "250" + "10" producing "25010", then int("250") + int("10") producing 260.
+Q: What type of value does input() return?
+A: Always a string (str), even when the user types digits.
+Q: What is the difference between / and // in Python?
+A: / performs true division and returns a float (7 / 2 is 3.5). // performs floor division and returns the whole-number part rounded down (7 // 2 is 3).
+Q: Why does int(input("Age: ")) crash when the user types "twenty"?
+A: int() can only convert text that represents a whole number. "twenty" is not numeric text, so Python raises a ValueError.
+@10
+V: Animated decision diamond for an age check: the value enters, the condition evaluates to True or False, and the flow takes the matching branch.
+V: Code view with indentation blocks shaded so students see which lines belong to the if, elif and else branches.
+V: Truth table for and, or and not built row by row with a discount-eligibility example.
+Q: What is the difference between = and == in Python?
+A: = assigns a value to a variable. == compares two values and returns True or False.
+Q: In an if, elif and else chain, how many branches can run?
+A: At most one. Python checks conditions from the top and runs the first branch whose condition is True, or the else branch if none are.
+Q: Write a condition that is True when total is at least 500 and the customer is a member.
+A: total >= 500 and is_member (or total >= 500 and is_member == True).
+@11
+V: A five-step debugging loop drawn as a cycle: read the error, reproduce, isolate, fix, retest.
+V: Traceback anatomy: a real Python traceback with the file, line number, error type and message each boxed and labelled.
+V: Screen capture of adding print statements to trace a variable's value through a short calculation until the incorrect step is found.
+Q: What is the first thing you should read in a Python traceback?
+A: The last line, which names the error type and message, followed by the file and line number shown just above it.
+Q: Why should you reproduce a bug before trying to fix it?
+A: So you can confirm what triggers it and later prove the fix works. A fix you cannot test may hide the problem rather than solve it.
+Q: A program prints the wrong total but shows no error. What kind of error is this, and how would you find it?
+A: A logic error. Trace the values step by step, with print statements or a debugger, and compare each intermediate value with the value you expect until you find the step where they differ.
+@12
+V: Opening shot of the finished calculator running in the terminal: income and expenses entered, summary and savings advice printed.
+V: Requirement checklist overlay that ticks off each functional requirement as the demonstration reaches it.
+V: Short split screen of the automated test runner output alongside the program, showing passing and failing cases.
