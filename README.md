@@ -7,6 +7,7 @@ Curriculum and platform design for an online software engineering and AI enginee
 | Path | Contents |
 |---|---|
 | `curriculum/` | Generated course documents: programme overview, Modules 01 to 08, final capstone, the AI Engineering programme (overview, AI 01 to AI 09 and the AI capstone), platform and AI lecture production design, archive and cleanup notes. Start with `curriculum/00-programme-overview.md`. |
+| `apps/web/` | Next.js prototype of the course site (storefront, member library, course player, knowledge checks, AI tutor panel), built from the curriculum content. See `apps/web/README.md`. |
 | `tools/curriculum-build/` | The converter that produces `curriculum/` from the original source paste (`raw.txt`), plus authored additions. |
 
 ## Rebuilding the curriculum
