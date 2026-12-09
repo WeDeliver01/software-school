@@ -7,8 +7,8 @@ calls no APIs and contains no placeholders. Usage: python check_code.py [curricu
 import glob, os, re, subprocess, sys, tempfile
 
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'curriculum')
-ALLOWED = {'numpy', 'scipy', 'sklearn', 'pandas', 're', 'math', 'json', 'random', 'collections', 'dataclasses', 'typing', 'statistics', 'itertools', 'functools'}
-SKIP = re.compile(r'read_csv|open\(|anthropic|\.\.\.|torch|requests|httpx|fastapi|from mathkit|plt\.|input\(|os\.environ|sqlalchemy|psycopg|pgvector|sentence_transformers|redis|uvicorn|pydantic|langgraph|mlflow|joblib\.load|df\[|df\.')
+ALLOWED = {'numpy', 'torch', 'scipy', 'sklearn', 'pandas', 're', 'math', 'json', 'random', 'collections', 'dataclasses', 'typing', 'statistics', 'itertools', 'functools'}
+SKIP = re.compile(r'read_csv|open\(|anthropic|\.\.\.|requests|httpx|fastapi|from mathkit|plt\.|input\(|os\.environ|sqlalchemy|psycopg|pgvector|sentence_transformers|redis|uvicorn|pydantic|langgraph|mlflow|joblib\.load|df\[|df\.')
 ran = failed = skipped = 0
 for f in sorted(glob.glob(os.path.join(root, '10-*.md'))):
     text = open(f, encoding='utf-8').read()
