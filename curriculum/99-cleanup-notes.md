@@ -28,7 +28,7 @@
 |---|---|---|
 | Blueprint v1 lesson lists and counts (M02 17, M03 18, M04 17, M05 17, M06 14, M07 15, M08 15 lessons) | 20-lesson module packs | `13-archive-blueprint-v1-module-summaries.md` |
 | Blueprint capstone rubric (percentage weights) | 100-mark capstone rubric with mandatory minimums | Archive file |
-| Six-module AI Engineering draft and the early "Pathway 02" list | Nine-module AI Engineering structure | Topic pool in `10-programme-b-ai-engineering.md` |
+| Six-module AI Engineering draft and the early "Pathway 02" list | Nine-module AI Engineering structure | Topic pool in `10-00-programme-b-ai-engineering.md` |
 | First curriculum proposal and "Pathway 01" list | Programme A module packs | `12-repository-audit-and-early-proposal.md` |
 | Recorded narration ("Record your voice", "Your recorded voice") | Narration generated from the instructor's cloned voice, then refined | Updated in Modules 04, 05, 07, 08 and the platform document |
 
@@ -38,13 +38,21 @@
 - **AI-produced video lectures:** screen-based visual lessons (code, diagrams, terminal, app demonstrations), not avatar-led. Tool stack, pipeline and pilot plan are in section 3. No lecture is filmed or recorded.
 - **Cloned voice:** narration comes from a clone of the instructor's real voice (Chatterbox first), refined after generation (section 3.3). The AI tutor can optionally answer in the same voice (section 5).
 
-## 5. Still missing
+## 5. Completed since the first clean-up
 
-- **Module 01, Lessons 01-04:** the detailed design was not in the paste. Outline only; they need full narration scripts, visual direction, demonstrations, knowledge checks and exercises.
-- **Module 01, original sections 1-4:** rebuilt from the blueprint and competency map. Module-level learning outcomes for Module 01 should be written to match the other packs.
-- **Knowledge check answers:** most knowledge checks list questions or options without marked answers. Answer keys are needed before the assessment engine can grade them.
-- **AI Engineering programme:** structure only. No module packs yet.
-- **Visual storyboards:** several lessons say only "Visual direction" or "Visual storyboard" with an image reference that was a scraped web image. Those images were removed; the lessons need original visual direction written for the AI visual pipeline.
+- **Module 01, Lessons 01-04:** written in full (narration, visual direction, demonstrations, knowledge checks with answers, exercises), and Module 01 now has module-level learning outcomes.
+- **Answer keys:** every taught lesson in Modules 01-08 has a knowledge check with an answer key, marked as hidden from students until submission. Lessons that had no knowledge check were given one.
+- **Visual direction:** every lesson in Modules 01-08 has original visual direction for the AI visual pipeline, replacing the removed scraped images.
+- **AI Engineering programme:** all nine module packs (180 lessons) and the capstone brief are written, each lesson with answer key and visual direction.
+- **Repository:** the curriculum and its build tools live in the `software-school` GitHub repository. The private reference bootcamp's address and identifier were removed from the committed source text because the repository is public.
+- **Checks:** `validate.py` checks dashes, code fences and tables; `check_code.py` runs every self-contained Python demonstration in the AI packs (it needs NumPy, pandas, scikit-learn, SciPy and PyTorch installed).
+
+## 6. Still missing
+
+- **Full-length narration for the AI packs:** AI lessons carry concise narration paragraphs. Expand them to full spoken scripts before voice generation, as was done for Module 01.
+- **Starter repositories and datasets:** every module project and both capstones refer to starter kits, seed data, hidden evaluation sets and hidden test suites. None of these are built yet.
+- **Examination question banks:** each pack specifies the examination format and sections; the questions themselves still need writing, in several versions per examination.
+- **Demonstrations that need services:** code that calls the model API, databases or embedding models is reviewed by hand, not executed by the build. Run each once against real services before recording.
 
 ## 6. Decisions needed
 
@@ -55,3 +63,6 @@
 5. **Competency scale:** confirm the mapping between Module 01's five progress levels and the three assessment states.
 6. **Build or buy the frontend:** recommendation is to build our own Kajabi-style site so the code sandbox, AI tutor and competency engine are integrated.
 7. **Payments and pricing:** payment providers, once-off vs instalments vs subscription.
+8. **Programme B entry and pricing:** whether AI Engineering is sold separately, as a follow-on discount or as a combined track, and whether the 52-63 week length should be split into two certificates.
+9. **Model API review:** AI code examples name current model identifiers. Assign an owner to review identifiers, prices and API parameters each quarter.
+10. **Reference bootcamp in file 12:** the audit names the reference bootcamp and summarises its structure. The repository is public; decide whether to keep that file, anonymise it or move it to a private repository.

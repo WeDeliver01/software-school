@@ -3,7 +3,7 @@
 *Software Engineering Academy · Programme A: Software Engineering*
 *Instructional design pack · Beginner · 4-5 weeks · 12 lessons*
 
-> **Source status.** The start of this pack (original sections 1-4 and the detailed design of Lessons 01-04) was not in the pasted material: the paste began part-way through the conversation. Sections 1-4 below are rebuilt from the Academy Curriculum Blueprint and the Module 01 competency map. Lessons 01-04 in section 3 were written afterwards to the same format as the original detailed pack, which starts at section 5.
+> **Source status.** The start of this pack (original sections 1-4 and the detailed design of Lessons 01-04) was not in the pasted material: the paste began part-way through the conversation. Sections 1-2 below are rebuilt from the Academy Curriculum Blueprint and the Module 01 competency map, with learning outcomes written to match the other packs. Lessons 01-04 in section 3 were written afterwards to the same format as the original detailed pack, which starts at section 5.
 
 ## 1. Module overview
 
@@ -21,6 +21,18 @@
 **Module assessment:** A command-line personal finance calculator that accepts income and expenses and calculates remaining money.
 
 **Competency gate:** Students must demonstrate that they can write simple programs without copying solutions.
+
+**Learning outcomes.** By the end of this module, students should be able to:
+
+1. Describe the main parts of a computer system and the role of the operating system.
+2. Explain how a web page reaches a browser, including clients, servers, DNS and HTTP.
+3. Explain what a programming language is and how Python code is executed.
+4. Break a problem into steps and express a solution as an algorithm or pseudocode.
+5. Set up a Python development environment and run programs from an editor and the terminal.
+6. Write Python programs that use variables, data types, operators, input and output.
+7. Use conditional statements to make decisions in a program.
+8. Identify and fix syntax, runtime and logical errors.
+9. Build, test and explain a small command-line application without copying a solution.
 
 ## 2. The 12-lesson curriculum
 

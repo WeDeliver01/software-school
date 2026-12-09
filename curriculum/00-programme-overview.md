@@ -18,7 +18,17 @@ This folder is the cleaned, deduplicated and ordered version of the academy's cu
 | `07-module-07-professional-software-engineering.md` | Module 07 curriculum specification |
 | `08-module-08-deployment-and-production-engineering.md` | Module 08 curriculum specification |
 | `09-final-capstone-business-management-platform.md` | Final capstone brief, rubric and competencies |
-| `10-programme-b-ai-engineering.md` | AI Engineering specialisation (structure only) |
+| `10-00-programme-b-ai-engineering.md` | Programme B: AI Engineering overview, structure and design notes |
+| `10-01-ai-01-artificial-intelligence-foundations.md` | AI 01 instructional design pack |
+| `10-02-ai-02-mathematics-and-statistics-for-ai.md` | AI 02 instructional design pack |
+| `10-03-ai-03-machine-learning-engineering.md` | AI 03 instructional design pack |
+| `10-04-ai-04-deep-learning-and-neural-networks.md` | AI 04 instructional design pack |
+| `10-05-ai-05-large-language-models-and-transformers.md` | AI 05 instructional design pack |
+| `10-06-ai-06-ai-application-engineering-and-apis.md` | AI 06 instructional design pack |
+| `10-07-ai-07-rag-vector-databases-and-knowledge-systems.md` | AI 07 instructional design pack |
+| `10-08-ai-08-ai-agents-and-multi-agent-systems.md` | AI 08 instructional design pack |
+| `10-09-ai-09-ai-evaluation-safety-and-production.md` | AI 09 instructional design pack |
+| `10-10-ai-capstone-intelligent-operations-suite.md` | AI final capstone brief, rubric and competencies |
 | `11-platform-and-production.md` | Platform architecture, Kajabi-style frontend, AI lecture production with the cloned voice, AI tutor, assessment and competency engines |
 | `12-repository-audit-and-early-proposal.md` | Audit of the reference bootcamp repository and the first curriculum proposal |
 | `13-archive-blueprint-v1-module-summaries.md` | Superseded v1 blueprint module summaries, kept for reference |

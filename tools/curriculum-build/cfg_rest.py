@@ -19,7 +19,17 @@ This folder is the cleaned, deduplicated and ordered version of the academy's cu
 | `07-module-07-professional-software-engineering.md` | Module 07 curriculum specification |
 | `08-module-08-deployment-and-production-engineering.md` | Module 08 curriculum specification |
 | `09-final-capstone-business-management-platform.md` | Final capstone brief, rubric and competencies |
-| `10-programme-b-ai-engineering.md` | AI Engineering specialisation (structure only) |
+| `10-00-programme-b-ai-engineering.md` | Programme B: AI Engineering overview, structure and design notes |
+| `10-01-ai-01-artificial-intelligence-foundations.md` | AI 01 instructional design pack |
+| `10-02-ai-02-mathematics-and-statistics-for-ai.md` | AI 02 instructional design pack |
+| `10-03-ai-03-machine-learning-engineering.md` | AI 03 instructional design pack |
+| `10-04-ai-04-deep-learning-and-neural-networks.md` | AI 04 instructional design pack |
+| `10-05-ai-05-large-language-models-and-transformers.md` | AI 05 instructional design pack |
+| `10-06-ai-06-ai-application-engineering-and-apis.md` | AI 06 instructional design pack |
+| `10-07-ai-07-rag-vector-databases-and-knowledge-systems.md` | AI 07 instructional design pack |
+| `10-08-ai-08-ai-agents-and-multi-agent-systems.md` | AI 08 instructional design pack |
+| `10-09-ai-09-ai-evaluation-safety-and-production.md` | AI 09 instructional design pack |
+| `10-10-ai-capstone-intelligent-operations-suite.md` | AI final capstone brief, rubric and competencies |
 | `11-platform-and-production.md` | Platform architecture, Kajabi-style frontend, AI lecture production with the cloned voice, AI tutor, assessment and competency engines |
 | `12-repository-audit-and-early-proposal.md` | Audit of the reference bootcamp repository and the first curriculum proposal |
 | `13-archive-blueprint-v1-module-summaries.md` | Superseded v1 blueprint module summaries, kept for reference |
@@ -135,7 +145,7 @@ This portfolio is an important outcome because employers can inspect actual work
 doc('00-programme-overview.md', 'Programme A: Software Engineering', [README])
 
 # ======================================================================= 10 AI engineering
-AI = r'''*Specialisation · Builds on Programme A · Status: structure agreed, module packs not yet designed*
+AI = r'''*Specialisation · Builds on Programme A · Status: all nine module packs and the capstone brief written*
 
 ## 1. Purpose
 
@@ -145,20 +155,22 @@ Graduates of Programme A should be able to build conventional software applicati
 
 **Entry requirement:** Programme A, or equivalent programming foundations.
 
-## 2. Programme structure (current)
+## 2. Programme structure
 
-| Module | Subject |
-|---|---|
-| AI 01 | Artificial Intelligence Foundations |
-| AI 02 | Mathematics and Statistics for AI |
-| AI 03 | Machine Learning Engineering |
-| AI 04 | Deep Learning and Neural Networks |
-| AI 05 | Large Language Models and Transformers |
-| AI 06 | AI Application Engineering and APIs |
-| AI 07 | RAG, Vector Databases and Knowledge Systems |
-| AI 08 | AI Agents and Multi-Agent Systems |
-| AI 09 | AI Evaluation, Safety and Production |
-| Final Capstone | Build and deploy an AI-powered system |
+| Module | Subject | Level | Duration | Module project | File |
+|---|---|---|---|---|---|
+| AI 01 | Artificial Intelligence Foundations | Intermediate | 4-5 weeks | AI opportunity assessment and working prototype for a small business | `10-01-ai-01-artificial-intelligence-foundations.md` |
+| AI 02 | Mathematics and Statistics for AI | Intermediate | 5-6 weeks | Mathematics toolkit with regression from scratch and an A/B test analysis | `10-02-ai-02-mathematics-and-statistics-for-ai.md` |
+| AI 03 | Machine Learning Engineering | Intermediate | 5-6 weeks | Customer churn prediction service | `10-03-ai-03-machine-learning-engineering.md` |
+| AI 04 | Deep Learning and Neural Networks | Intermediate to advanced | 5-6 weeks | Product image classifier served with ONNX | `10-04-ai-04-deep-learning-and-neural-networks.md` |
+| AI 05 | Large Language Models and Transformers | Advanced | 5-6 weeks | Document intelligence tool for a bookkeeping practice | `10-05-ai-05-large-language-models-and-transformers.md` |
+| AI 06 | AI Application Engineering and APIs | Advanced | 5-6 weeks | AI support assistant in the Business Management Platform | `10-06-ai-06-ai-application-engineering-and-apis.md` |
+| AI 07 | RAG, Vector Databases and Knowledge Systems | Advanced | 5-6 weeks | Multi-tenant business knowledge assistant | `10-07-ai-07-rag-vector-databases-and-knowledge-systems.md` |
+| AI 08 | AI Agents and Multi-Agent Systems | Advanced | 5-6 weeks | Back-office operations agent with MCP server and approvals | `10-08-ai-08-ai-agents-and-multi-agent-systems.md` |
+| AI 09 | AI Evaluation, Safety and Production | Advanced | 5-6 weeks | Production readiness review of an earlier project | `10-09-ai-09-ai-evaluation-safety-and-production.md` |
+| Final Capstone | Intelligent Operations Suite | Advanced | 8-10 weeks | Predictive model, assistant, knowledge system and agent, production-ready | `10-10-ai-capstone-intelligent-operations-suite.md` |
+
+**Total duration:** about 52-63 weeks (44-53 weeks of modules plus the capstone), at 6-8 hours per week in AI 01 and AI 02, 7-9 in AI 03 to AI 05 and 8-10 from AI 06 onwards. Each module has 20 lessons; the twentieth is always a project workshop.
 
 ## 3. Topic pool from earlier drafts
 
@@ -173,13 +185,18 @@ An earlier six-module draft has been replaced by the nine-module structure above
 | AI agents | Agent architecture; tools and capabilities; planning and execution; multi-agent systems; memory and state management | AI 08 |
 | AI product engineering | Building AI-powered applications; evaluation and testing; guardrails and reliability; cost and latency optimisation; deployment and monitoring | AI 06, AI 09 |
 
-The first platform concept also listed "AI-assisted software development" as a pathway topic. It is not explicitly in the nine-module structure: decide whether it belongs in AI 06 or as a short bridging unit.
+The first platform concept also listed "AI-assisted software development" as a pathway topic. It is now AI 06 Lesson 18, and the capstone requires a log of significant AI-assisted changes.
 
-## 4. Next step
+## 4. Design notes for the AI packs
 
-Write an instructional design pack for each AI module in the same format as Programme A: 20 lessons with objectives, narration scripts, visual direction, demonstrations, knowledge checks, practical exercises, a module project, rubric, automated tests, examination and competency map.
+- **Format.** Every pack follows the Programme A format: overview, learning outcomes, lesson plan, 20 lessons (objectives, narration, visual direction, demonstration, practical exercise, knowledge check with answer key, evidence and competency), module project, rubric, automated tests, examination, competency map, AI tutor notes, production notes and completion criteria.
+- **One running product.** From AI 06 onwards every project extends the Business Management Platform from the Programme A capstone, so the capstone assembles work students have already built and evaluated.
+- **Competency identifiers.** Each module uses its own prefix (for example `AI_APP_`, `AI_RAG_`, `AI_AGENT_`, `AI_EVAL_`, `AI_SAFETY_`, `AI_PROD_`), and the competency map in each pack is generated from the lessons, so the two cannot drift apart.
+- **Checked code.** Self-contained Python demonstrations are run by `tools/curriculum-build/check_code.py` on every build. Demonstrations that call external services (the model API, databases, embedding models) are reviewed by hand.
+- **Model API.** Code examples use the Anthropic Python SDK with the model identifier held in configuration. Model identifiers, prices and API parameters change; the packs mark the lessons to review each quarter.
+- **Source.** The packs are written in `tools/curriculum-build/ai/*.src.md` and generated by `ai_build.py`. Edit the source, not the generated files.
 '''
-doc('10-programme-b-ai-engineering.md', 'Programme B: AI Engineering', [AI])
+doc('10-00-programme-b-ai-engineering.md', 'Programme B: AI Engineering', [AI])
 
 # ======================================================================= 11 platform
 R(15206, 15225, '''#### How grading works
@@ -628,7 +645,7 @@ NOTES = r'''*What was done to turn the pasted conversation into this document se
 |---|---|---|
 | Blueprint v1 lesson lists and counts (M02 17, M03 18, M04 17, M05 17, M06 14, M07 15, M08 15 lessons) | 20-lesson module packs | `13-archive-blueprint-v1-module-summaries.md` |
 | Blueprint capstone rubric (percentage weights) | 100-mark capstone rubric with mandatory minimums | Archive file |
-| Six-module AI Engineering draft and the early "Pathway 02" list | Nine-module AI Engineering structure | Topic pool in `10-programme-b-ai-engineering.md` |
+| Six-module AI Engineering draft and the early "Pathway 02" list | Nine-module AI Engineering structure | Topic pool in `10-00-programme-b-ai-engineering.md` |
 | First curriculum proposal and "Pathway 01" list | Programme A module packs | `12-repository-audit-and-early-proposal.md` |
 | Recorded narration ("Record your voice", "Your recorded voice") | Narration generated from the instructor's cloned voice, then refined | Updated in Modules 04, 05, 07, 08 and the platform document |
 
@@ -638,13 +655,21 @@ NOTES = r'''*What was done to turn the pasted conversation into this document se
 - **AI-produced video lectures:** screen-based visual lessons (code, diagrams, terminal, app demonstrations), not avatar-led. Tool stack, pipeline and pilot plan are in section 3. No lecture is filmed or recorded.
 - **Cloned voice:** narration comes from a clone of the instructor's real voice (Chatterbox first), refined after generation (section 3.3). The AI tutor can optionally answer in the same voice (section 5).
 
-## 5. Still missing
+## 5. Completed since the first clean-up
 
-- **Module 01, Lessons 01-04:** the detailed design was not in the paste. Outline only; they need full narration scripts, visual direction, demonstrations, knowledge checks and exercises.
-- **Module 01, original sections 1-4:** rebuilt from the blueprint and competency map. Module-level learning outcomes for Module 01 should be written to match the other packs.
-- **Knowledge check answers:** most knowledge checks list questions or options without marked answers. Answer keys are needed before the assessment engine can grade them.
-- **AI Engineering programme:** structure only. No module packs yet.
-- **Visual storyboards:** several lessons say only "Visual direction" or "Visual storyboard" with an image reference that was a scraped web image. Those images were removed; the lessons need original visual direction written for the AI visual pipeline.
+- **Module 01, Lessons 01-04:** written in full (narration, visual direction, demonstrations, knowledge checks with answers, exercises), and Module 01 now has module-level learning outcomes.
+- **Answer keys:** every taught lesson in Modules 01-08 has a knowledge check with an answer key, marked as hidden from students until submission. Lessons that had no knowledge check were given one.
+- **Visual direction:** every lesson in Modules 01-08 has original visual direction for the AI visual pipeline, replacing the removed scraped images.
+- **AI Engineering programme:** all nine module packs (180 lessons) and the capstone brief are written, each lesson with answer key and visual direction.
+- **Repository:** the curriculum and its build tools live in the `software-school` GitHub repository. The private reference bootcamp's address and identifier were removed from the committed source text because the repository is public.
+- **Checks:** `validate.py` checks dashes, code fences and tables; `check_code.py` runs every self-contained Python demonstration in the AI packs (it needs NumPy, pandas, scikit-learn, SciPy and PyTorch installed).
+
+## 6. Still missing
+
+- **Full-length narration for the AI packs:** AI lessons carry concise narration paragraphs. Expand them to full spoken scripts before voice generation, as was done for Module 01.
+- **Starter repositories and datasets:** every module project and both capstones refer to starter kits, seed data, hidden evaluation sets and hidden test suites. None of these are built yet.
+- **Examination question banks:** each pack specifies the examination format and sections; the questions themselves still need writing, in several versions per examination.
+- **Demonstrations that need services:** code that calls the model API, databases or embedding models is reviewed by hand, not executed by the build. Run each once against real services before recording.
 
 ## 6. Decisions needed
 
@@ -655,5 +680,8 @@ NOTES = r'''*What was done to turn the pasted conversation into this document se
 5. **Competency scale:** confirm the mapping between Module 01's five progress levels and the three assessment states.
 6. **Build or buy the frontend:** recommendation is to build our own Kajabi-style site so the code sandbox, AI tutor and competency engine are integrated.
 7. **Payments and pricing:** payment providers, once-off vs instalments vs subscription.
+8. **Programme B entry and pricing:** whether AI Engineering is sold separately, as a follow-on discount or as a combined track, and whether the 52-63 week length should be split into two certificates.
+9. **Model API review:** AI code examples name current model identifiers. Assign an owner to review identifiers, prices and API parameters each quarter.
+10. **Reference bootcamp in file 12:** the audit names the reference bootcamp and summarises its structure. The repository is public; decide whether to keep that file, anonymise it or move it to a private repository.
 '''
 doc('99-cleanup-notes.md', 'Cleanup Notes, Changes and Open Decisions', [NOTES])
