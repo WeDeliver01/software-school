@@ -9,7 +9,7 @@ This folder is the cleaned, deduplicated and ordered version of the academy's cu
 | File | What it covers |
 |---|---|
 | `00-programme-overview.md` | This file: programme specification, structure, duration, graduation and portfolio |
-| `01-module-01-computing-and-programming-foundations.md` | Module 01 instructional design pack (Lessons 01-04 outline only) |
+| `01-module-01-computing-and-programming-foundations.md` | Module 01 instructional design pack |
 | `02-module-02-intermediate-programming.md` | Module 02 instructional design pack |
 | `03-module-03-web-development-foundations.md` | Module 03 instructional design pack |
 | `04-module-04-modern-frontend-engineering.md` | Module 04 curriculum specification |

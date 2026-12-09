@@ -158,7 +158,7 @@ R(16733, 16733, '`DRAFT` → `IN_REVIEW` → `APPROVED` → `PUBLISHED`')
 M01_HEAD = '''*Software Engineering Academy · Programme A: Software Engineering*
 *Instructional design pack · Beginner · 4-5 weeks · 12 lessons*
 
-> **Source status.** The start of this pack (original sections 1-4 and the detailed design of Lessons 01-04) was not in the pasted material: the paste began part-way through the conversation. Sections 1-4 below are rebuilt from the Academy Curriculum Blueprint and the Module 01 competency map. Lessons 01-04 are outline only and still need full narration scripts, exercises and knowledge checks. Section 5 onward is the original detailed pack.
+> **Source status.** The start of this pack (original sections 1-4 and the detailed design of Lessons 01-04) was not in the pasted material: the paste began part-way through the conversation. Sections 1-4 below are rebuilt from the Academy Curriculum Blueprint and the Module 01 competency map. Lessons 01-04 in section 3 were written afterwards to the same format as the original detailed pack, which starts at section 5.
 
 ## 1. Module overview
 
@@ -196,30 +196,9 @@ This list follows the detailed pack and the lesson directory structure in sectio
 | 11 | Problem Solving and Debugging | Syntax, runtime and logical errors | `DEBUGGING_FOUNDATIONS_01` |
 | 12 | Module Project: Personal Finance Calculator | Combining all Module 01 fundamentals | `MODULE_01_PROJECT` |
 
-## 3. Lessons 01-04: outline only
+## 3. Detailed instructional design: Lessons 01-04
 
-The detailed design for these lessons is missing. Each still needs learning objectives, a narration script, visual direction, a demonstration, a knowledge check and a practical exercise, in the same format as Lessons 05-11.
-
-### Lesson 01: Introduction to Computing
-
-- **Must learn:** hardware, software, operating systems and applications.
-- **Competency:** `COMPUTING_FOUNDATIONS_01`: distinguish hardware and software.
-
-### Lesson 02: How the Internet and the Web Work
-
-- **Must learn:** servers, clients, browsers, DNS and HTTP.
-- **Competency:** `COMPUTING_FOUNDATIONS_02`: explain client-server communication.
-
-### Lesson 03: Introduction to Programming
-
-- **Must learn:** what programming languages are and how programs execute.
-- **Competency:** `COMPUTING_FOUNDATIONS_03`: explain programming concepts.
-
-### Lesson 04: Computational Thinking
-
-- **Must learn:** breaking problems into smaller steps.
-- **Competency:** `PROBLEM_SOLVING_01`: break problems into smaller tasks.
-
+''' + open(f'{SP}/m01_l01_04.md', encoding='utf-8').read() + '''
 ## 4. Practical exercises across the module
 
 - Build a basic calculator.
