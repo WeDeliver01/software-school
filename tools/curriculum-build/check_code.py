@@ -19,7 +19,7 @@ for f in sorted(glob.glob(os.path.join(root, '10-*.md'))):
             continue
         with tempfile.NamedTemporaryFile('w', suffix='.py', delete=False) as t:
             t.write(block)
-        r = subprocess.run([sys.executable, t.name], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, t.name], capture_output=True, text=True, timeout=120, cwd=tempfile.gettempdir())
         os.unlink(t.name)
         ran += 1
         if r.returncode:
