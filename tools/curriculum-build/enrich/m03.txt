@@ -1,0 +1,176 @@
+@01
+A: It requests resources from servers, then interprets the HTML, CSS and JavaScript it receives and renders them as an interactive page.
+A: A client, such as a browser, sends requests. A server listens for requests and responds with data or files.
+A: The structure and meaning of the content on a page: headings, paragraphs, links, images, forms and other elements.
+A: Encryption of traffic between browser and server, verification of the server's identity through a TLS certificate, and protection against data being read or altered in transit.
+@02
+V: Editor and browser side by side: typing a minimal HTML document and refreshing to show each element appear.
+V: Element anatomy callouts on one tag: opening tag, attribute, content, closing tag.
+V: Nesting drawn as boxes inside boxes, from html to head and body down to a paragraph.
+Q: What is the purpose of <!DOCTYPE html>?
+A: It tells the browser to render the page in standards mode using modern HTML rules.
+Q: What is the difference between the head and the body of an HTML document?
+A: The head holds information about the page, such as the title, character set and links to stylesheets. The body holds the visible content.
+Q: Why does correct nesting of elements matter?
+A: Browsers build the page structure from the nesting. Incorrect nesting produces unpredictable layout and makes the page harder to style, script and read with assistive technology.
+@03
+V: A product page built live from headings, paragraphs, a list, a link and an image.
+V: Heading hierarchy drawn as an outline tree from h1 to h3.
+V: Screen reader simulation reading an image with alt text and one without.
+Q: Why should a page normally have only one h1?
+A: The h1 names the main topic of the page. A single clear top heading supports accessibility tools and search engines.
+Q: What is the purpose of the alt attribute on an image?
+A: It provides a text alternative for people using screen readers and is shown if the image fails to load. Decorative images use an empty alt="".
+Q: What is the difference between an absolute and a relative link?
+A: An absolute link includes the full address, such as https://example.com/about. A relative link points to a location relative to the current page, such as about.html.
+@04
+V: A page wireframe built entirely from div elements morphing into header, nav, main, article, aside and footer.
+V: Accessibility tree view showing landmarks appearing once semantic elements are used.
+V: Side by side search result preview comparing a semantic page with a div-only page.
+Q: What is semantic HTML?
+A: Using elements that describe the meaning of their content, such as nav, main, article and footer, rather than generic containers.
+Q: How does semantic HTML help users of assistive technology?
+A: Screen readers expose landmarks and element roles, so users can jump directly to navigation, main content or headings.
+Q: When is a div still appropriate?
+A: When no semantic element describes the content, usually for a grouping used only for layout or styling.
+@05
+V: A contact form assembled field by field: label, input type, required attribute, submit button.
+V: Mobile keyboard mockups changing as the input type switches between text, email, tel and number.
+V: Browser validation tooltip appearing when the form is submitted with an empty required field.
+Q: Why should every input have a matching label?
+A: The label describes the field, is read by screen readers and enlarges the clickable area. It is linked with for and id, or by wrapping the input.
+Q: What does the name attribute on an input control?
+A: The key under which the field's value is sent when the form is submitted.
+Q: Is browser validation enough to protect a server?
+A: No. Users can bypass it easily, so the server must validate every value again.
+@06
+V: The same unstyled page transformed step by step as CSS rules are added for font, colour and spacing.
+V: Rule anatomy callouts: selector, property, value, declaration block.
+V: Specificity ladder showing element, class and id selectors, with the winning rule highlighted in DevTools.
+Q: What are the three ways to add CSS to a page, and which is preferred?
+A: Inline styles, a style element in the head, and an external stylesheet linked with link. External stylesheets are preferred because they keep styling separate and reusable.
+Q: Which wins when two rules target the same element: a class selector or an element selector?
+A: The class selector, because it has higher specificity. With equal specificity, the rule that appears later wins.
+Q: What does the cascade mean in CSS?
+A: The process the browser uses to decide which rule applies when several match, based on importance, specificity and source order.
+@07
+V: Box model diagram expanding layer by layer: content, padding, border, margin, with measurements labelled.
+V: DevTools box model panel shown for a real card element.
+V: Width comparison of the same card with box-sizing: content-box and border-box.
+Q: Name the four layers of the CSS box model from inside to outside.
+A: Content, padding, border, margin.
+Q: Why do many projects set box-sizing: border-box?
+A: The declared width then includes padding and border, so elements keep the size you set and layouts are easier to predict.
+Q: What is the difference between a block and an inline element?
+A: A block element starts on a new line and takes the full available width. An inline element sits within a line of text and only takes the width of its content.
+@08
+Q: When is Flexbox a better choice than Grid?
+A: For laying out items along one direction, such as a navigation bar or a row of buttons. Grid suits two-dimensional layouts with rows and columns.
+Q: What does justify-content control in a flex container?
+A: How items are distributed along the main axis, for example start, center or space-between.
+Q: What does grid-template-columns: repeat(3, 1fr) create?
+A: Three columns that share the available width equally.
+@09
+V: One layout shown at phone, tablet and desktop widths, reflowing as a breakpoint is crossed.
+V: Code view of a mobile-first stylesheet with a min-width media query highlighted.
+V: DevTools device toolbar used to test the page at several widths.
+Q: What does mobile-first design mean in CSS?
+A: Writing base styles for small screens first, then adding min-width media queries to adjust the layout for larger screens.
+Q: Why is the viewport meta tag needed?
+A: Without it, mobile browsers render the page at a desktop width and shrink it, so media queries and readable text sizes do not work as intended.
+Q: Why are relative units such as rem and percentages useful in responsive design?
+A: They scale with the user's font settings or the container size, so layouts adapt rather than breaking at fixed pixel sizes.
+@10
+V: A stylesheet with repeated colour values refactored to CSS custom properties defined once in :root.
+V: Folder tree for organised CSS: base, layout, components, utilities.
+V: A button component shown with BEM-style class names for its variants.
+Q: What problem do CSS custom properties solve?
+A: They let a value, such as a brand colour, be defined once and reused, so a change updates every place that uses it.
+Q: Why use class names that describe a component rather than its appearance?
+A: Appearance changes over time. A name such as .card-title stays accurate when the colour or size changes, while a name such as .blue-text becomes misleading.
+Q: What risk comes from using many id selectors for styling?
+A: Their high specificity makes rules hard to override, which leads to more specific selectors and !important.
+@11
+V: Browser with the console open, running simple statements and showing results.
+V: Variable boxes labelled const and let, with a reassignment allowed for let and rejected for const.
+V: A button click wired to a function that changes text on the page, as a first glimpse of interactivity.
+Q: What is the difference between let and const?
+A: let declares a variable that can be reassigned. const declares a binding that cannot be reassigned, although an object or array it holds can still be changed.
+Q: Why is var avoided in modern JavaScript?
+A: It is function-scoped rather than block-scoped and is hoisted in confusing ways, which causes subtle bugs.
+Q: What is the difference between == and ===?
+A: == converts types before comparing, so "5" == 5 is true. === compares value and type without conversion, so "5" === 5 is false.
+@12
+V: An array of products drawn as indexed boxes, transformed by map, filtered by filter and totalled by reduce.
+V: An object drawn as a labelled card with keys and values, accessed with dot and bracket notation.
+V: Destructuring animation pulling name and price out of a product object into variables.
+Q: What does map() return?
+A: A new array of the same length, containing the result of calling the callback on each element.
+Q: What is the difference between filter() and find()?
+A: filter() returns a new array of every matching element. find() returns the first matching element, or undefined.
+Q: When would you use bracket notation instead of dot notation on an object?
+A: When the key is stored in a variable or is not a valid identifier, for example product[field] or data["first-name"].
+@13
+V: The DOM tree drawn beside the HTML that produced it, with nodes lighting up as they are selected.
+V: Live demo adding items to a list with createElement and append, and the tree updating.
+V: Comparison of textContent and innerHTML with a script tag injected into user input.
+Q: What is the DOM?
+A: The Document Object Model: the browser's tree representation of the page that JavaScript can read and change.
+Q: Why is textContent safer than innerHTML for displaying user input?
+A: textContent treats the value as plain text. innerHTML parses it as HTML, which can let injected markup or scripts run (cross-site scripting).
+Q: What does document.querySelector() return?
+A: The first element that matches the CSS selector, or null if none matches.
+@14
+V: A button click shown as an event travelling from the button up through its parent elements.
+V: Code view of addEventListener with the event object logged in the console.
+V: A form submit intercepted with preventDefault, showing the page no longer reloads.
+Q: What does event.preventDefault() do on a form submit?
+A: It stops the browser's default action of submitting the form and reloading the page, so JavaScript can handle the data.
+Q: What is event delegation?
+A: Attaching one listener to a parent element and using event.target to handle events from its children, including children added later.
+Q: Why is addEventListener preferred over onclick attributes in HTML?
+A: It keeps behaviour separate from markup and allows several listeners on the same element.
+@15
+V: Registration form with inline error messages appearing as each field is validated on blur.
+V: Browser DevTools Application tab showing a value saved to localStorage and surviving a page reload.
+V: Warning card listing what must never be stored in localStorage, such as passwords and tokens.
+Q: Why validate a form in the browser if the server validates too?
+A: To give users immediate, specific feedback and avoid unnecessary requests. Server validation is still required for security.
+Q: What type of value does localStorage store?
+A: Strings only. Objects must be converted with JSON.stringify() and read back with JSON.parse().
+Q: Why should sensitive data not be stored in localStorage?
+A: Any script running on the page can read it, so a cross-site scripting flaw would expose it.
+@16
+V: Timeline showing synchronous code blocking the page beside asynchronous code continuing while a request waits.
+V: Promise states drawn as pending, fulfilled and rejected.
+V: The same request written with then() chains and then with async and await, with matching lines highlighted.
+Q: Why is asynchronous code needed in the browser?
+A: Network requests and timers take time. Asynchronous code lets the page stay responsive while waiting instead of freezing.
+Q: What are the three states of a promise?
+A: Pending, fulfilled and rejected.
+Q: How are errors handled when using async and await?
+A: With try and catch around the awaited call, or with .catch() on the promise.
+@17
+V: Request and response animation between the browser and a public API, with the JSON body expanding into readable fields.
+V: Network tab capture showing the request URL, method, status code and response.
+V: Loading, success and error states of the same product list shown one after another.
+Q: Does fetch() reject the promise when the server returns a 404 or 500 status?
+A: No. It only rejects on network failure. You must check response.ok or response.status yourself.
+Q: Why should an interface show a loading state and an error state?
+A: Users need to know that data is coming, and what went wrong if it does not, rather than seeing a blank or frozen page.
+Q: What does response.json() do?
+A: It reads the response body and parses it from JSON into a JavaScript value. It returns a promise.
+@18
+Q: What is the difference between a named export and a default export?
+A: A module can have many named exports, imported by their exact names in braces. It can have one default export, which the importer can name freely.
+Q: What problem does TypeScript solve?
+A: It adds static types, so mistakes such as passing the wrong kind of value or misspelling a property are caught before the code runs.
+Q: Does TypeScript type checking run in the browser?
+A: No. TypeScript is compiled to JavaScript and the types are removed. Checking happens during development and build.
+@19
+Q: Why use a build tool such as Vite for a frontend project?
+A: It provides a fast development server, bundles and optimises files for production and supports TypeScript and modules without manual setup.
+Q: What should a frontend project README include?
+A: A description, setup and run instructions, available scripts, project structure and any environment configuration required.
+Q: Why should a project be checked with a linter before it is shared?
+A: A linter finds likely bugs and style problems automatically and keeps code consistent across contributors.

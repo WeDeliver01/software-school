@@ -133,6 +133,13 @@ In this module, you will begin creating the part of an application that users se
 
 4. What does HTTPS provide beyond ordinary HTTP?
 
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It requests resources from servers, then interprets the HTML, CSS and JavaScript it receives and renders them as an interactive page.
+2. A client, such as a browser, sends requests. A server listens for requests and responds with data or files.
+3. The structure and meaning of the content on a page: headings, paragraphs, links, images, forms and other elements.
+4. Encryption of traffic between browser and server, verification of the server's identity through a TLS certificate, and protection against data being read or altered in transit.
+
 #### Practical exercise
 
 Students must inspect three websites and identify:
@@ -179,6 +186,12 @@ The doctype declaration identifies the document as HTML. The html element contai
 
 Once you understand this structure, you can begin building the foundation of any website.
 
+#### Visual direction
+
+- Editor and browser side by side: typing a minimal HTML document and refreshing to show each element appear.
+- Element anatomy callouts on one tag: opening tag, attribute, content, closing tag.
+- Nesting drawn as boxes inside boxes, from html to head and body down to a paragraph.
+
 #### Code demonstration
 
 ```html
@@ -206,6 +219,20 @@ Create a personal introduction webpage containing:
 - A short biography.
 - Three interests.
 - A section describing why you want to become a software engineer.
+
+#### Knowledge check
+
+1. What is the purpose of <!DOCTYPE html>?
+
+2. What is the difference between the head and the body of an HTML document?
+
+3. Why does correct nesting of elements matter?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It tells the browser to render the page in standards mode using modern HTML rules.
+2. The head holds information about the page, such as the title, character set and links to stylesheets. The body holds the visible content.
+3. Browsers build the page structure from the nesting. Incorrect nesting produces unpredictable layout and makes the page harder to style, script and read with assistive technology.
 
 **Competency:** `HTML_FUNDAMENTALS_01`
 
@@ -241,6 +268,12 @@ Links can point to other pages on the same website or to external websites.
 
 As you build more complex websites, organising these resources correctly becomes increasingly important.
 
+#### Visual direction
+
+- A product page built live from headings, paragraphs, a list, a link and an image.
+- Heading hierarchy drawn as an outline tree from h1 to h3.
+- Screen reader simulation reading an image with alt text and one without.
+
 #### Code demonstration
 
 ```html
@@ -271,6 +304,20 @@ Create a product information page containing:
 - A product image.
 - A list of features.
 - A link to a contact page.
+
+#### Knowledge check
+
+1. Why should a page normally have only one h1?
+
+2. What is the purpose of the alt attribute on an image?
+
+3. What is the difference between an absolute and a relative link?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The h1 names the main topic of the page. A single clear top heading supports accessibility tools and search engines.
+2. It provides a text alternative for people using screen readers and is shown if the image fails to load. Decorative images use an empty alt="".
+3. An absolute link includes the full address, such as https://example.com/about. A relative link points to a location relative to the current page, such as about.html.
 
 **Competency:** `HTML_FUNDAMENTALS_02`
 
@@ -306,6 +353,12 @@ A typical webpage may contain a header, navigation, main content, sections and a
 
 Using these elements appropriately is part of writing professional frontend code.
 
+#### Visual direction
+
+- A page wireframe built entirely from div elements morphing into header, nav, main, article, aside and footer.
+- Accessibility tree view showing landmarks appearing once semantic elements are used.
+- Side by side search result preview comparing a semantic page with a div-only page.
+
 #### Code demonstration
 
 ```html
@@ -338,6 +391,20 @@ Using these elements appropriately is part of writing professional frontend code
 #### Practical exercise
 
 Refactor the personal webpage from Lesson 02 to use semantic HTML appropriately.
+
+#### Knowledge check
+
+1. What is semantic HTML?
+
+2. How does semantic HTML help users of assistive technology?
+
+3. When is a div still appropriate?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Using elements that describe the meaning of their content, such as nav, main, article and footer, rather than generic containers.
+2. Screen readers expose landmarks and element roles, so users can jump directly to navigation, main content or headings.
+3. When no semantic element describes the content, usually for a grouping used only for layout or styling.
 
 **Competency:** `HTML_SEMANTICS_01`
 
@@ -376,6 +443,12 @@ However, browser-side validation should never be the only validation used by a p
 
 In later modules, you will learn how frontend forms communicate with backend APIs to submit information securely.
 
+#### Visual direction
+
+- A contact form assembled field by field: label, input type, required attribute, submit button.
+- Mobile keyboard mockups changing as the input type switches between text, email, tel and number.
+- Browser validation tooltip appearing when the form is submitted with an empty required field.
+
 #### Code demonstration
 
 ```html
@@ -413,6 +486,20 @@ Create a customer registration form containing:
 - Customer type.
 - Terms and conditions checkbox.
 - Submit button.
+
+#### Knowledge check
+
+1. Why should every input have a matching label?
+
+2. What does the name attribute on an input control?
+
+3. Is browser validation enough to protect a server?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The label describes the field, is read by screen readers and enlarges the clickable area. It is linked with for and id, or by wrapping the input.
+2. The key under which the field's value is sent when the form is submitted.
+3. No. Users can bypass it easily, so the server must validate every value again.
 
 **Competency:** `HTML_FORMS_01`
 
@@ -454,6 +541,12 @@ CSS can be written directly inside an HTML document, but professional projects g
 
 As you progress, you will learn how to use CSS to build polished, responsive interfaces.
 
+#### Visual direction
+
+- The same unstyled page transformed step by step as CSS rules are added for font, colour and spacing.
+- Rule anatomy callouts: selector, property, value, declaration block.
+- Specificity ladder showing element, class and id selectors, with the winning rule highlighted in DevTools.
+
 #### Code demonstration
 
 ```css
@@ -483,6 +576,20 @@ Style the personal website from the previous lessons:
 - Set a readable font.
 - Style hyperlinks.
 - Create a consistent button design.
+
+#### Knowledge check
+
+1. What are the three ways to add CSS to a page, and which is preferred?
+
+2. Which wins when two rules target the same element: a class selector or an element selector?
+
+3. What does the cascade mean in CSS?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Inline styles, a style element in the head, and an external stylesheet linked with link. External stylesheets are preferred because they keep styling separate and reusable.
+2. The class selector, because it has higher specificity. With equal specificity, the rule that appears later wins.
+3. The process the browser uses to decide which rule applies when several match, based on importance, specificity and source order.
 
 **Competency:** `CSS_FUNDAMENTALS_01`
 
@@ -520,6 +627,12 @@ A common source of confusion is that the default CSS box-sizing behaviour can af
 
 Many developers use border-box sizing because it makes width and height calculations more predictable.
 
+#### Visual direction
+
+- Box model diagram expanding layer by layer: content, padding, border, margin, with measurements labelled.
+- DevTools box model panel shown for a real card element.
+- Width comparison of the same card with box-sizing: content-box and border-box.
+
 #### Code demonstration
 
 ```css
@@ -544,6 +657,20 @@ Create three product cards and control:
 - Border thickness.
 - External spacing.
 - Rounded corners.
+
+#### Knowledge check
+
+1. Name the four layers of the CSS box model from inside to outside.
+
+2. Why do many projects set box-sizing: border-box?
+
+3. What is the difference between a block and an inline element?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Content, padding, border, margin.
+2. The declared width then includes padding and border, so elements keep the size you set and layouts are easier to predict.
+3. A block element starts on a new line and takes the full available width. An inline element sits within a line of text and only takes the width of its content.
 
 **Competency:** `CSS_LAYOUT_01`
 
@@ -616,6 +743,20 @@ Build a product catalogue containing six cards.
 - One column on a narrow mobile screen.
 - Consistent spacing between cards.
 
+#### Knowledge check
+
+1. When is Flexbox a better choice than Grid?
+
+2. What does justify-content control in a flex container?
+
+3. What does grid-template-columns: repeat(3, 1fr) create?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. For laying out items along one direction, such as a navigation bar or a row of buttons. Grid suits two-dimensional layouts with rows and columns.
+2. How items are distributed along the main axis, for example start, center or space-between.
+3. Three columns that share the available width equally.
+
 **Competency:** `CSS_LAYOUT_02`
 
 ### Lesson 09: Responsive Web Design
@@ -652,6 +793,12 @@ We can also use flexible units and responsive layout systems to prevent content 
 
 Responsive design is not simply about making a website smaller. It is about ensuring that the experience remains useful and accessible across devices.
 
+#### Visual direction
+
+- One layout shown at phone, tablet and desktop widths, reflowing as a breakpoint is crossed.
+- Code view of a mobile-first stylesheet with a min-width media query highlighted.
+- DevTools device toolbar used to test the page at several widths.
+
 #### Code demonstration
 
 ```css
@@ -685,6 +832,20 @@ Test it at:
 - 1024px.
 - 1440px.
 - Students should identify and fix overflow, unreadable text and broken layouts.
+
+#### Knowledge check
+
+1. What does mobile-first design mean in CSS?
+
+2. Why is the viewport meta tag needed?
+
+3. Why are relative units such as rem and percentages useful in responsive design?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Writing base styles for small screens first, then adding min-width media queries to adjust the layout for larger screens.
+2. Without it, mobile browsers render the page at a desktop width and shrink it, so media queries and readable text sizes do not work as intended.
+3. They scale with the user's font settings or the container size, so layouts adapt rather than breaking at fixed pixel sizes.
 
 **Competency:** `CSS_RESPONSIVE_01`
 
@@ -721,6 +882,12 @@ Understanding specificity is important because multiple CSS rules can target the
 
 Learning to organise CSS properly will make it easier to work on larger applications and collaborate with other developers.
 
+#### Visual direction
+
+- A stylesheet with repeated colour values refactored to CSS custom properties defined once in :root.
+- Folder tree for organised CSS: base, layout, components, utilities.
+- A button component shown with BEM-style class names for its variants.
+
 #### Code demonstration
 
 ```css
@@ -753,6 +920,20 @@ Refactor the product catalogue stylesheet:
 - Remove duplicate declarations.
 - Organise styles into logical sections.
 - Use consistent class names.
+
+#### Knowledge check
+
+1. What problem do CSS custom properties solve?
+
+2. Why use class names that describe a component rather than its appearance?
+
+3. What risk comes from using many id selectors for styling?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. They let a value, such as a brand colour, be defined once and reused, so a change updates every place that uses it.
+2. Appearance changes over time. A name such as .card-title stays accurate when the colour or size changes, while a name such as .blue-text becomes misleading.
+3. Their high specificity makes rules hard to override, which leads to more specific selectors and !important.
 
 **Competency:** `CSS_ENGINEERING_01`
 
@@ -789,6 +970,12 @@ You have already learned many of these programming concepts using Python. Now yo
 
 The syntax is different, but many of the underlying programming principles remain the same.
 
+#### Visual direction
+
+- Browser with the console open, running simple statements and showing results.
+- Variable boxes labelled const and let, with a reassignment allowed for let and rejected for const.
+- A button click wired to a function that changes text on the page, as a first glimpse of interactivity.
+
 #### Code demonstration
 
 ```javascript
@@ -817,6 +1004,20 @@ Create a JavaScript programme that:
 - Calculates a discount.
 - Determines whether free delivery applies.
 - Displays the results in the browser console.
+
+#### Knowledge check
+
+1. What is the difference between let and const?
+
+2. Why is var avoided in modern JavaScript?
+
+3. What is the difference between == and ===?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. let declares a variable that can be reassigned. const declares a binding that cannot be reassigned, although an object or array it holds can still be changed.
+2. It is function-scoped rather than block-scoped and is hoisted in confusing ways, which causes subtle bugs.
+3. == converts types before comparing, so "5" == 5 is true. === compares value and type without conversion, so "5" === 5 is false.
 
 **Competency:** `JAVASCRIPT_FUNDAMENTALS_01`
 
@@ -853,6 +1054,12 @@ JavaScript also provides useful array methods for filtering, transforming and se
 
 Learning to work with arrays and objects will prepare you for building more sophisticated frontend applications.
 
+#### Visual direction
+
+- An array of products drawn as indexed boxes, transformed by map, filtered by filter and totalled by reduce.
+- An object drawn as a labelled card with keys and values, accessed with dot and bracket notation.
+- Destructuring animation pulling name and price out of a product object into variables.
+
 #### Code demonstration
 
 ```javascript
@@ -884,6 +1091,20 @@ Create a product collection and:
 - Find a product by its ID.
 - Filter products below R300.
 - Calculate the total value of all products.
+
+#### Knowledge check
+
+1. What does map() return?
+
+2. What is the difference between filter() and find()?
+
+3. When would you use bracket notation instead of dot notation on an object?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A new array of the same length, containing the result of calling the callback on each element.
+2. filter() returns a new array of every matching element. find() returns the first matching element, or undefined.
+3. When the key is stored in a variable or is not a valid identifier, for example product[field] or data["first-name"].
 
 **Competency:** `JAVASCRIPT_DATA_01`
 
@@ -918,6 +1139,12 @@ JavaScript can update the cart count without requiring the entire webpage to rel
 
 This interaction between JavaScript and the DOM is one of the foundations of modern frontend development.
 
+#### Visual direction
+
+- The DOM tree drawn beside the HTML that produced it, with nodes lighting up as they are selected.
+- Live demo adding items to a list with createElement and append, and the tree updating.
+- Comparison of textContent and innerHTML with a script tag injected into user input.
+
 #### Code demonstration
 
 HTML:
@@ -951,6 +1178,20 @@ Create an interactive shopping cart counter:
 - Remove an item.
 - Prevent the count from becoming negative.
 - Update the page immediately.
+
+#### Knowledge check
+
+1. What is the DOM?
+
+2. Why is textContent safer than innerHTML for displaying user input?
+
+3. What does document.querySelector() return?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The Document Object Model: the browser's tree representation of the page that JavaScript can read and change.
+2. textContent treats the value as plain text. innerHTML parses it as HTML, which can let injected markup or scripts run (cross-site scripting).
+3. The first element that matches the CSS selector, or null if none matches.
 
 **Competency:** `JAVASCRIPT_DOM_01`
 
@@ -987,6 +1228,12 @@ We can also listen for form submissions, validate the information and decide whe
 
 Events are essential because they allow the browser interface to respond to what users are doing.
 
+#### Visual direction
+
+- A button click shown as an event travelling from the button up through its parent elements.
+- Code view of addEventListener with the event object logged in the console.
+- A form submit intercepted with preventDefault, showing the page no longer reloads.
+
 #### Code demonstration
 
 ```javascript
@@ -1007,6 +1254,20 @@ Create an interactive contact form that:
 - Reads the entered information.
 - Displays a confirmation message.
 - Prevents submission when required information is missing.
+
+#### Knowledge check
+
+1. What does event.preventDefault() do on a form submit?
+
+2. What is event delegation?
+
+3. Why is addEventListener preferred over onclick attributes in HTML?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It stops the browser's default action of submitting the form and reloading the page, so JavaScript can handle the data.
+2. Attaching one listener to a parent element and using event.target to handle events from its children, including children added later.
+3. It keeps behaviour separate from markup and allows several listeners on the same element.
 
 **Competency:** `JAVASCRIPT_EVENTS_01`
 
@@ -1043,6 +1304,12 @@ Both store data as strings, so we commonly use JSON to convert structured JavaSc
 
 Browser storage is useful for preferences and simple application state. It should not be treated as a secure database or used to store sensitive credentials or confidential information.
 
+#### Visual direction
+
+- Registration form with inline error messages appearing as each field is validated on blur.
+- Browser DevTools Application tab showing a value saved to localStorage and surviving a page reload.
+- Warning card listing what must never be stored in localStorage, such as passwords and tokens.
+
 #### Code demonstration
 
 ```javascript
@@ -1072,6 +1339,20 @@ Build a simple customer preference form:
 - Save the information to localStorage.
 - Restore it when the page is reopened.
 - Provide a button to clear the saved preferences.
+
+#### Knowledge check
+
+1. Why validate a form in the browser if the server validates too?
+
+2. What type of value does localStorage store?
+
+3. Why should sensitive data not be stored in localStorage?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. To give users immediate, specific feedback and avoid unnecessary requests. Server validation is still required for security.
+2. Strings only. Objects must be converted with JSON.stringify() and read back with JSON.parse().
+3. Any script running on the page can read it, so a cross-site scripting flaw would expose it.
 
 **Competency:** `JAVASCRIPT_STORAGE_01`
 
@@ -1112,6 +1393,12 @@ We also need to handle failures because an asynchronous request might not succee
 
 This is an essential concept because modern websites regularly communicate with servers, databases through APIs, and external services.
 
+#### Visual direction
+
+- Timeline showing synchronous code blocking the page beside asynchronous code continuing while a request waits.
+- Promise states drawn as pending, fulfilled and rejected.
+- The same request written with then() chains and then with async and await, with matching lines highlighted.
+
 #### Code demonstration
 
 ```javascript
@@ -1145,6 +1432,20 @@ Create a simulated loading interface:
 - Display the result.
 - Handle an error scenario.
 - Prevent repeated requests while the operation is pending.
+
+#### Knowledge check
+
+1. Why is asynchronous code needed in the browser?
+
+2. What are the three states of a promise?
+
+3. How are errors handled when using async and await?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Network requests and timers take time. Asynchronous code lets the page stay responsive while waiting instead of freezing.
+2. Pending, fulfilled and rejected.
+3. With try and catch around the awaited call, or with .catch() on the promise.
 
 **Competency:** `JAVASCRIPT_ASYNC_01`
 
@@ -1186,6 +1487,12 @@ We can use the fetch function to send requests and process responses.
 
 This is one of the most important skills in frontend engineering because it allows a website to work with real data rather than only displaying information that has been hardcoded into the page.
 
+#### Visual direction
+
+- Request and response animation between the browser and a public API, with the JSON body expanding into readable fields.
+- Network tab capture showing the request URL, method, status code and response.
+- Loading, success and error states of the same product list shown one after another.
+
 #### Code demonstration
 
 ```javascript
@@ -1223,6 +1530,20 @@ Build a product catalogue that:
 - Important security concept
 
 Students must understand that frontend code is visible to users. Private API keys, database credentials and secret tokens must not be embedded in client-side JavaScript.
+
+#### Knowledge check
+
+1. Does fetch() reject the promise when the server returns a 404 or 500 status?
+
+2. Why should an interface show a loading state and an error state?
+
+3. What does response.json() do?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. No. It only rejects on network failure. You must check response.ok or response.status yourself.
+2. Users need to know that data is coming, and what went wrong if it does not, rather than seeing a blank or frozen page.
+3. It reads the response body and parses it from JSON into a JavaScript value. It returns a promise.
 
 **Competency:** `JAVASCRIPT_API_01`
 
@@ -1313,6 +1634,20 @@ Students must:
 - Import and export functions between files.
 - Correct type errors reported by the compiler.
 
+#### Knowledge check
+
+1. What is the difference between a named export and a default export?
+
+2. What problem does TypeScript solve?
+
+3. Does TypeScript type checking run in the browser?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A module can have many named exports, imported by their exact names in braces. It can have one default export, which the importer can name freely.
+2. It adds static types, so mistakes such as passing the wrong kind of value or misspelling a property are caught before the code runs.
+3. No. TypeScript is compiled to JavaScript and the types are removed. Checking happens during development and build.
+
 **Competency:** `TYPESCRIPT_FOUNDATIONS_01`
 
 ### Lesson 19: Frontend Project Engineering
@@ -1361,6 +1696,20 @@ Audit the website built in the previous lessons:
 - Optimise oversized images.
 - Check for broken links.
 - Document any defects found and corrected.
+
+#### Knowledge check
+
+1. Why use a build tool such as Vite for a frontend project?
+
+2. What should a frontend project README include?
+
+3. Why should a project be checked with a linter before it is shared?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It provides a fast development server, bundles and optimises files for production and supports TypeScript and modules without manual setup.
+2. A description, setup and run instructions, available scripts, project structure and any environment configuration required.
+3. A linter finds likely bugs and style problems automatically and keeps code consistent across contributors.
 
 **Competency:** `FRONTEND_ENGINEERING_01`
 

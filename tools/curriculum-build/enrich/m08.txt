@@ -1,0 +1,162 @@
+@01
+A: Development data is often test data that is reset or changed freely. Separation protects real customer data from accidental changes, deletions and exposure during development.
+A: Staging is a production-like environment for testing releases with realistic configuration before they reach real users.
+A: No. They belong in a secrets manager or the server's protected environment configuration, and any committed credential must be rotated.
+@02
+V: Linux directory tree drawn from / with /etc, /var, /home and /usr labelled by purpose.
+V: Terminal capture of navigation, file creation, permissions and process commands.
+V: Permission string -rwxr-x--- decoded into owner, group and others.
+A: /var/log holds system and application log files. chmod changes a file's permissions, which control who can read, write and execute it.
+Q: What does sudo do?
+A: It runs a single command with elevated, usually root, privileges for an authorised user.
+Q: How can you see which processes are using the most CPU or memory?
+A: With top or htop, or ps aux sorted by usage.
+@03
+V: Fresh server hardening checklist ticked off live: updates, new user, SSH keys, disabling root login, firewall.
+V: systemd unit file for the application, with systemctl status showing it running.
+V: journalctl output following the service logs.
+A: If the application is compromised, an attacker only gains that user's limited permissions rather than full control of the server.
+Q: Why use SSH keys instead of passwords?
+A: Keys are far harder to guess or brute-force, and password logins can then be disabled entirely.
+Q: What does a systemd service provide for an application?
+A: Automatic start at boot, restart on failure, log collection and standard start and stop commands.
+@04
+V: Packet journey from a laptop through the internet to a server's IP address and port.
+V: A server drawn as a building with numbered doors for ports 22, 80, 443 and 5432.
+V: Firewall rules allowing 22, 80 and 443 while blocking the database port.
+A: An IP address identifies a machine on a network. A port identifies a specific service on that machine.
+A: An exposed database can be attacked directly through brute-force or exploits. Keeping it internal means only the application can reach it.
+A: Encryption, server authentication through certificates and integrity protection, so data cannot be read or altered in transit.
+@05
+V: DNS lookup animation from browser to resolver to root, TLD and authoritative servers and back with an IP address.
+V: DNS records table for a domain: A, AAAA, CNAME, MX, TXT.
+V: dig output for the academy domain with the TTL highlighted.
+A: An A record maps a name directly to an IPv4 address. A CNAME record makes a name an alias of another name, which is then resolved to an address.
+Q: What is TTL in a DNS record?
+A: Time to live: how long resolvers may cache the record before looking it up again.
+Q: Why might a DNS change not appear immediately for everyone?
+A: Resolvers keep cached answers until the old record's TTL expires.
+@06
+V: A browser's developer tools exposing a key bundled into frontend code.
+V: .env file stored locally, excluded by .gitignore, with .env.example committed instead.
+V: Secret flow from a secrets manager into the production environment at start-up.
+A: Frontend code is downloaded to every user's browser, so anyone can read the password and connect to the database directly.
+A: They usually contain secrets and machine-specific settings. A committed .env exposes those secrets to anyone with repository access.
+A: No. They are a way of supplying configuration. Some values, such as a port or a log level, are not secret, while others are, and must be protected.
+@07
+V: Development and production builds compared by size, speed and debugging features.
+V: Build command output producing an optimised bundle and compiled server files.
+V: A production process started with NODE_ENV=production and a process manager.
+A: Development servers prioritise fast reloads and debugging over performance and security. They are slower and may expose detailed errors and source information.
+Q: Why should the build process be repeatable?
+A: The same source must produce the same output in every environment, so what was tested is what is deployed.
+Q: What is a lockfile used for?
+A: It pins the exact versions of every dependency, so installs are consistent across machines and over time.
+@08
+V: Image drawn as a recipe with stacked layers and containers as meals made from it.
+V: Dockerfile written line by line, with each instruction creating a layer.
+V: docker build and docker run in the terminal, with the application responding in the browser.
+A: An image is a read-only template containing the application and its dependencies. A container is a running instance created from an image.
+A: It defines, step by step, how to build the image: the base image, files to copy, commands to run and how to start the application.
+A: If the application is compromised, a root user inside the container has more power to damage the container and attempt to escape to the host.
+@09
+V: docker-compose.yml shown beside a diagram of the app, database and proxy services it defines.
+V: docker compose up starting the services in order, with health checks turning green.
+V: Internal network diagram with only the proxy port published to the host.
+A: Services can talk to each other by name while staying hidden from the outside world. A health check verifies that a service is actually ready to work, for example that it responds on its port or endpoint, not just that its process is running.
+Q: What does depends_on with a health condition achieve?
+A: A service waits until the service it depends on reports healthy before starting.
+Q: How do services find each other in Docker Compose?
+A: By service name, through Compose's built-in DNS on the shared network.
+@10
+V: Container deleted and recreated, with data lost from its filesystem but kept in a volume.
+V: Named volume and bind mount compared on a diagram.
+V: Two networks separating the public-facing proxy from the database.
+A: The container's writable layer is deleted with the container. A volume is managed separately and keeps data across container restarts, replacements and upgrades.
+Q: When is a bind mount useful?
+A: In development, to share source code from the host into a container so changes appear immediately.
+Q: Why put the database on a network that the proxy cannot reach?
+A: It limits exposure. Only the services that need the database can connect to it.
+@11
+V: Request flow: browser to Nginx, then proxied to the application container, with the response returning.
+V: Nginx configuration written block by block: server, listen, server_name, location, proxy_pass.
+V: Nginx serving static files directly while forwarding API calls.
+A: A forward proxy acts for clients, sending their requests out to the internet. A reverse proxy acts for servers, receiving incoming requests and forwarding them to backend services.
+Q: Name two jobs a reverse proxy commonly performs.
+A: TLS termination and routing requests to the right service. Others include serving static files, compression, rate limiting and load balancing.
+Q: Why must the proxy forward headers such as X-Forwarded-For?
+A: Without them, the application only sees the proxy's address and cannot know the real client IP address or protocol.
+@12
+V: TLS handshake drawn step by step: hello, certificate, key exchange, encrypted session.
+V: Certbot obtaining a certificate, with the browser padlock appearing.
+V: Certificate expiry date and automatic renewal timer shown.
+A: TLS protects data in transit between client and server: it encrypts it, proves the server's identity and detects tampering. Renewal matters because certificates expire, and an expired certificate makes browsers block or warn users away from the site.
+Q: What does a certificate authority do?
+A: It verifies that the requester controls a domain and issues a signed certificate that browsers trust.
+Q: Why redirect HTTP requests to HTTPS?
+A: So every connection is encrypted, even when a user types the address without https.
+@13
+V: Pipeline drawn as stages: commit, build, test, scan, deliver, deploy.
+V: Continuous delivery with a manual approval gate compared with continuous deployment with none.
+V: Feedback time shown from a push to a failed test notification.
+A: In continuous delivery every change is kept releasable, but deploying to production needs a manual decision. In continuous deployment every change that passes the pipeline goes to production automatically.
+Q: What is continuous integration?
+A: Merging small changes into the shared branch frequently, with each change built and tested automatically.
+Q: Why build the deployment artifact once and promote it through environments?
+A: The exact artifact that was tested is the one deployed, which avoids differences between builds.
+@14
+V: Workflow YAML written step by step: triggers, jobs, steps, actions.
+V: GitHub Actions run with a failed test step stopping the deploy job.
+V: Repository secrets used in a workflow, with their values masked in the logs.
+A: Continuing would deploy code that is known to be broken. Stopping the pipeline keeps defects out of production.
+Q: Where should credentials used by a workflow be stored?
+A: In the repository or organisation secrets, or through OIDC federation, never in the workflow file.
+Q: What does caching dependencies in a workflow achieve?
+A: Faster runs, because packages are not downloaded again on every run.
+@15
+V: Shared responsibility diagram for a VPS, managed platform and serverless option.
+V: Server provisioning walkthrough: region, size, SSH key, firewall.
+V: Monthly cost estimate comparing options for the academy platform.
+A: Operating system updates and security patches, firewall and SSH access, monitoring, backups, scaling, certificate renewal and incident response.
+Q: What is one advantage of a managed database service over running your own?
+A: The provider handles backups, patching, failover and monitoring.
+Q: Why choose a server region close to users?
+A: Lower latency, and possibly data residency requirements.
+@16
+V: Full deployment architecture: DNS, Nginx with TLS, application containers, internal database, volumes.
+V: Deployment script run end to end, with the site checked in the browser afterwards.
+V: Rollback to the previous image tag after a failed release.
+A: Only the application needs to reach it. An internal network removes the risk of direct attacks from the internet.
+Q: What should be checked immediately after a deployment?
+A: Health checks, key user journeys, error rates in the logs and that database migrations completed.
+Q: Why tag images with a version or commit hash rather than only latest?
+A: Each deployment is traceable and rollbacks can return to a known version.
+@17
+V: Log stream compared with a metrics dashboard for the same incident.
+V: Dashboard showing request rate, error rate, latency and resource usage.
+V: Alert firing when the error rate crosses a threshold and being acknowledged.
+A: A log is a timestamped record of an individual event with details. A metric is a numeric measurement aggregated over time, such as requests per minute or error rate.
+Q: What makes a good alert?
+A: It signals a real problem that needs human action, with a clear message and a link to a runbook. Alerts that fire constantly get ignored.
+Q: Why include a request ID in log entries?
+A: It ties together all log lines for one request across services, which makes problems easier to trace.
+@18
+V: Timeline marking the last backup, the failure, the data lost (RPO) and the downtime (RTO).
+V: Automated backup job copying encrypted dumps to separate storage.
+V: Restore drill into a fresh server with row counts verified.
+A: RPO, the recovery point objective, is the maximum acceptable data loss measured in time. RTO, the recovery time objective, is the maximum acceptable time to restore service.
+A: An untested backup may be incomplete, corrupt or impossible to restore within the RTO. Only a test restore proves it works.
+A: If the server fails, is compromised or is deleted, the backup is lost along with the original. Backups need a separate location.
+@19
+V: Incident timeline from alert to diagnosis, mitigation, recovery and review.
+V: Troubleshooting checklist applied to a 502 error from Nginx.
+V: Post-incident review document with blameless findings and actions.
+A: To understand the root cause, record what worked and what did not, and agree actions that prevent a repeat or speed up recovery.
+Q: What is the first priority during a production incident?
+A: Restoring service for users, for example by rolling back, then investigating the root cause.
+Q: What does a 502 Bad Gateway from Nginx usually indicate?
+A: Nginx could not get a valid response from the upstream application, which may be down, crashed or listening on the wrong port.
+@20
+V: Live tour of the deployed application over HTTPS on its domain.
+V: Architecture diagram of the production setup with each component labelled.
+V: Pipeline run, backup restore and monitoring dashboard shown as evidence for assessment.

@@ -127,6 +127,12 @@ Create a configuration plan for a customer management application with separate 
 
 3. Should production credentials be committed to Git?
 
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Development data is often test data that is reset or changed freely. Separation protects real customer data from accidental changes, deletions and exposure during development.
+2. Staging is a production-like environment for testing releases with realistic configuration before they reach real users.
+3. No. They belong in a secrets manager or the server's protected environment configuration, and any committed credential must be rotated.
+
 **Competency:** `PRODUCTION_ENVIRONMENTS_01`
 
 ### Lesson 02: Linux Fundamentals for Developers
@@ -155,6 +161,12 @@ Linux permissions control who can read, write or execute files.
 
 Understanding these concepts makes it possible to operate and troubleshoot servers confidently.
 
+#### Visual direction
+
+- Linux directory tree drawn from / with /etc, /var, /home and /usr labelled by purpose.
+- Terminal capture of navigation, file creation, permissions and process commands.
+- Permission string -rwxr-x--- decoded into owner, group and others.
+
 #### Code demonstration
 
 ```bash
@@ -175,6 +187,16 @@ Navigate a Linux environment, create a directory structure, manage files and ins
 #### Knowledge check
 
 1. What is the purpose of /var/log? What does chmod do?
+
+2. What does sudo do?
+
+3. How can you see which processes are using the most CPU or memory?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. /var/log holds system and application log files. chmod changes a file's permissions, which control who can read, write and execute it.
+2. It runs a single command with elevated, usually root, privileges for an authorised user.
+3. With top or htop, or ps aux sorted by usage.
 
 **Competency:** `LINUX_FUNDAMENTALS_01`
 
@@ -204,6 +226,12 @@ Developers should understand how to inspect running services, restart failed ser
 
 Server administration requires care. A command executed with elevated privileges can modify critical system files or disrupt running applications.
 
+#### Visual direction
+
+- Fresh server hardening checklist ticked off live: updates, new user, SSH keys, disabling root login, firewall.
+- systemd unit file for the application, with systemctl status showing it running.
+- journalctl output following the service logs.
+
 #### Code demonstration
 
 ```bash
@@ -225,6 +253,16 @@ Connect to a disposable Linux server, inspect its resources and create a non-roo
 #### Knowledge check
 
 1. Why should an application normally run as a restricted user instead of root?
+
+2. Why use SSH keys instead of passwords?
+
+3. What does a systemd service provide for an application?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. If the application is compromised, an attacker only gains that user's limited permissions rather than full control of the server.
+2. Keys are far harder to guess or brute-force, and password logins can then be disabled entirely.
+3. Automatic start at boot, restart on failure, log collection and standard start and stop commands.
 
 **Competency:** `LINUX_SERVER_ADMINISTRATION_01`
 
@@ -254,6 +292,12 @@ A server might expose ports 80 and 443 publicly while keeping its database port 
 
 This is an important security principle: not every service running on a server should be publicly accessible.
 
+#### Visual direction
+
+- Packet journey from a laptop through the internet to a server's IP address and port.
+- A server drawn as a building with numbered doors for ports 22, 80, 443 and 5432.
+- Firewall rules allowing 22, 80 and 443 while blocking the database port.
+
 #### Code demonstration
 
 ```bash
@@ -276,6 +320,12 @@ Inspect a server's listening ports and document which services should be publicl
 2. Why should a production database normally not be publicly exposed?
 
 3. What does HTTPS add to HTTP?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An IP address identifies a machine on a network. A port identifies a specific service on that machine.
+2. An exposed database can be attacked directly through brute-force or exploits. Keeping it internal means only the application can reach it.
+3. Encryption, server authentication through certificates and integrity protection, so data cannot be read or altered in transit.
 
 **Competency:** `NETWORKING_FUNDAMENTALS_01`
 
@@ -311,6 +361,12 @@ DNS changes may take time to become visible everywhere because DNS information i
 
 Understanding DNS helps developers configure production websites and troubleshoot connectivity problems.
 
+#### Visual direction
+
+- DNS lookup animation from browser to resolver to root, TLD and authoritative servers and back with an IP address.
+- DNS records table for a domain: A, AAAA, CNAME, MX, TXT.
+- dig output for the academy domain with the TTL highlighted.
+
 #### Code demonstration
 
 ```bash
@@ -327,6 +383,16 @@ Design the DNS configuration for a frontend application, backend API and busines
 #### Knowledge check
 
 1. What is the difference between an A record and a CNAME record?
+
+2. What is TTL in a DNS record?
+
+3. Why might a DNS change not appear immediately for everyone?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An A record maps a name directly to an IPv4 address. A CNAME record makes a name an alias of another name, which is then resolved to an address.
+2. Time to live: how long resolvers may cache the record before looking it up again.
+3. Resolvers keep cached answers until the old record's TTL expires.
 
 **Competency:** `DNS_DOMAIN_CONFIGURATION_01`
 
@@ -358,6 +424,12 @@ Production secrets should be stored in an appropriately protected deployment con
 
 They should also be rotated when exposure is suspected.
 
+#### Visual direction
+
+- A browser's developer tools exposing a key bundled into frontend code.
+- .env file stored locally, excluded by .gitignore, with .env.example committed instead.
+- Secret flow from a secrets manager into the production environment at start-up.
+
 #### Code demonstration
 
 ```javascript
@@ -381,6 +453,12 @@ Configure a sample application using separate development and production environ
 2. Why should .env files generally be excluded from Git?
 
 3. Are environment variables always secret?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Frontend code is downloaded to every user's browser, so anyone can read the password and connect to the database directly.
+2. They usually contain secrets and machine-specific settings. A committed .env exposes those secrets to anyone with repository access.
+3. No. They are a way of supplying configuration. Some values, such as a port or a log level, are not secret, while others are, and must be protected.
 
 **Competency:** `ENVIRONMENT_VARIABLES_SECRETS_01`
 
@@ -406,6 +484,12 @@ Build failures should be investigated rather than ignored.
 
 A successful build also does not guarantee that the application will operate correctly after deployment. Runtime configuration, database connectivity and external integrations still need to be tested.
 
+#### Visual direction
+
+- Development and production builds compared by size, speed and debugging features.
+- Build command output producing an optimised bundle and compiled server files.
+- A production process started with NODE_ENV=production and a process manager.
+
 #### Code demonstration
 
 ```bash
@@ -423,6 +507,16 @@ Build a supplied Next.js application and verify that it starts in production mod
 #### Knowledge check
 
 1. Why is running a development server in production generally inappropriate?
+
+2. Why should the build process be repeatable?
+
+3. What is a lockfile used for?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Development servers prioritise fast reloads and debugging over performance and security. They are slower and may expose detailed errors and source information.
+2. The same source must produce the same output in every environment, so what was tested is what is deployed.
+3. It pins the exact versions of every dependency, so installs are consistent across machines and over time.
 
 **Competency:** `PRODUCTION_BUILD_PROCESS_01`
 
@@ -449,6 +543,12 @@ For example, a Node.js application might use a Node runtime, install dependencie
 Containers are isolated processes, but they share the host operating system kernel. They are not equivalent to full virtual machines and should not be treated as an automatic security boundary.
 
 Docker makes application deployment more repeatable, but images must still be configured, updated and secured properly.
+
+#### Visual direction
+
+- Image drawn as a recipe with stacked layers and containers as meals made from it.
+- Dockerfile written line by line, with each instruction creating a layer.
+- docker build and docker run in the terminal, with the application responding in the browser.
 
 #### Code demonstration
 
@@ -483,6 +583,12 @@ Containerise a simple Node.js application and run it locally.
 
 3. Why should containers not automatically run as root?
 
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An image is a read-only template containing the application and its dependencies. A container is a running instance created from an image.
+2. It defines, step by step, how to build the image: the base image, files to copy, commands to run and how to start the application.
+3. If the application is compromised, a root user inside the container has more power to damage the container and attempt to escape to the host.
+
 **Competency:** `DOCKER_FUNDAMENTALS_01`
 
 ### Lesson 09: Docker Compose
@@ -506,6 +612,12 @@ For example, the backend can communicate with PostgreSQL through an internal ser
 Compose also supports service dependencies and health checks.
 
 However, service startup order does not automatically mean a dependency is ready to accept connections. Applications should implement retry logic or readiness checks where appropriate.
+
+#### Visual direction
+
+- docker-compose.yml shown beside a diagram of the app, database and proxy services it defines.
+- docker compose up starting the services in order, with health checks turning green.
+- Internal network diagram with only the proxy port published to the host.
 
 #### Code demonstration
 
@@ -549,6 +661,16 @@ Create a Compose project containing an API and PostgreSQL database.
 
 1. Why is an internal Docker network useful? What does a health check verify?
 
+2. What does depends_on with a health condition achieve?
+
+3. How do services find each other in Docker Compose?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Services can talk to each other by name while staying hidden from the outside world. A health check verifies that a service is actually ready to work, for example that it responds on its port or endpoint, not just that its process is running.
+2. A service waits until the service it depends on reports healthy before starting.
+3. By service name, through Compose's built-in DNS on the shared network.
+
 **Competency:** `DOCKER_COMPOSE_01`
 
 ### Lesson 10: Persistent Storage and Container Networking
@@ -579,6 +701,12 @@ A production database should generally remain accessible only to authorised inte
 
 Persistent volumes are useful, but they are not backups. Data can still be corrupted, deleted or lost if the underlying storage fails.
 
+#### Visual direction
+
+- Container deleted and recreated, with data lost from its filesystem but kept in a volume.
+- Named volume and bind mount compared on a diagram.
+- Two networks separating the public-facing proxy from the database.
+
 #### Code demonstration
 
 Create a Docker volume, write database records, recreate the database container and verify that the records remain.
@@ -590,6 +718,16 @@ Configure a frontend, API and database with appropriate network boundaries and p
 #### Knowledge check
 
 1. Why is a Docker volume different from the writable filesystem inside a container?
+
+2. When is a bind mount useful?
+
+3. Why put the database on a network that the proxy cannot reach?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The container's writable layer is deleted with the container. A volume is managed separately and keeps data across container restarts, replacements and upgrades.
+2. In development, to share source code from the host into a container so changes appear immediately.
+3. It limits exposure. Only the services that need the database can connect to it.
 
 **Competency:** `CONTAINER_STORAGE_NETWORKING_01`
 
@@ -614,6 +752,12 @@ A reverse proxy can also handle TLS termination, request routing and certain con
 It can provide a consistent public interface while application services remain on private internal networks.
 
 The proxy must be configured carefully. Incorrect forwarding headers, routing rules or timeout settings can cause security and reliability problems.
+
+#### Visual direction
+
+- Request flow: browser to Nginx, then proxied to the application container, with the response returning.
+- Nginx configuration written block by block: server, listen, server_name, location, proxy_pass.
+- Nginx serving static files directly while forwarding API calls.
 
 #### Code demonstration
 
@@ -642,6 +786,16 @@ Configure Nginx to route requests to two local application services.
 
 1. What is the difference between a reverse proxy and a forward proxy?
 
+2. Name two jobs a reverse proxy commonly performs.
+
+3. Why must the proxy forward headers such as X-Forwarded-For?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A forward proxy acts for clients, sending their requests out to the internet. A reverse proxy acts for servers, receiving incoming requests and forwarding them to backend services.
+2. TLS termination and routing requests to the right service. Others include serving static files, compression, rate limiting and load balancing.
+3. Without them, the application only sees the proxy's address and cannot know the real client IP address or protocol.
+
 **Competency:** `NGINX_REVERSE_PROXY_01`
 
 ### Lesson 12: HTTPS and SSL Certificates
@@ -668,6 +822,12 @@ HTTPS is necessary, but it does not automatically make an application secure.
 
 Authentication, authorisation, secure cookies, input validation and application security remain important.
 
+#### Visual direction
+
+- TLS handshake drawn step by step: hello, certificate, key exchange, encrypted session.
+- Certbot obtaining a certificate, with the browser padlock appearing.
+- Certificate expiry date and automatic renewal timer shown.
+
 #### Code demonstration
 
 Demonstrate an HTTPS reverse-proxy configuration and the certificate renewal process using a disposable test domain or local lab.
@@ -679,6 +839,16 @@ Configure HTTPS for a test application and verify the certificate and redirect b
 #### Knowledge check
 
 1. What does TLS protect? Why is certificate renewal important?
+
+2. What does a certificate authority do?
+
+3. Why redirect HTTP requests to HTTPS?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. TLS protects data in transit between client and server: it encrypts it, proves the server's identity and detects tampering. Renewal matters because certificates expire, and an expired certificate makes browsers block or warn users away from the site.
+2. It verifies that the requester controls a domain and issues a signed certificate that browsers trust.
+3. So every connection is encrypted, even when a user types the address without https.
 
 **Competency:** `HTTPS_TLS_CONFIGURATION_01`
 
@@ -708,6 +878,12 @@ Production deployments should have appropriate approval, testing, security and r
 
 Automation reduces repetitive work, but it does not remove the need for engineering judgement.
 
+#### Visual direction
+
+- Pipeline drawn as stages: commit, build, test, scan, deliver, deploy.
+- Continuous delivery with a manual approval gate compared with continuous deployment with none.
+- Feedback time shown from a push to a failed test notification.
+
 #### Code demonstration
 
 Draw and explain a pipeline from a GitHub pull request to a production release.
@@ -719,6 +895,16 @@ Design a CI pipeline with dependency installation, linting, unit tests and a pro
 #### Knowledge check
 
 1. What is the difference between continuous delivery and continuous deployment?
+
+2. What is continuous integration?
+
+3. Why build the deployment artifact once and promote it through environments?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. In continuous delivery every change is kept releasable, but deploying to production needs a manual decision. In continuous deployment every change that passes the pipeline goes to production automatically.
+2. Merging small changes into the shared branch frequently, with each change built and tested automatically.
+3. The exact artifact that was tested is the one deployed, which avoids differences between builds.
 
 **Competency:** `CI_CD_FUNDAMENTALS_01`
 
@@ -745,6 +931,12 @@ However, deployment credentials must be protected through suitable secrets or id
 Permissions should be limited to what each workflow actually requires.
 
 A reliable pipeline should fail when a required test or build fails.
+
+#### Visual direction
+
+- Workflow YAML written step by step: triggers, jobs, steps, actions.
+- GitHub Actions run with a failed test step stopping the deploy job.
+- Repository secrets used in a workflow, with their values masked in the logs.
 
 #### Code demonstration
 
@@ -795,6 +987,16 @@ Implement a CI workflow for a supplied TypeScript application and demonstrate th
 
 1. Why should a pipeline stop when a required test fails?
 
+2. Where should credentials used by a workflow be stored?
+
+3. What does caching dependencies in a workflow achieve?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Continuing would deploy code that is known to be broken. Stopping the pipeline keeps defects out of production.
+2. In the repository or organisation secrets, or through OIDC federation, never in the workflow file.
+3. Faster runs, because packages are not downloaded again on every run.
+
 **Competency:** `GITHUB_ACTIONS_01`
 
 ### Lesson 15: Cloud Infrastructure Fundamentals
@@ -821,6 +1023,12 @@ Infrastructure decisions should consider security, backups, scaling, availabilit
 
 A production system needs a clear understanding of which components are managed by the cloud provider and which responsibilities remain with the application team.
 
+#### Visual direction
+
+- Shared responsibility diagram for a VPS, managed platform and serverless option.
+- Server provisioning walkthrough: region, size, SSH key, firewall.
+- Monthly cost estimate comparing options for the academy platform.
+
 #### Code demonstration
 
 Compare a simple VPS deployment architecture with an architecture using a managed PostgreSQL service.
@@ -832,6 +1040,16 @@ Design a cloud deployment architecture for a small business application with a m
 #### Knowledge check
 
 1. What responsibilities remain with a team operating its own VPS?
+
+2. What is one advantage of a managed database service over running your own?
+
+3. Why choose a server region close to users?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Operating system updates and security patches, firewall and SSH access, monitoring, backups, scaling, certificate renewal and incident response.
+2. The provider handles backups, patching, failover and monitoring.
+3. Lower latency, and possibly data residency requirements.
 
 **Competency:** `CLOUD_INFRASTRUCTURE_01`
 
@@ -869,6 +1087,12 @@ A useful deployment process verifies that the website loads, users can authentic
 
 The objective is to produce a repeatable deployment rather than a collection of manual commands that only one developer understands.
 
+#### Visual direction
+
+- Full deployment architecture: DNS, Nginx with TLS, application containers, internal database, volumes.
+- Deployment script run end to end, with the site checked in the browser afterwards.
+- Rollback to the previous image tag after a failed release.
+
 #### Code demonstration
 
 Deploy a prepared Next.js, Node.js and PostgreSQL application using Docker Compose and Nginx.
@@ -880,6 +1104,16 @@ Deploy the supplied application to a disposable cloud server, configure its doma
 #### Knowledge check
 
 1. Why should the production database normally remain on an internal network?
+
+2. What should be checked immediately after a deployment?
+
+3. Why tag images with a version or commit hash rather than only latest?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Only the application needs to reach it. An internal network removes the risk of direct attacks from the internet.
+2. Health checks, key user journeys, error rates in the logs and that database migrations completed.
+3. Each deployment is traceable and rollbacks can return to a known version.
 
 **Competency:** `FULL_STACK_DEPLOYMENT_01`
 
@@ -907,6 +1141,12 @@ Developers should use structured logs that provide useful context without exposi
 
 Monitoring should help teams detect problems before they become major incidents.
 
+#### Visual direction
+
+- Log stream compared with a metrics dashboard for the same incident.
+- Dashboard showing request rate, error rate, latency and resource usage.
+- Alert firing when the error rate crosses a threshold and being acknowledged.
+
 #### Code demonstration
 
 Add structured application logging and a basic health endpoint to a Node.js API.
@@ -918,6 +1158,16 @@ Create a monitoring plan with five metrics, three useful log events and two heal
 #### Knowledge check
 
 1. What is the difference between a log and a metric?
+
+2. What makes a good alert?
+
+3. Why include a request ID in log entries?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A log is a timestamped record of an individual event with details. A metric is a numeric measurement aggregated over time, such as requests per minute or error rate.
+2. It signals a real problem that needs human action, with a clear message and a link to a runbook. Alerts that fire constantly get ignored.
+3. It ties together all log lines for one request across services, which makes problems easier to trace.
 
 **Competency:** `LOGGING_MONITORING_01`
 
@@ -951,6 +1201,12 @@ Students should also understand that database migrations, backups and restoratio
 
 A migration changes database structure. A backup preserves recoverable data. Restoration uses a backup to recover a database.
 
+#### Visual direction
+
+- Timeline marking the last backup, the failure, the data lost (RPO) and the downtime (RTO).
+- Automated backup job copying encrypted dumps to separate storage.
+- Restore drill into a fresh server with row counts verified.
+
 #### Code demonstration
 
 ```bash
@@ -976,6 +1232,12 @@ Back up a PostgreSQL test database, restore it into a separate database and veri
 2. Why should backups be tested?
 
 3. Why should a backup not simply be stored beside the original database on the same server?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. RPO, the recovery point objective, is the maximum acceptable data loss measured in time. RTO, the recovery time objective, is the maximum acceptable time to restore service.
+2. An untested backup may be incomplete, corrupt or impossible to restore within the RTO. Only a test restore proves it works.
+3. If the server fails, is compromised or is deleted, the backup is lost along with the original. Backups need a separate location.
 
 **Competency:** `DATABASE_BACKUPS_RECOVERY_01`
 
@@ -1007,6 +1269,12 @@ The objective is to improve the system rather than simply assign blame.
 
 Reliability is not the absence of every failure. It is the ability to detect, respond to and recover from failures effectively.
 
+#### Visual direction
+
+- Incident timeline from alert to diagnosis, mitigation, recovery and review.
+- Troubleshooting checklist applied to a 502 error from Nginx.
+- Post-incident review document with blameless findings and actions.
+
 #### Code demonstration
 
 Investigate a simulated outage caused by an invalid application configuration.
@@ -1018,6 +1286,16 @@ Resolve three controlled incidents involving an application process, database co
 #### Knowledge check
 
 1. Why should teams document incidents after restoring service?
+
+2. What is the first priority during a production incident?
+
+3. What does a 502 Bad Gateway from Nginx usually indicate?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. To understand the root cause, record what worked and what did not, and agree actions that prevent a repeat or speed up recovery.
+2. Restoring service for users, for example by rolling back, then investigating the root cause.
+3. Nginx could not get a valid response from the upstream application, which may be down, crashed or listening on the wrong port.
 
 **Competency:** `PRODUCTION_TROUBLESHOOTING_01`
 
@@ -1040,6 +1318,12 @@ This project brings together the technical skills developed throughout the progr
 You will be assessed not only on whether the website loads, but also on whether the deployment is repeatable, secure, documented and recoverable.
 
 A production deployment is a complete engineering responsibility.
+
+#### Visual direction
+
+- Live tour of the deployed application over HTTPS on its domain.
+- Architecture diagram of the production setup with each component labelled.
+- Pipeline run, backup restore and monitoring dashboard shown as evidence for assessment.
 
 #### Practical exercise
 

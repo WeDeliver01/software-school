@@ -138,6 +138,20 @@ Throughout this module, we will build the backend that powers the business manag
 
 Draw the architecture of a business management application and identify which responsibilities belong to the frontend, backend, database and external services.
 
+#### Knowledge check
+
+1. What responsibilities does a backend have that a frontend should not?
+
+2. Why can the backend not trust data sent by the frontend?
+
+3. What is an API?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Enforcing business rules and permissions, validating all input, storing and retrieving data securely, protecting secrets and integrating with other services.
+2. Anyone can send requests directly to the API with any data, bypassing the frontend entirely.
+3. An application programming interface: a defined set of requests a program accepts and the responses it returns, which lets other software use its functionality.
+
 **Competency:** `BACKEND_ARCHITECTURE_01`
 
 ### Lesson 02: Introduction to Node.js
@@ -176,6 +190,12 @@ This is one reason Node.js is widely used for network applications.
 
 However, developers must understand that long-running CPU-intensive tasks can still block the event loop if handled incorrectly."
 
+#### Visual direction
+
+- Event loop diagram: requests arriving, I/O handed off, callbacks returning to a single thread.
+- Terminal capture running a script with node and installing a package with npm.
+- package.json opened with dependencies, devDependencies and scripts labelled.
+
 #### Code demonstration
 
 ```ts
@@ -208,6 +228,20 @@ getMessage().then(console.log);
 
 Write a Node.js program that performs several asynchronous operations and explains their execution order.
 
+#### Knowledge check
+
+1. What is Node.js?
+
+2. Why is blocking work dangerous in Node.js?
+
+3. What is the difference between dependencies and devDependencies?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A runtime that executes JavaScript outside the browser, commonly used to build servers and command-line tools.
+2. Node runs JavaScript on a single main thread. Long synchronous work stops it from handling other requests until it finishes.
+3. dependencies are needed to run the application. devDependencies are only needed during development and testing, such as TypeScript and test runners.
+
 **Competency:** `NODEJS_FUNDAMENTALS_01`
 
 ### Lesson 03: Building a TypeScript Backend
@@ -239,6 +273,12 @@ We will combine Node.js and TypeScript so that our backend can benefit from stru
 We will also introduce Express, a web framework that makes it easier to create HTTP routes and handle requests.
 
 The objective is to establish a clean development environment before building more complicated backend functionality."
+
+#### Visual direction
+
+- Project setup sequence: npm init, install TypeScript, tsconfig.json, src folder, build and start scripts.
+- A type error caught in the editor before the server runs.
+- Compiled output in dist shown beside the source in src.
 
 #### Code demonstration
 
@@ -307,6 +347,20 @@ Add a development script to package.json:
 
 Create a working TypeScript backend and return a JSON response from its homepage.
 
+#### Knowledge check
+
+1. What does tsc do?
+
+2. What setting in tsconfig.json enables the strictest type checks?
+
+3. Why use a tool such as tsx during development?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It type-checks TypeScript code and compiles it to JavaScript.
+2. "strict": true.
+3. It runs TypeScript directly and restarts on changes, so you do not need a separate compile step each time.
+
 **Competency:** `NODEJS_TYPESCRIPT_SETUP_01`
 
 ### Lesson 04: Understanding HTTP and Web Communication
@@ -372,6 +426,12 @@ Key HTTP status codes:
 | 500 | Internal Server Error | Unexpected backend failure |
 | 503 | Service Unavailable | Service temporarily unavailable |
 
+#### Visual direction
+
+- An HTTP request and response drawn as envelopes, labelled with method, path, headers, body and status code.
+- curl capture showing a raw request and the response headers.
+- Status code families laid out as cards: 2xx, 3xx, 4xx, 5xx.
+
 #### Code demonstration
 
 ```ts
@@ -391,6 +451,20 @@ app.post("/customers", (_req, res) => {
 #### Practical exercise
 
 Create endpoints that demonstrate GET, POST, PATCH and DELETE responses using Postman or an equivalent API client.
+
+#### Knowledge check
+
+1. What is the difference between a 4xx and a 5xx status code?
+
+2. What does it mean for HTTP to be stateless?
+
+3. What is the Content-Type header used for?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. 4xx means the client sent a request that cannot be processed, such as bad input or missing authorisation. 5xx means the server failed while handling a valid request.
+2. Each request is independent and carries everything the server needs. The server does not remember previous requests unless state is stored, for example in a session.
+3. It tells the receiver the format of the body, such as application/json.
 
 **Competency:** `HTTP_FUNDAMENTALS_01`
 
@@ -438,6 +512,12 @@ A good API should be predictable.
 
 Developers should be able to understand its structure without needing to memorise dozens of unrelated endpoint conventions."
 
+#### Visual direction
+
+- Resource tree for customers and their invoices mapped to URL paths.
+- Table of HTTP methods against actions: GET read, POST create, PATCH update, DELETE remove.
+- Good and poor endpoint names compared side by side.
+
 #### Example endpoint design
 
 | Method | Endpoint | Purpose |
@@ -465,6 +545,20 @@ app.get("/api/customers", (_req, res) => {
 #### Practical exercise
 
 Design a complete endpoint list for the business management platform. Include customers, products, inventory and transactions.
+
+#### Knowledge check
+
+1. Why should REST URLs use nouns rather than verbs?
+
+2. Which status code should a successful create return?
+
+3. What is the difference between PUT and PATCH?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The URL identifies a resource and the HTTP method expresses the action, for example POST /customers rather than /createCustomer.
+2. 201 Created, usually with the new resource in the body or a Location header.
+3. PUT replaces the whole resource. PATCH applies a partial update.
 
 **Competency:** `REST_API_DESIGN_01`
 
@@ -532,6 +626,12 @@ src/
   server.ts
 ```
 
+#### Visual direction
+
+- Layered diagram: route, controller, service, repository, database, with a request passing through each layer.
+- A single bloated route handler refactored live into controller and service.
+- Test for a service function running without starting an HTTP server.
+
 #### Code demonstration
 
 Service:
@@ -593,6 +693,20 @@ The in-memory array is only a teaching example. It will be replaced with persist
 
 Refactor a single-file backend into routes, controllers and services.
 
+#### Knowledge check
+
+1. What is the responsibility of a controller?
+
+2. Why should business logic live in a service rather than a route handler?
+
+3. What does a repository layer hide from the rest of the application?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Translating HTTP into application calls: reading the request, calling the service and returning an HTTP response.
+2. It can be reused and tested without HTTP, and the rules stay in one place.
+3. The details of data storage, such as SQL queries or ORM calls.
+
 **Competency:** `BACKEND_LAYERED_ARCHITECTURE_01`
 
 ### Lesson 07: Middleware and Request Processing
@@ -627,6 +741,12 @@ This matters because an authentication check must happen before a protected cont
 
 A request-processing pipeline allows us to implement common functionality without repeating the same code inside every endpoint."
 
+#### Visual direction
+
+- Request pipeline drawn as a series of gates: logging, JSON parsing, authentication, validation, route handler.
+- Code view of a middleware function calling next().
+- Request stopped at the authentication gate with a 401 response.
+
 #### Code demonstration
 
 ```ts
@@ -656,6 +776,20 @@ Explain that next() passes control to the next middleware or route handler.
 #### Practical exercise
 
 Build request logging middleware, a request timing middleware and a simple route-specific middleware.
+
+#### Knowledge check
+
+1. What is middleware?
+
+2. What happens if a middleware neither sends a response nor calls next()?
+
+3. Why does middleware order matter?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A function that runs during request processing, before the route handler or between steps, and can read or change the request, end the response or pass control on.
+2. The request hangs until the client times out.
+3. Middleware runs in the order it is registered, so, for example, body parsing must run before validation, and authentication before protected routes.
 
 **Competency:** `BACKEND_MIDDLEWARE_01`
 
@@ -697,6 +831,12 @@ Security controls determine whether an operation is permitted and whether inform
 We will use Zod to define reusable validation schemas.
 
 These schemas help us check incoming data and infer corresponding TypeScript types."
+
+#### Visual direction
+
+- An incoming request body passing through a Zod schema, with invalid fields rejected and listed.
+- Error response JSON showing field-level messages.
+- Type inference from a schema shown in the editor.
 
 #### Code demonstration
 
@@ -749,6 +889,20 @@ function validateBody(schema: z.ZodType) {
 
 Create validation schemas for customers, products and transactions. Test valid and invalid requests.
 
+#### Knowledge check
+
+1. Why use a schema library such as Zod for validation?
+
+2. What status code should invalid input usually return?
+
+3. Why should unknown fields be stripped or rejected?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It validates data at runtime and produces TypeScript types from the same schema, so rules and types stay in sync.
+2. 400 Bad Request, or 422 Unprocessable Content, with details of which fields failed.
+3. To stop clients setting fields they should not control, such as role or businessId (mass assignment).
+
 **Competency:** `BACKEND_VALIDATION_01`
 
 ### Lesson 09: Error Handling and Logging
@@ -790,6 +944,12 @@ We must never expose private database details, passwords, access tokens or inter
 Logging helps developers understand what happened.
 
 In production, structured logging is preferable to relying entirely on console statements because it supports searching, filtering and monitoring."
+
+#### Visual direction
+
+- Error flow diagram: thrown error, central error handler, safe client response, detailed server log.
+- Comparison of a leaked stack trace in a response and a safe error message.
+- Structured JSON log lines filtered by request ID.
 
 #### Code demonstration
 
@@ -846,6 +1006,20 @@ Register the error handler after application routes.
 
 Implement centralised error handling for not-found, validation and unexpected server errors.
 
+#### Knowledge check
+
+1. Why should internal error details not be returned to clients?
+
+2. What is the benefit of a central error handler?
+
+3. Why is structured logging useful?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Stack traces and database messages can reveal implementation details that help attackers. Clients receive a safe message, and details go to the logs.
+2. All errors are handled and formatted consistently in one place, and are not duplicated in every route.
+3. Logs in a consistent format such as JSON can be searched, filtered and analysed by tools, for example by request ID or level.
+
 **Competency:** `BACKEND_ERROR_HANDLING_01`
 
 ### Lesson 10: Building CRUD APIs
@@ -885,6 +1059,12 @@ Returning every customer in a single request is inefficient.
 Instead, we can return a limited number of records and allow the client to request additional pages.
 
 We will also introduce filtering and sorting so that users can retrieve the information they need."
+
+#### Visual direction
+
+- Full CRUD cycle for products demonstrated with an API client, with the data store updating after each call.
+- 404 response for a missing product and 400 for invalid input.
+- Pagination parameters in a list request with metadata in the response.
 
 #### Code demonstration
 
@@ -929,6 +1109,20 @@ This example demonstrates pagination logic using in-memory data. Production pagi
 
 Build a complete customer CRUD API with validation, pagination, filtering and appropriate error responses.
 
+#### Knowledge check
+
+1. What should GET /products/999 return if the product does not exist?
+
+2. What should a successful DELETE usually return?
+
+3. Why should list endpoints support pagination?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. 404 Not Found with an error body.
+2. 204 No Content, or 200 with a confirmation body.
+3. Returning every record becomes slow and memory-heavy as data grows. Pagination keeps responses fast and predictable.
+
 **Competency:** `BACKEND_CRUD_01`
 
 ### Lesson 11: Authentication Fundamentals
@@ -972,6 +1166,12 @@ Tokens can be useful in distributed applications, but they introduce additional 
 There is no single authentication strategy that is best for every application.
 
 We must choose an approach based on the architecture, security requirements and operational needs."
+
+#### Visual direction
+
+- Registration and login flow: password hashed with bcrypt or argon2, session or token issued, protected request.
+- Database table view showing hashes rather than plain passwords.
+- Comparison card for session cookies and JSON Web Tokens.
 
 #### Key concepts
 
@@ -1026,6 +1226,20 @@ Students design the following workflow:
 
 Build a basic registration and login service using hashed passwords and a mock user repository. Students must not store real passwords or use production accounts in this exercise.
 
+#### Knowledge check
+
+1. Why must passwords be hashed and not encrypted or stored as plain text?
+
+2. What is the difference between authentication and authorisation?
+
+3. Why should login error messages not say whether the email or the password was wrong?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A hash is one-way, so even if the database leaks, the original passwords cannot easily be recovered. Slow, salted algorithms such as argon2 or bcrypt resist guessing.
+2. Authentication confirms who the user is. Authorisation decides what that user is allowed to do.
+3. It would let attackers find out which email addresses have accounts.
+
 **Competency:** `BACKEND_AUTHENTICATION_01`
 
 ### Lesson 12: Authorisation and Access Control
@@ -1073,6 +1287,12 @@ This is particularly important in multi-tenant applications.
 The backend must verify both the user's permissions and the user's relationship with the requested resource.
 
 Never rely on the frontend to enforce these restrictions."
+
+#### Visual direction
+
+- Permission matrix of roles (owner, manager, staff) against actions.
+- A request from one business trying to read another business's invoice, rejected with 404 or 403.
+- Middleware checking role and membership before the handler runs.
 
 #### Example permission model
 
@@ -1127,6 +1347,20 @@ Important: This example demonstrates a permission model. A production implementa
 #### Practical exercise
 
 Build an authorisation middleware that checks permissions and prevents unauthorised access to protected endpoints.
+
+#### Knowledge check
+
+1. What is role-based access control?
+
+2. What is an insecure direct object reference?
+
+3. Why must every query in a multi-tenant system be scoped to the user's business?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Granting permissions to roles and assigning roles to users, so access is managed by role rather than per user.
+2. When an API returns or changes a record by ID without checking that the user is allowed to access it.
+3. Otherwise a user could read or change another business's data by changing an ID.
 
 **Competency:** `BACKEND_AUTHORIZATION_01`
 
@@ -1187,6 +1421,12 @@ Core security topics:
 | CSRF | Understand cross-site request forgery protections |
 | SSRF | Understand server-side request forgery risks |
 
+#### Visual direction
+
+- OWASP risk cards for injection, broken access control, misconfiguration and SSRF.
+- SQL injection attempt shown failing against a parameterised query.
+- Response headers set by Helmet, plus a rate limiter returning 429.
+
 #### Code demonstration
 
 Install security middleware:
@@ -1233,6 +1473,20 @@ Give students an intentionally insecure API and ask them to identify:
 - Hardcoded secrets.
 - Insecure session handling.
 
+#### Knowledge check
+
+1. How do parameterised queries prevent SQL injection?
+
+2. Why add rate limiting to a login endpoint?
+
+3. What is server-side request forgery?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. User input is sent as data separately from the SQL text, so it cannot change the structure of the query.
+2. To slow down brute-force and credential-stuffing attacks.
+3. When an attacker makes the server send requests to destinations they choose, such as internal services, usually through a user-supplied URL.
+
 **Competency:** `BACKEND_SECURITY_01`
 
 ### Lesson 14: File Uploads and Storage
@@ -1270,6 +1524,12 @@ In production, uploaded files are often stored in object storage rather than dir
 The database stores metadata and a reference to the file.
 
 The backend controls who is permitted to retrieve that file."
+
+#### Visual direction
+
+- Upload flow: client, validation of size and type, storage, database record with a reference.
+- Rejected upload of an oversized or wrong-type file.
+- Signed URL granting time-limited access to a private file.
 
 #### Code demonstration
 
@@ -1324,6 +1584,20 @@ Explain that this is only a demonstration of request handling. Checking the MIME
 
 Build a secure upload endpoint for product images with file-size limits, file-type checks and metadata validation.
 
+#### Knowledge check
+
+1. Why should file type be checked by content, not only by extension?
+
+2. Why store uploaded files in object storage rather than in the database?
+
+3. Why generate a new file name for uploads instead of using the original?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Extensions are easy to fake. Checking the actual content, such as magic bytes, catches disguised files.
+2. Object storage is designed for large files and is cheaper and easier to scale. The database stores metadata and a reference.
+3. Original names can collide, contain unsafe characters or attempt path traversal.
+
 **Competency:** `BACKEND_FILE_HANDLING_01`
 
 ### Lesson 15: External API Integrations
@@ -1362,6 +1636,12 @@ We also need to protect API credentials.
 Private API keys should be stored in secure server-side configuration, never embedded inside frontend JavaScript.
 
 A reliable integration should have timeouts, appropriate error handling and carefully designed retry behaviour."
+
+#### Visual direction
+
+- Sequence diagram of the backend calling a payment or email provider and handling the response.
+- Timeout and retry with backoff shown on a timeline.
+- Webhook arriving with a signature verified before processing.
 
 #### Code demonstration
 
@@ -1402,6 +1682,20 @@ async function getExternalData() {
 #### Practical exercise
 
 Integrate a public test API into the business backend. Implement timeout handling, error handling and response validation.
+
+#### Knowledge check
+
+1. Why should external API calls have timeouts?
+
+2. Why must webhook signatures be verified?
+
+3. What does idempotency mean for retried requests?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Without them, a slow provider can tie up the server indefinitely and cause cascading failures.
+2. Anyone can send a request to the webhook URL. The signature proves it came from the provider and was not altered.
+3. Repeating the same request has the same effect as sending it once, so retries do not create duplicate payments or records.
 
 **Competency:** `BACKEND_EXTERNAL_INTEGRATIONS_01`
 
@@ -1463,9 +1757,29 @@ Architecture visual:
 
 Recommended technology: Redis and BullMQ as an introduction to queue-based background processing.
 
+#### Visual direction
+
+- Request that sends email synchronously compared with one that queues a job and responds immediately.
+- Queue diagram with producer, queue, worker and retry path.
+- Failed job moving to a dead-letter list after maximum attempts.
+
 #### Practical exercise
 
 Build a background job that generates a mock monthly business report and records its completion status.
+
+#### Knowledge check
+
+1. Why move slow tasks such as sending emails to background jobs?
+
+2. What happens to a job that keeps failing?
+
+3. Why should background jobs be idempotent?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The API responds quickly, and the slow work happens separately, with retries if it fails.
+2. After a maximum number of retries, it is moved to a failed or dead-letter list for investigation instead of retrying forever.
+3. Jobs can run more than once after retries or crashes, and they must not cause duplicate effects.
 
 **Competency:** `BACKEND_BACKGROUND_JOBS_01`
 
@@ -1508,6 +1822,12 @@ Versioning helps us introduce changes while managing compatibility with older cl
 
 We will document our business management API using OpenAPI and introduce a versioned route structure."
 
+#### Visual direction
+
+- OpenAPI document rendered as interactive documentation with a live try-it request.
+- Versioned routes /v1 and /v2 serving different response shapes.
+- Changelog entry announcing a deprecation with a timeline.
+
 #### Code demonstration
 
 Example endpoint:
@@ -1539,6 +1859,20 @@ paths:
 #### Practical exercise
 
 Document the customer, product and transaction endpoints. Include request schemas, response schemas and error responses.
+
+#### Knowledge check
+
+1. What is OpenAPI used for?
+
+2. What is a breaking change in an API?
+
+3. Why version an API?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Describing an API's endpoints, parameters, request and response formats in a standard machine-readable document from which documentation, clients and tests can be generated.
+2. A change that can make existing clients fail, such as removing a field, renaming an endpoint or making an optional field required.
+3. So clients can keep using an older version while they migrate after a breaking change.
 
 **Competency:** `BACKEND_API_DOCUMENTATION_01`
 
@@ -1583,6 +1917,12 @@ An application can have high test coverage while still containing incorrect busi
 
 Good tests should verify meaningful behaviour."
 
+#### Visual direction
+
+- Test pyramid for the API: many service unit tests, fewer endpoint tests, a few end-to-end tests.
+- Vitest and Supertest run showing a passing endpoint test.
+- Debugger paused on a breakpoint in a route handler with variables inspected.
+
 #### Code demonstration
 
 #### Example with Vitest and Supertest
@@ -1616,6 +1956,20 @@ Write automated tests for:
 - Unauthenticated access.
 - Insufficient permissions.
 - Unexpected server errors.
+
+#### Knowledge check
+
+1. What does Supertest allow you to do?
+
+2. Why should tests use a separate test database?
+
+3. Name three cases an endpoint test should cover.
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Send HTTP requests to the application in tests without starting a real network server, and assert on the responses.
+2. Tests create and delete data. A separate database keeps them isolated and repeatable, and protects real data.
+3. A successful request, invalid input and an unauthorised or forbidden request, plus not found where it applies.
 
 **Competency:** `BACKEND_TESTING_01`
 
@@ -1661,6 +2015,12 @@ A production application is not complete simply because it can return a successf
 
 It must also be observable, maintainable and operationally reliable."
 
+#### Visual direction
+
+- Production readiness checklist covering configuration, health checks, logging, error handling and graceful shutdown.
+- Health endpoint returning status and dependency checks.
+- Configuration loaded and validated at start-up, failing fast on a missing variable.
+
 #### Code demonstration
 
 Graceful shutdown:
@@ -1702,6 +2062,20 @@ Production readiness checklist:
 
 Review a backend application against the production readiness checklist and correct identified problems.
 
+#### Knowledge check
+
+1. Why should configuration be validated when the application starts?
+
+2. What is a health check endpoint used for?
+
+3. What is graceful shutdown?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A missing or invalid setting causes a clear failure immediately, rather than an obscure error later while serving users.
+2. Load balancers, orchestrators and monitoring use it to confirm the application is running and able to serve requests.
+3. On a stop signal, the application stops accepting new requests, finishes in-flight work and closes connections before exiting.
+
 **Competency:** `BACKEND_PRODUCTION_READINESS_01`
 
 ### Lesson 20: Final Project: Business Management API
@@ -1709,6 +2083,12 @@ Review a backend application against the production readiness checklist and corr
 *Major practical assessment*
 
 Project duration: 4-6 days of focused work, approximately 15-20 hours.
+
+#### Visual direction
+
+- Opening shot of the API documentation with the full endpoint list.
+- Request walkthrough in an API client: register, log in, create customer, create invoice, report.
+- Test suite and coverage summary on screen as the final check.
 
 #### Project objective
 

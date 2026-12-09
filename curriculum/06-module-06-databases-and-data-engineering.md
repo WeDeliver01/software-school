@@ -165,6 +165,12 @@ Identify 15 types of information that a small business might need to store. Grou
 
 3. Why might a business need a relational database?
 
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. To store data persistently and in an organised way so it can be retrieved, updated and protected reliably by many users at once.
+2. Temporary memory (RAM) loses its contents when a program stops or the machine restarts. Persistent storage keeps data until it is deliberately changed or deleted.
+3. Business data is related (customers, invoices, payments), and a relational database enforces those relationships, keeps data consistent with constraints and transactions, and answers questions with SQL.
+
 **Competency:** `DATABASE_FUNDAMENTALS_01`
 
 ### Lesson 02: Relational Database Architecture
@@ -225,6 +231,20 @@ The customer_id column connects each transaction to a customer.
 
 Design three tables for a simple business: customers, products and transactions. Identify the columns each table needs.
 
+#### Knowledge check
+
+1. What is the difference between a table, a row and a column?
+
+2. What is a primary key?
+
+3. Why does a relational database separate data into several related tables?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A table stores one kind of entity. Each row is one record, and each column is one attribute of every record.
+2. A column, or set of columns, whose value uniquely identifies each row in a table.
+3. To avoid duplication and inconsistency. Each fact is stored once and linked through keys.
+
 **Competency:** `RELATIONAL_DATABASES_01`
 
 ### Lesson 03: Introduction to SQL
@@ -256,6 +276,12 @@ SQL is important because it allows developers to interact directly with database
 Even when we use an ORM such as Drizzle, the database operations ultimately need to be translated into SQL.
 
 Understanding SQL means we can inspect queries, identify performance problems and understand what our application is actually asking the database to do."
+
+#### Visual direction
+
+- psql session running SELECT queries on a customers table, with results appearing as a grid.
+- The same query rewritten from SELECT * to named columns, with the result narrowing.
+- Anatomy labels on a query: SELECT list, FROM, WHERE, ORDER BY.
 
 #### Code demonstration
 
@@ -297,6 +323,16 @@ Write five SQL queries to retrieve different information from a sample customers
 
 1. What is the difference between SELECT * and selecting individual columns?
 
+2. In what order does the database logically process FROM, WHERE and SELECT?
+
+3. Do SQL keywords have to be written in uppercase?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. SELECT * returns every column, which wastes bandwidth, can expose data and breaks when columns change. Selecting named columns returns only what is needed and makes the query's intent clear.
+2. FROM first, then WHERE, then SELECT. This is why a column alias defined in SELECT cannot be used in WHERE.
+3. No. Keywords are case-insensitive. Uppercase is a convention that makes queries easier to read.
+
 **Competency:** `SQL_FUNDAMENTALS_01`
 
 ### Lesson 04: Creating Databases and Tables
@@ -330,6 +366,12 @@ It is important to design tables intentionally.
 Poor database design can create duplicate information, inconsistent records and complicated queries.
 
 We will begin with simple tables and gradually introduce relationships and more advanced database design."
+
+#### Visual direction
+
+- CREATE TABLE statement typed in an editor while the empty table appears in a database browser.
+- Naming conventions card: plural snake_case table names, id primary key, created_at timestamps.
+- ALTER TABLE adding a column and DROP TABLE shown with a warning label.
 
 #### Code demonstration
 
@@ -376,6 +418,20 @@ DEFAULT NOW() supplies a default creation timestamp.
 #### Practical exercise
 
 Create a database containing customers, products and employees tables.
+
+#### Knowledge check
+
+1. What does CREATE TABLE IF NOT EXISTS do?
+
+2. Why is DROP TABLE dangerous in production?
+
+3. Why should schema changes be written as scripts or migrations rather than typed by hand?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It creates the table only if one with that name does not already exist, so the script can be run more than once without failing.
+2. It permanently deletes the table and all its data. It cannot be undone without a backup.
+3. Scripts can be reviewed, version controlled and repeated exactly in every environment.
 
 **Competency:** `SQL_SCHEMA_CREATION_01`
 
@@ -432,6 +488,12 @@ Important PostgreSQL types:
 | NUMERIC | Exact decimal values |
 | JSONB | Structured JSON data |
 
+#### Visual direction
+
+- Column types laid out as labelled containers: integer, numeric, text, boolean, date, timestamptz, uuid.
+- Insert attempts rejected by NOT NULL, UNIQUE and CHECK constraints, each with its error message.
+- Floating point rounding error on a money calculation, then corrected with NUMERIC.
+
 #### Code demonstration
 
 ```sql
@@ -452,6 +514,20 @@ Explain why NUMERIC is appropriate for exact decimal financial values, unlike or
 #### Practical exercise
 
 Design a products table with suitable types and constraints. Test what happens when invalid information is inserted.
+
+#### Knowledge check
+
+1. Why should money be stored as NUMERIC rather than a floating point type?
+
+2. What does a CHECK constraint do?
+
+3. Why enforce rules in the database as well as in the application?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Floating point types cannot represent many decimal values exactly, which causes rounding errors. NUMERIC stores exact decimal values.
+2. It rejects any row where a given condition is false, for example CHECK (quantity >= 0).
+3. The database is the last line of defence. Constraints protect data from bugs, scripts and other applications that bypass the application's checks.
 
 **Competency:** `DATABASE_TYPES_CONSTRAINTS_01`
 
@@ -497,6 +573,12 @@ A DELETE statement without a WHERE condition can remove every record in a table.
 
 Always understand the effect of a query before executing it."
 
+#### Visual direction
+
+- INSERT, SELECT, UPDATE and DELETE run in sequence against a products table, with the table updating after each.
+- UPDATE without WHERE shown changing every row, with a warning overlay.
+- RETURNING clause showing the inserted row's new id.
+
 #### Code demonstration
 
 Create:
@@ -531,6 +613,20 @@ WHERE id = 1;
 #### Practical exercise
 
 Create a customer database and perform all four CRUD operations. Demonstrate the results after each operation.
+
+#### Knowledge check
+
+1. What happens if you run UPDATE or DELETE without a WHERE clause?
+
+2. What does RETURNING do in PostgreSQL?
+
+3. How can you check which rows a DELETE will affect before running it?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Every row in the table is updated or deleted.
+2. It returns column values from the rows affected by INSERT, UPDATE or DELETE, such as a generated id.
+3. Run a SELECT with the same WHERE clause first, or run the DELETE inside a transaction and roll back if the result is wrong.
 
 **Competency:** `SQL_CRUD_01`
 
@@ -568,6 +664,12 @@ Finally, we can limit the number of records returned.
 This is useful when building paginated tables in frontend applications.
 
 The important principle is that filtering and pagination should happen inside the database whenever possible, rather than retrieving an enormous dataset and processing everything in the backend."
+
+#### Visual direction
+
+- A product list filtered by WHERE conditions, then sorted with ORDER BY, then cut into pages with LIMIT and OFFSET.
+- LIKE and ILIKE matching highlighted on sample names.
+- Comparison of offset pagination and keyset pagination on a large table.
 
 #### Code demonstration
 
@@ -617,6 +719,20 @@ Explain that large offsets can become expensive. Keyset pagination is another ap
 
 Build SQL queries to retrieve low-stock products, recent transactions, active customers and customers matching a search term.
 
+#### Knowledge check
+
+1. What is the difference between LIKE and ILIKE?
+
+2. Why should paginated queries always include ORDER BY?
+
+3. How do you test for a missing value in SQL?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. LIKE is case-sensitive. ILIKE, a PostgreSQL extension, is case-insensitive.
+2. Without it, the row order is not guaranteed, so pages can repeat or skip rows.
+3. With IS NULL or IS NOT NULL. Comparing with = NULL never returns true.
+
 **Competency:** `SQL_FILTERING_SORTING_01`
 
 ### Lesson 08: Primary Keys and Foreign Keys
@@ -655,6 +771,12 @@ Together, they allow us to establish relationships while helping the database en
 
 Referential integrity means that relationships between records remain valid."
 
+#### Visual direction
+
+- Two tables, customers and invoices, linked by an arrow from invoices.customer_id to customers.id.
+- Insert of an invoice for a non-existent customer rejected by the foreign key.
+- ON DELETE options compared: RESTRICT, CASCADE, SET NULL.
+
 #### Code demonstration
 
 ```sql
@@ -689,6 +811,20 @@ These behaviours must be selected deliberately. For financial and audit records,
 #### Practical exercise
 
 Connect customers, products and transactions using primary and foreign keys. Test what happens when a referenced customer is deleted.
+
+#### Knowledge check
+
+1. What does a foreign key enforce?
+
+2. What does ON DELETE CASCADE do?
+
+3. How is a many-to-many relationship represented?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. That a value in one table matches an existing primary key in another table, so references cannot point to missing rows.
+2. Deleting a parent row automatically deletes the child rows that reference it.
+3. With a junction table that holds foreign keys to both tables, such as business_members linking users and businesses.
 
 **Competency:** `DATABASE_RELATIONSHIPS_01`
 
@@ -768,6 +904,20 @@ Write queries that retrieve:
 - All customers, including those without purchases.
 - Transactions with customer names and dates.
 
+#### Knowledge check
+
+1. What is the difference between an INNER JOIN and a LEFT JOIN?
+
+2. How would you find customers who have no invoices?
+
+3. Why should joined columns be qualified with table names or aliases?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An INNER JOIN returns only rows with a match in both tables. A LEFT JOIN returns every row from the left table, with NULLs where no match exists.
+2. LEFT JOIN invoices on the customer id and filter WHERE invoices.id IS NULL.
+3. Both tables may have columns with the same name, such as id, so qualification removes ambiguity and makes the query clear.
+
 **Competency:** `SQL_JOINS_01`
 
 ### Lesson 10: Aggregation and Reporting
@@ -810,6 +960,12 @@ This is the foundation of many business reporting systems.
 
 For example, we can calculate revenue by month, transaction counts by customer or product sales by category."
 
+#### Visual direction
+
+- Invoice rows grouped by customer into buckets with totals calculated per bucket.
+- Aggregate functions shown as cards: COUNT, SUM, AVG, MIN, MAX.
+- WHERE filtering rows before grouping compared with HAVING filtering groups afterwards.
+
 #### Code demonstration
 
 Total revenue:
@@ -851,6 +1007,20 @@ HAVING SUM(amount) > 1000;
 
 Create a report showing total revenue, average transaction value, transaction count and revenue by customer.
 
+#### Knowledge check
+
+1. What is the difference between WHERE and HAVING?
+
+2. What does COUNT(*) count compared with COUNT(column)?
+
+3. Which columns may appear in SELECT alongside aggregates when using GROUP BY?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. WHERE filters rows before grouping. HAVING filters groups after aggregation.
+2. COUNT(*) counts all rows. COUNT(column) counts only rows where that column is not NULL.
+3. Columns listed in GROUP BY, or columns inside aggregate functions.
+
 **Competency:** `SQL_AGGREGATION_01`
 
 ### Lesson 11: Database Normalisation
@@ -891,6 +1061,12 @@ You do not need to memorise complicated definitions without understanding them.
 
 The objective is to recognise why information belongs in separate tables and how relationships connect those tables."
 
+#### Visual direction
+
+- A single wide table with repeated customer details split step by step into normalised tables.
+- Update anomaly shown: a customer's address changed in one row but not another.
+- First, second and third normal form rules on cards with a one-line example each.
+
 #### Example of poor design
 
 | Customer | Email | Product 1 | Product 2 |
@@ -905,6 +1081,20 @@ A better design separates customers, products and transactions.
 #### Practical exercise
 
 Give students a deliberately poorly designed business spreadsheet. Ask them to redesign it into relational tables and explain which duplication problems have been solved.
+
+#### Knowledge check
+
+1. What problem does normalisation solve?
+
+2. What does first normal form require?
+
+3. When might a team deliberately denormalise?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Duplicated data, which causes update, insert and delete anomalies and inconsistent records.
+2. Each column holds a single, atomic value and there are no repeating groups.
+3. For read-heavy reporting where a measured performance gain justifies duplicated data and the extra work of keeping it consistent.
 
 **Competency:** `DATABASE_NORMALIZATION_01`
 
@@ -947,6 +1137,12 @@ Tools introduced:
 - PostgreSQL command-line utility psql.
 - Docker for consistent local development environments.
 
+#### Visual direction
+
+- PostgreSQL architecture overview: server, databases, schemas, tables, roles.
+- Terminal capture of psql meta-commands such as \l, \dt and \d customers.
+- PostgreSQL running in a Docker container with a connection from a GUI client.
+
 #### Code demonstration
 
 Start PostgreSQL using Docker:
@@ -985,6 +1181,20 @@ Important: The example credentials are for local learning only. Students must no
 #### Practical exercise
 
 Install PostgreSQL, create a database and create the customers, products and transactions tables from previous lessons.
+
+#### Knowledge check
+
+1. What does \d tablename show in psql?
+
+2. What is a schema in PostgreSQL?
+
+3. Why is running PostgreSQL in Docker useful for development?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The table's columns, types, defaults, indexes and constraints.
+2. A namespace inside a database that groups tables and other objects. The default is public.
+3. Every developer gets the same version and configuration, and it can be created and reset quickly without installing PostgreSQL on the machine.
 
 **Competency:** `POSTGRESQL_FUNDAMENTALS_01`
 
@@ -1027,6 +1237,12 @@ Connection pooling allows applications to reuse a controlled number of database 
 
 Finally, we need to understand basic maintenance operations and how to inspect database activity."
 
+#### Visual direction
+
+- Roles diagram: superuser, migration role, application role with limited privileges.
+- GRANT and REVOKE commands with the resulting permissions table.
+- Monitoring views such as pg_stat_activity showing active connections.
+
 #### Code demonstration
 
 Create an application role:
@@ -1059,6 +1275,20 @@ Explain that permissions for future tables also need to be considered, and that 
 #### Practical exercise
 
 Create a database administrator role and a restricted application role. Demonstrate what each role can and cannot do.
+
+#### Knowledge check
+
+1. Why should an application not connect as a superuser?
+
+2. What does GRANT SELECT ON customers TO reporting do?
+
+3. What can pg_stat_activity tell you?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A bug or injection flaw would then have full control of the database. A limited role restricts the damage.
+2. It allows the reporting role to read the customers table and nothing else on it.
+3. Which connections are open, what queries they are running, their state and how long they have been running.
 
 **Competency:** `POSTGRESQL_ADMINISTRATION_01`
 
@@ -1100,6 +1330,12 @@ A parameterised query separates SQL instructions from the values supplied by a u
 This helps prevent SQL injection vulnerabilities.
 
 Finally, we should use a connection pool rather than creating a completely new database connection for every request."
+
+#### Visual direction
+
+- Connection flow from Node.js through a pool to PostgreSQL.
+- Parameterised query with $1 placeholders compared with a string-concatenated query.
+- DATABASE_URL loaded from the environment, never hard-coded.
 
 #### Code demonstration
 
@@ -1143,6 +1379,20 @@ Explain that $1 is a parameter placeholder. The value is supplied separately, ra
 #### Practical exercise
 
 Connect the Module 05 backend to PostgreSQL. Replace the in-memory customer repository with a PostgreSQL implementation.
+
+#### Knowledge check
+
+1. Why use a connection pool?
+
+2. Why must values be passed as query parameters rather than concatenated into SQL?
+
+3. Where should the database connection string be stored?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Opening connections is slow. A pool reuses a limited set of open connections and controls how many the application uses.
+2. Concatenation allows SQL injection. Parameters keep data separate from the query text.
+3. In an environment variable or secrets manager, never in source code or version control.
 
 **Competency:** `NODEJS_POSTGRESQL_INTEGRATION_01`
 
@@ -1188,6 +1438,12 @@ A migration is a controlled change to a database schema.
 For example, if we add a phone number column to the customers table, that change should be represented by a migration.
 
 This allows the application and database structure to evolve together."
+
+#### Visual direction
+
+- A Drizzle schema in TypeScript beside the SQL table it generates.
+- Migration lifecycle: change schema, generate migration, review SQL, apply, commit.
+- Typed query results with autocomplete in the editor.
 
 #### Code demonstration
 
@@ -1263,6 +1519,20 @@ The precise Drizzle configuration file and scripts should be included in the dow
 
 Define customers, products and transactions using Drizzle. Generate and apply migrations. Retrieve records through the ORM.
 
+#### Knowledge check
+
+1. What is a database migration?
+
+2. Why review generated migration SQL before applying it?
+
+3. Why should migrations be committed to version control?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A versioned script that changes the database schema in a controlled, repeatable way.
+2. Generated changes can drop or rewrite columns and lose data. Reviewing catches destructive changes.
+3. So every environment applies the same schema changes in the same order, and the history is auditable.
+
 **Competency:** `DRIZZLE_ORM_MIGRATIONS_01`
 
 ### Lesson 16: Transactions and ACID
@@ -1314,6 +1584,12 @@ ACID explained:
 | Isolation | Concurrent transactions are controlled according to the isolation level |
 | Durability | Committed changes survive failures covered by the database's durability guarantees |
 
+#### Visual direction
+
+- Money transfer between two accounts with a crash in the middle, without and with a transaction.
+- ACID properties on four cards with a one-line example each.
+- Two sessions updating the same stock record, showing locking and the final correct value.
+
 #### Code demonstration
 
 ```sql
@@ -1356,6 +1632,20 @@ await db.transaction(async (tx) => {
 
 Implement a sale operation that creates a transaction, records its line items and updates inventory. Ensure all changes roll back if any required operation fails.
 
+#### Knowledge check
+
+1. What does atomicity guarantee?
+
+2. When should you use a transaction?
+
+3. What does ROLLBACK do?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. All statements in a transaction succeed together or none take effect.
+2. When several changes must succeed or fail together, such as creating an invoice with its line items and reducing stock.
+3. It undoes every change made in the current transaction.
+
 **Competency:** `DATABASE_TRANSACTIONS_ACID_01`
 
 ### Lesson 17: Indexing and Query Performance
@@ -1397,6 +1687,12 @@ We need to understand which queries are important and create indexes that suppor
 
 We can inspect query plans using EXPLAIN to understand how PostgreSQL intends to execute a query."
 
+#### Visual direction
+
+- EXPLAIN ANALYZE output showing a sequential scan, then an index scan after an index is added, with times compared.
+- B-tree index drawn as a sorted tree guiding the lookup.
+- Cost card listing the write overhead and storage of each extra index.
+
 #### Code demonstration
 
 Create an index:
@@ -1428,6 +1724,20 @@ Use EXPLAIN ANALYZE to execute and measure a query during controlled development
 #### Practical exercise
 
 Generate a dataset of at least 10,000 customer records. Compare query plans before and after creating an appropriate index.
+
+#### Knowledge check
+
+1. What does an index improve, and what does it cost?
+
+2. What does EXPLAIN ANALYZE show?
+
+3. Which columns are good candidates for an index?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It speeds up lookups, joins and sorts on the indexed columns. It costs storage and slows inserts, updates and deletes.
+2. The plan the database chose for a query, with actual row counts and execution time for each step.
+3. Columns used often in WHERE filters, joins and ORDER BY on large tables, such as foreign keys and business_id.
 
 **Competency:** `DATABASE_INDEXING_PERFORMANCE_01`
 
@@ -1476,6 +1786,12 @@ But a backup is only useful if we can restore it successfully.
 
 Therefore, backup and recovery testing are part of database engineering."
 
+#### Visual direction
+
+- Layered database security diagram: network access, roles, least privilege, encryption, backups.
+- pg_dump and restore run into a fresh database, with row counts compared.
+- Backup schedule calendar with retention and an off-site copy.
+
 #### Code demonstration
 
 Create a backup:
@@ -1520,6 +1836,20 @@ Important security topics:
 #### Practical exercise
 
 Create a database backup, restore it into a separate database and verify that the restored records match the original.
+
+#### Knowledge check
+
+1. What is the principle of least privilege?
+
+2. What is the difference between a logical backup and a physical backup?
+
+3. Why is a backup not trusted until it has been restored?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Each user or service receives only the permissions it needs to do its job.
+2. A logical backup, such as pg_dump, exports schema and data as SQL or an archive. A physical backup copies the database files, which supports point-in-time recovery.
+3. A backup can be incomplete, corrupt or impossible to restore. Only a successful test restore proves it works.
 
 **Competency:** `DATABASE_SECURITY_BACKUPS_01`
 
@@ -1576,6 +1906,12 @@ Troubleshooting scenarios:
 | Migration failure | Schema conflict |
 | Deadlock | Transactions waiting on conflicting locks |
 
+#### Visual direction
+
+- Troubleshooting flowchart for slow queries, connection errors and lock waits.
+- Lock wait shown with two sessions and pg_locks output.
+- Architecture review of the business platform schema, with weak points circled and fixed.
+
 #### Code demonstration
 
 A simple database connectivity check:
@@ -1600,6 +1936,20 @@ Explain that production systems should expose health information carefully and d
 
 Give students an intentionally misconfigured PostgreSQL application. Ask them to diagnose the problem and document the steps taken to fix it.
 
+#### Knowledge check
+
+1. What should you check first when the application reports too many connections?
+
+2. What causes a deadlock?
+
+3. How do you approach a query that has suddenly become slow?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Pool size settings, connections that are never released and the database's max_connections, using pg_stat_activity.
+2. Two transactions each holding a lock the other needs, so neither can continue. The database aborts one of them.
+3. Reproduce it, run EXPLAIN ANALYZE, check for missing indexes, changed data volume, outdated statistics or locks, then change one thing at a time and measure.
+
 **Competency:** `DATABASE_TROUBLESHOOTING_01`
 
 ### Lesson 20: Final Project: Business Management Database
@@ -1607,6 +1957,12 @@ Give students an intentionally misconfigured PostgreSQL application. Ask them to
 *Major practical assessment*
 
 Project duration: 4-5 days, approximately 15-20 hours.
+
+#### Visual direction
+
+- Entity relationship diagram of the full business database drawn table by table.
+- Migration run creating the schema in a fresh database, followed by seed data.
+- Report queries run live, with results matching the expected totals.
 
 #### Project objective
 

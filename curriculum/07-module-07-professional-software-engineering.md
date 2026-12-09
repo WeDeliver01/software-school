@@ -121,6 +121,12 @@ Choose a familiar application and describe how it might have moved through the l
 
 3. Does every development team follow exactly the same lifecycle?
 
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Building before the problem is understood produces software that solves the wrong problem, and rework after implementation is far more expensive than clarifying requirements first.
+2. Software keeps changing after release: bugs are fixed, dependencies and security patches are updated and features evolve. Most of a system's cost is usually spent after its first release.
+3. No. Teams adapt the lifecycle to their context, such as Scrum, Kanban or a regulated, document-heavy process, but the core activities of planning, building, testing, releasing and maintaining remain.
+
 **Competency:** `SDLC_FUNDAMENTALS_01`
 
 ### Lesson 02: Agile and Professional Team Workflows
@@ -145,6 +151,12 @@ A team might use a board with columns such as Backlog, Ready, In Progress, Revie
 
 The objective is not to move cards around. The objective is to make work visible, identify bottlenecks and deliver useful software consistently.
 
+#### Visual direction
+
+- Two boards side by side: a Scrum sprint board with a fixed sprint goal and a Kanban board with work-in-progress limits.
+- Sprint calendar showing planning, daily stand-ups, review and retrospective.
+- A card moving across the Kanban columns while cycle time is measured.
+
 #### Code demonstration
 
 Create a sample development board for a customer management feature.
@@ -156,6 +168,16 @@ Break a small application feature into tasks and organise them using a Kanban bo
 #### Knowledge check
 
 1. Explain the difference between a sprint-based workflow and a continuous-flow workflow.
+
+2. What is the purpose of a retrospective?
+
+3. Why do Kanban boards limit work in progress?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A sprint-based workflow plans a fixed set of work for a fixed time box, usually one to two weeks, and reviews it at the end. A continuous-flow workflow such as Kanban pulls work one item at a time as capacity allows, limiting work in progress, with no fixed iteration.
+2. For the team to review how it worked and agree specific improvements for the next iteration.
+3. Fewer items in progress means each finishes faster, bottlenecks become visible and context switching is reduced.
 
 **Competency:** `AGILE_WORKFLOWS_01`
 
@@ -185,6 +207,12 @@ A better requirement might state that a particular dashboard should load within 
 
 Requirements engineering reduces misunderstandings between developers, customers and other stakeholders.
 
+#### Visual direction
+
+- A vague request, "make it fast", transformed on screen into a measurable requirement with a number, a condition and a test environment.
+- Two columns sorting sample requirements into functional and non-functional.
+- Stakeholder interview notes highlighted and converted into requirement statements.
+
 #### Code demonstration
 
 Turn vague business requests into specific functional and non-functional requirements.
@@ -196,6 +224,16 @@ Write ten requirements for a customer management application, including at least
 #### Knowledge check
 
 1. Why is a measurable requirement more useful than a vague requirement?
+
+2. Give an example of a non-functional requirement.
+
+3. Why involve stakeholders when writing requirements?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It can be tested and verified. Everyone agrees on what done means, and the team can prove whether the system meets it.
+2. For example: the invoice list page loads within two seconds for 1,000 invoices on the reference environment, or customer data is visible only to members of the same business.
+3. They hold the knowledge of the business problem. Involving them early avoids building on wrong assumptions.
 
 **Competency:** `REQUIREMENTS_ENGINEERING_01`
 
@@ -227,6 +265,12 @@ For the customer list, acceptance criteria might include:
 
 These criteria make expectations clear and provide a foundation for testing.
 
+#### Visual direction
+
+- User story card in the "As a, I want, so that" format, flipped to show acceptance criteria on the back.
+- Given, When, Then scenario turned directly into an automated test outline.
+- INVEST checklist ticking against a sample story.
+
 #### Code demonstration
 
 Write user stories and acceptance criteria for customer creation, editing and deletion.
@@ -238,6 +282,16 @@ Produce five user stories with at least three acceptance criteria each.
 #### Knowledge check
 
 1. What is the difference between a user story and acceptance criteria?
+
+2. What does the Given, When, Then format describe?
+
+3. Why should large stories be split?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A user story describes who needs something and why. Acceptance criteria define the specific, testable conditions the story must meet to be accepted as done.
+2. The starting context, the action taken and the expected outcome of one scenario.
+3. Small stories are easier to estimate, build, test and deliver within one iteration, and give feedback sooner.
 
 **Competency:** `USER_STORIES_ACCEPTANCE_CRITERIA_01`
 
@@ -267,6 +321,12 @@ Separating these responsibilities makes the application easier to understand, te
 
 It is important to recognise that architecture is a set of decisions, not a collection of folders. A project can have separate folders and still have tightly coupled, poorly organised code.
 
+#### Visual direction
+
+- Layered architecture diagram for the business platform: interface, API, services, data access, database.
+- A request traced through each layer with the responsibility of each labelled.
+- A tangled single-file design compared with the separated layers.
+
 #### Code demonstration
 
 Compare a backend with all logic inside one controller against a layered implementation.
@@ -278,6 +338,16 @@ Draw a simple architecture for a business management application.
 #### Knowledge check
 
 1. Why should database operations and HTTP request handling have separate responsibilities?
+
+2. What is a monolith, and is it always a bad choice?
+
+3. What does separation of concerns mean?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. HTTP handling and data access change for different reasons. Separating them keeps each part simpler, lets business logic be tested without a database or server and means a storage change does not ripple through request handling.
+2. A single deployable application containing all features. It is not bad by default. A well-structured modular monolith is often the right choice for a small team.
+3. Each part of the system has one clear responsibility and does not mix in unrelated work.
 
 **Competency:** `SOFTWARE_ARCHITECTURE_01`
 
@@ -309,6 +379,12 @@ For example, a team may decide to use PostgreSQL rather than a document database
 
 Recording the reasoning helps future developers understand why the decision was made.
 
+#### Visual direction
+
+- C4 diagrams zooming from system context to containers to components for the business platform.
+- An architecture decision record document opened, with each section highlighted.
+- Decision log timeline showing a later decision superseding an earlier one.
+
 #### Code demonstration
 
 Create a simple C4-style architecture diagram and a short ADR.
@@ -320,6 +396,16 @@ Document the architecture of the business management application developed in ea
 #### Knowledge check
 
 1. What information should an ADR preserve?
+
+2. Why keep architecture decisions in the repository?
+
+3. What is the purpose of a system context diagram?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The context, the decision taken, the options considered, the reasons for the choice and the consequences, together with its date and status.
+2. They are versioned with the code, easy to find and reviewed through the same process as code changes.
+3. To show the system as one box with its users and the external systems it interacts with, without internal details.
 
 **Competency:** `ARCHITECTURE_DOCUMENTATION_01`
 
@@ -348,6 +434,12 @@ The Repository pattern can separate application logic from data access details.
 The Factory pattern can centralise the creation of objects when their construction is complex or varies by configuration.
 
 The important skill is recognising the problem a pattern solves and understanding whether its additional complexity is justified.
+
+#### Visual direction
+
+- A long if and else chain for payment methods refactored into Strategy classes sharing one interface.
+- Class diagram of the pattern with the context and interchangeable strategies.
+- A new payment method added by writing one class, without touching existing code.
 
 #### Code demonstration
 
@@ -386,6 +478,16 @@ Identify three places in a sample application where a design pattern might impro
 
 1. What problem does the Strategy pattern solve?
 
+2. When can a design pattern make code worse?
+
+3. What does the Repository pattern provide?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It lets an algorithm be chosen at runtime from interchangeable implementations behind a common interface, which removes long conditional chains and makes new behaviour easy to add.
+2. When it is applied without a real need, adding layers and indirection that make simple code harder to understand.
+3. An interface for storing and retrieving domain objects that hides the database details from business logic.
+
 **Competency:** `DESIGN_PATTERNS_01`
 
 ### Lesson 08: Clean Code and Maintainability
@@ -414,6 +516,12 @@ A better design separates these operations into focused units and coordinates th
 
 Clean code does not mean creating the maximum number of files or classes. It means making the structure understandable without unnecessary complexity.
 
+#### Visual direction
+
+- A poorly named function renamed step by step until its purpose is obvious.
+- Cohesion and coupling drawn as tidy modules with few links beside a knot of cross-dependencies.
+- Linter and formatter run in the editor, fixing issues automatically.
+
 #### Code demonstration
 
 Refactor an oversized function into smaller, well-named functions.
@@ -425,6 +533,16 @@ Review a supplied code sample and identify ten maintainability problems.
 #### Knowledge check
 
 1. Explain cohesion and coupling in your own words.
+
+2. Why should functions be small and do one thing?
+
+3. Why is code read more often than it is written?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Cohesion is how closely related the responsibilities inside a module are. High cohesion is good. Coupling is how much a module depends on other modules. Low coupling is good.
+2. They are easier to name, understand, test and reuse.
+3. Every change, review and debugging session requires reading existing code, so clarity saves time over the whole life of the code.
 
 **Competency:** `CLEAN_CODE_01`
 
@@ -454,6 +572,12 @@ However, not every duplication should be removed. Sometimes similar-looking code
 
 Good refactoring requires judgement, not simply reducing the number of lines.
 
+#### Visual direction
+
+- Before and after view of a long function refactored by Extract Function, with tests running green after each step.
+- Code smells shown as cards: long function, duplicated code, large class, long parameter list.
+- Commit history showing small refactoring steps.
+
 #### Code demonstration
 
 Extract duplicated validation logic into a shared TypeScript function and verify that existing tests still pass.
@@ -465,6 +589,16 @@ Refactor a deliberately repetitive customer service without changing its test re
 #### Knowledge check
 
 1. Why should tests be run before and after refactoring?
+
+2. What is the difference between refactoring and rewriting?
+
+3. What is a code smell?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Tests before refactoring confirm the code works and capture its current behaviour. Tests after prove the refactoring did not change that behaviour.
+2. Refactoring changes structure in small, safe steps without changing behaviour. Rewriting replaces the code, which carries much higher risk.
+3. A surface sign, such as duplication or a very long function, that suggests a deeper design problem worth investigating.
 
 **Competency:** `SOFTWARE_REFACTORING_01`
 
@@ -494,6 +628,12 @@ A payment workflow, for example, may require unit tests for calculation logic, i
 
 Tests should provide useful evidence, not simply increase a coverage percentage.
 
+#### Visual direction
+
+- Test pyramid with unit, integration and end-to-end layers, showing speed and cost.
+- The same bug caught at each level with the time to feedback shown.
+- Test report summarising pass and fail counts per type.
+
 #### Code demonstration
 
 Map a customer registration feature to unit, integration and end-to-end tests.
@@ -505,6 +645,16 @@ Design a testing strategy for a transaction creation workflow.
 #### Knowledge check
 
 1. Why should a team use more than one type of test?
+
+2. Why does the test pyramid recommend many unit tests and few end-to-end tests?
+
+3. What is a flaky test?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Each type catches different problems at different cost. Unit tests are fast and precise, integration tests check that parts work together, and end-to-end tests confirm real user journeys.
+2. Unit tests are fast and stable. End-to-end tests are slow and brittle, so they are used for the most important journeys.
+3. A test that sometimes passes and sometimes fails without any code change, often because of timing, shared state or external dependencies.
 
 **Competency:** `SOFTWARE_TESTING_FUNDAMENTALS_01`
 
@@ -533,6 +683,12 @@ Act executes the function.
 Assert verifies the result.
 
 The goal is to make failures understandable. A good test should communicate what behaviour was expected and what went wrong.
+
+#### Visual direction
+
+- A unit test written in Arrange, Act, Assert sections, with each section highlighted.
+- A function under test with its dependency replaced by a mock.
+- Coverage report showing tested and untested branches.
 
 #### Code demonstration
 
@@ -565,6 +721,16 @@ Write unit tests for customer validation, order totals and inventory calculation
 
 1. What is the purpose of the Arrange, Act and Assert structure?
 
+2. What should a unit test focus on?
+
+3. Does 100% code coverage mean the code has no bugs?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It gives every test the same readable shape: set up the data, perform one action and check the result, which makes tests easier to write, read and debug.
+2. One behaviour of a small unit of code, independent of databases, networks and other external systems.
+3. No. Coverage shows which lines ran, not whether the assertions check the right behaviour or whether all important cases are tested.
+
 **Competency:** `UNIT_TESTING_01`
 
 ### Lesson 12: Integration Testing
@@ -591,6 +757,12 @@ A reliable approach is to create a dedicated test database or isolated database 
 
 Integration tests are especially valuable for detecting incorrect assumptions between application layers.
 
+#### Visual direction
+
+- An API endpoint test running against a real test database, with data created and cleaned up.
+- Diagram showing which components are real and which are replaced in integration tests.
+- A failing integration test revealing a mismatch between a query and the schema.
+
 #### Code demonstration
 
 Test a customer creation endpoint against a test database.
@@ -602,6 +774,16 @@ Write an integration test that creates a customer, retrieves it and verifies the
 #### Knowledge check
 
 1. Why might an application pass unit tests but fail an integration test?
+
+2. Why should each integration test start from a known database state?
+
+3. What is a typical subject of an integration test in a web API?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Unit tests check parts in isolation, often with mocks. An integration test exercises the real connections, so it can reveal wrong queries, configuration errors or mismatched data formats between components.
+2. So tests are repeatable and do not depend on data left behind by other tests.
+3. An endpoint together with its validation, services and real database, checking the HTTP response and the stored data.
 
 **Competency:** `INTEGRATION_TESTING_01`
 
@@ -626,6 +808,12 @@ End-to-end tests help identify problems that unit and integration tests might mi
 However, they can be slower and more sensitive to environmental issues.
 
 They should focus on important user journeys rather than attempting to reproduce every possible combination of application behaviour.
+
+#### Visual direction
+
+- Playwright running a login and invoice-creation journey in a visible browser.
+- Trace viewer showing each step, screenshot and network call of a failed run.
+- Selector comparison: a fragile CSS path compared with a role-based locator.
 
 #### Code demonstration
 
@@ -654,6 +842,16 @@ Write an end-to-end test for a customer creation workflow.
 
 1. What makes an end-to-end test different from an integration test?
 
+2. Why should end-to-end tests use role or label locators?
+
+3. Why keep the number of end-to-end tests small?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An end-to-end test drives the whole running application through the real interface as a user would. An integration test checks a few components working together, usually below the interface.
+2. They match how users find elements and survive changes to styling and markup.
+3. They are slow, more brittle and expensive to maintain, so they cover only the most important user journeys.
+
 **Competency:** `END_TO_END_TESTING_01`
 
 ### Lesson 14: Test-Driven Development
@@ -680,6 +878,12 @@ It can also expose unclear requirements because developers must define what succ
 
 TDD is not suitable for every situation in exactly the same way. It is particularly useful for well-defined business rules, calculations and application logic.
 
+#### Visual direction
+
+- The red, green, refactor cycle drawn as a loop with a timer.
+- Screen capture of writing a failing test, the minimum code to pass and then a refactor.
+- Test list growing as each requirement is added.
+
 #### Code demonstration
 
 Build a discount calculation function using Red-Green-Refactor.
@@ -691,6 +895,16 @@ Implement an inventory availability function using TDD.
 #### Knowledge check
 
 1. Why should the initial test fail before the implementation is written?
+
+2. What happens in the refactor step of TDD?
+
+3. Name one benefit of TDD beyond catching bugs.
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A failing test proves the test can detect the missing behaviour. If it passes before the code exists, it is not testing what you think.
+2. The code is improved without changing behaviour, while all tests stay green.
+3. It shapes testable, simple designs and gives fast feedback while you work.
 
 **Competency:** `TEST_DRIVEN_DEVELOPMENT_01`
 
@@ -722,6 +936,12 @@ The visible symptom may be in the frontend, but the underlying cause could be an
 
 Fixing the visible symptom without investigating the cause can leave the real defect untouched.
 
+#### Visual direction
+
+- Debugging workflow: reproduce, isolate, hypothesise, test, fix, verify, prevent.
+- Five whys diagram tracing a missing invoice back to a time zone assumption.
+- Debugger session stepping through code and watching variables.
+
 #### Code demonstration
 
 Debug a transaction calculation using breakpoints and structured logging.
@@ -733,6 +953,16 @@ Investigate three intentionally broken application behaviours. Submit the root c
 #### Knowledge check
 
 1. Why is fixing the root cause better than simply hiding the error?
+
+2. Why write a test that reproduces a bug before fixing it?
+
+3. What is git bisect used for?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Hiding the error leaves the defect in place, so it returns or causes worse problems elsewhere. Fixing the root cause removes it and can be protected with a regression test.
+2. It confirms you understand the bug, proves the fix works and prevents the bug from returning.
+3. Finding the commit that introduced a bug by binary search through the history.
 
 **Competency:** `DEBUGGING_ROOT_CAUSE_01`
 
@@ -760,6 +990,12 @@ Developers must also understand merge conflicts. These occur when Git cannot aut
 
 Resolving a conflict requires understanding both sets of changes and preserving the intended behaviour.
 
+#### Visual direction
+
+- Branch diagram: feature branch created from main, pull request opened, reviewed and merged.
+- Pull request page with inline review comments and requested changes.
+- Merge conflict shown in the editor and resolved.
+
 #### Code demonstration
 
 Create a feature branch, commit a change, open a pull request and resolve a simple merge conflict.
@@ -771,6 +1007,16 @@ Review a supplied pull request and identify five issues with clear explanations.
 #### Knowledge check
 
 1. Why should code be reviewed before being merged into the main branch?
+
+2. What makes a pull request easy to review?
+
+3. How should review feedback be written?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Review catches bugs, security issues and unclear code before they reach the shared branch, spreads knowledge across the team and keeps standards consistent.
+2. A small, focused change with a clear description, the reason for it, testing notes and passing checks.
+3. Specific, respectful and focused on the code, explaining the reason and suggesting an alternative where possible.
 
 **Competency:** `GIT_COLLABORATION_CODE_REVIEW_01`
 
@@ -806,6 +1052,12 @@ A simple threat model asks what needs protection, who might misuse the system, w
 
 This module introduces foundational security practices. It does not make a student a specialist security engineer.
 
+#### Visual direction
+
+- OWASP Top 10 cards with the business platform's matching risks circled.
+- Secret accidentally committed, detected by a scanner, then rotated.
+- An API request with a changed ID rejected by a server-side permission check.
+
 #### Code demonstration
 
 Compare unsafe query construction with parameterised database access. Demonstrate backend authorisation checks for business ownership.
@@ -821,6 +1073,12 @@ Conduct a basic threat assessment of a customer management application and ident
 2. Why must a frontend not be trusted to enforce access permissions?
 
 3. Why should secrets never be committed to Git?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Authentication verifies who a user is. Authorisation decides what that authenticated user is allowed to do.
+2. Users control the browser and can modify or bypass any frontend code, sending requests directly to the API.
+3. Git history is permanent and widely copied. A committed secret must be treated as exposed and rotated, even after it is deleted.
 
 **Competency:** `APPLICATION_SECURITY_FUNDAMENTALS_01`
 
@@ -850,6 +1108,12 @@ Reliability also involves monitoring failures, handling errors predictably and d
 
 The goal is not simply to make software fast. It is to make performance measurable, consistent and appropriate for the application's needs.
 
+#### Visual direction
+
+- Profiler flame chart identifying a slow function.
+- Load test graph showing response time rising with concurrent users.
+- Timeout, retry and circuit breaker drawn on a request between two services.
+
 #### Code demonstration
 
 Compare a poorly structured database query with an indexed and measured alternative. Use browser performance tools to inspect a frontend bottleneck.
@@ -861,6 +1125,16 @@ Profile a supplied application and produce a short report identifying three meas
 #### Knowledge check
 
 1. Why should performance optimisation begin with measurement?
+
+2. What is an N+1 query problem?
+
+3. Why add timeouts to calls between services?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Without measurement, effort goes to code that is not the bottleneck. Measuring identifies the real slow point and proves whether a change helped.
+2. Fetching a list with one query, then running one more query per item, which causes many round trips. It is fixed with a join or a batched query.
+3. A slow dependency could otherwise hold resources indefinitely and spread failure through the system.
 
 **Competency:** `PERFORMANCE_RELIABILITY_01`
 
@@ -886,6 +1160,12 @@ Comments should be used carefully. They are most useful when they explain why so
 
 Documentation must also remain accurate. Outdated instructions can be worse than missing instructions.
 
+#### Visual direction
+
+- README sections built up on screen: purpose, setup, configuration, scripts, testing, deployment.
+- A new developer following the README from clone to a running application, with timing shown.
+- Generated API reference beside hand-written guides.
+
 #### Code demonstration
 
 Create a professional README, API endpoint description and simple operational runbook.
@@ -897,6 +1177,16 @@ Document a supplied backend so that another developer can run and test it withou
 #### Knowledge check
 
 1. What should a useful README contain?
+
+2. Why should documentation be stored with the code?
+
+3. Who is the main audience for a runbook?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. What the project does, prerequisites, setup and run instructions, configuration and environment variables, how to run tests, the project structure and how to contribute or deploy.
+2. It is versioned and reviewed with the code, so it stays accurate as the code changes.
+3. The people operating the system, often under pressure during an incident, who need clear step-by-step procedures.
 
 **Competency:** `TECHNICAL_DOCUMENTATION_01`
 
@@ -923,6 +1213,12 @@ You will also review the application's security and performance.
 This is a realistic engineering responsibility. Developers frequently inherit systems that were built by someone else.
 
 The ability to understand, improve and maintain existing software is an essential professional skill.
+
+#### Visual direction
+
+- Opening tour of the supplied messy codebase, with problems flagged as they are found.
+- Progress board tracking audit findings, tests added, refactors and fixes.
+- Before and after metrics: failing tests, lint errors, security findings, documentation coverage.
 
 #### Practical exercise
 

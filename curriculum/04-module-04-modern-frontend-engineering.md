@@ -139,6 +139,20 @@ Throughout this module, we will combine these technologies to build a complete b
 
 Ask students to examine a business dashboard and identify at least ten components that could be developed independently and reused.
 
+#### Knowledge check
+
+1. What problems does a component-based frontend framework solve compared with manual DOM manipulation?
+
+2. What is the difference between a library such as React and a framework such as Next.js?
+
+3. Why do modern frontend projects use a build step?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It keeps the interface in sync with data automatically, breaks the interface into reusable, testable components and makes large applications easier to organise.
+2. React handles building user interfaces from components. Next.js builds on React and adds routing, server rendering, data fetching and build tooling.
+3. To compile JSX and TypeScript, bundle modules, optimise assets and produce efficient files for production.
+
 **Competency:** `FRONTEND_ARCHITECTURE_01`
 
 ### Lesson 02: Introduction to React
@@ -178,6 +192,12 @@ It could be a button, navigation menu, product card or an entire dashboard secti
 
 We will start with small components and gradually combine them into complete application interfaces."
 
+#### Visual direction
+
+- A web page decomposed into a tree of labelled components: App, Header, ProductList, ProductCard, Footer.
+- Diagram of state changing and React re-rendering only the affected component.
+- Terminal capture creating a new React project with Vite and running the development server.
+
 #### Code demonstration
 
 A React component:
@@ -209,6 +229,20 @@ export default makes the component available to other files.
 #### Practical exercise
 
 Create three React components: Welcome, Navigation and Dashboard.
+
+#### Knowledge check
+
+1. What is a React component?
+
+2. Why must component names start with a capital letter?
+
+3. What does React do when a component's data changes?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A function that returns a description of part of the user interface, written in JSX, which can be reused and composed with other components.
+2. React treats lowercase tags as built-in HTML elements and capitalised tags as components.
+3. It re-renders the component, compares the result with the previous output and updates only the parts of the DOM that changed.
 
 **Competency:** `REACT_FUNDAMENTALS_01`
 
@@ -249,6 +283,12 @@ JavaScript expressions are placed inside curly braces.
 
 These rules become familiar as you develop more React applications."
 
+#### Visual direction
+
+- JSX on the left compiling to React.createElement calls on the right.
+- Callouts showing curly braces embedding expressions, className and self-closing tags.
+- A large component split live into three smaller components.
+
 #### Code demonstration
 
 ```tsx
@@ -266,6 +306,20 @@ function UserProfile() {
 ```
 
 Interactive exercise: Students receive five JSX snippets containing errors and must identify and correct them.
+
+#### Knowledge check
+
+1. Why does JSX use className instead of class?
+
+2. What can be placed inside curly braces in JSX?
+
+3. Why must a component return a single root element?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. class is a reserved word in JavaScript, and JSX compiles to JavaScript.
+2. Any JavaScript expression, such as a variable, a calculation or a function call. Statements such as if and for cannot be used directly.
+3. A function returns one value. Several siblings must be wrapped in one element or a fragment (<>...</>).
 
 **Competency:** `REACT_JSX_01`
 
@@ -299,6 +353,12 @@ Props allow a parent component to pass information into a child component.
 A component receives those values and uses them to construct its interface.
 
 This makes our applications easier to maintain because we can change the design in one place rather than updating multiple copies."
+
+#### Visual direction
+
+- Data flowing down a component tree as labelled props, from a parent ProductList into each ProductCard.
+- A Card component wrapping different content through children.
+- A callback prop shown travelling down and an event travelling back up to the parent.
 
 #### Code demonstration
 
@@ -341,6 +401,20 @@ function Dashboard() {
 
 Build reusable product cards, customer cards and financial summary cards.
 
+#### Knowledge check
+
+1. Can a child component change the props it receives?
+
+2. What is the children prop used for?
+
+3. What is prop drilling, and why can it become a problem?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. No. Props are read-only. A child asks the parent to change data by calling a function passed as a prop.
+2. To pass nested content into a component, so layout components such as Card or Modal can wrap any content.
+3. Passing props through several layers of components that do not use them. It makes components tightly coupled and harder to change.
+
 **Competency:** `REACT_PROPS_01`
 
 ### Lesson 05: State and User Interactions
@@ -380,6 +454,12 @@ When the state changes, React schedules the component to render again using the 
 
 This is fundamental to building interactive applications."
 
+#### Visual direction
+
+- A counter component with its state value shown in a box that updates on each click, triggering a re-render flash.
+- Incorrect direct mutation of state shown failing to update the screen, then fixed with the setter.
+- Updater function example adding three times in one click, comparing stale and correct results.
+
 #### Code demonstration
 
 ```tsx
@@ -415,6 +495,20 @@ Conceptual demonstration of a state value changing in response to user interacti
 #### Practical exercise
 
 Build a product quantity selector and a dashboard notification toggle.
+
+#### Knowledge check
+
+1. Why must state be updated with the setter function instead of being changed directly?
+
+2. When should you pass a function to a state setter, as in setCount(c => c + 1)?
+
+3. How should an array in state be updated to add an item?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. React only re-renders when the setter is called. Changing the value directly does not notify React, so the screen does not update.
+2. When the new value depends on the previous value, so the update uses the latest state even when several updates are batched.
+3. By creating a new array, for example setItems([...items, newItem]), rather than calling push on the existing array.
 
 **Competency:** `REACT_STATE_01`
 
@@ -458,6 +552,12 @@ Premature optimisation can make code more complicated without improving performa
 
 The objective is to understand what each hook does and when it is appropriate."
 
+#### Visual direction
+
+- Component lifecycle timeline showing mount, update and unmount, with useEffect running after render.
+- Dependency array variations shown side by side: no array, empty array, array with values.
+- A data fetch inside useEffect with a cleanup function cancelling a stale request.
+
 #### Code demonstration
 
 ```tsx
@@ -492,6 +592,20 @@ Explain:
 #### Practical exercise
 
 Build a live clock and a component that subscribes to and cleans up an event listener.
+
+#### Knowledge check
+
+1. When does a useEffect with an empty dependency array run?
+
+2. What is the purpose of an effect's cleanup function?
+
+3. What are the rules of hooks?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Once, after the component first renders.
+2. To undo what the effect set up, such as removing listeners, clearing timers or cancelling requests, before the effect runs again or the component unmounts.
+3. Call hooks only at the top level of a component or custom hook, never inside conditions or loops, and only from React functions.
 
 **Competency:** `REACT_HOOKS_01`
 
@@ -532,6 +646,12 @@ If an error occurs, we can display an appropriate message.
 
 These patterns are essential for professional frontend applications."
 
+#### Visual direction
+
+- An array of orders rendered into a list with map, each item tagged with its key.
+- Reorder animation showing why index keys cause the wrong item to keep its state.
+- Loading, empty and populated states of the same list shown with conditional rendering.
+
 #### Code demonstration
 
 ```tsx
@@ -562,6 +682,20 @@ function CustomerList() {
 #### Practical exercise
 
 Create a customer list that displays an empty state when no customers exist.
+
+#### Knowledge check
+
+1. Why does React need a key on list items?
+
+2. Why is an array index usually a poor key?
+
+3. What is a risk of writing {count && <Badge />} when count can be 0?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Keys identify each item between renders, so React can update, reorder and keep state for the correct item.
+2. If items are added, removed or reordered, the index changes, so React may attach state to the wrong item.
+3. When count is 0, React renders the 0 itself. Use {count > 0 && <Badge />} instead.
 
 **Competency:** `REACT_LISTS_01`
 
@@ -602,6 +736,12 @@ However, frontend validation is not a security boundary.
 A user can bypass browser-side validation.
 
 The backend must independently validate incoming information before accepting it."
+
+#### Visual direction
+
+- A controlled input with its value flowing from state and each keystroke updating state.
+- Form submit flow: validate, show field errors, disable the button while submitting, show a success message.
+- Comparison of controlled and uncontrolled inputs.
 
 #### Code demonstration
 
@@ -649,6 +789,20 @@ function CustomerForm() {
 
 Build a customer registration form with required fields, email validation and success/error messages.
 
+#### Knowledge check
+
+1. What is a controlled input?
+
+2. Why disable a submit button while a request is in progress?
+
+3. Where should form validation happen in a React application with an API?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. An input whose value comes from React state and is updated through an onChange handler, so React is the single source of truth.
+2. To prevent duplicate submissions and show the user that the action is being processed.
+3. In the browser for immediate feedback, and again on the server, which is the authority.
+
 **Competency:** `REACT_FORMS_01`
 
 ### Lesson 09: Component Architecture and Custom Hooks
@@ -681,6 +835,12 @@ For example, a customer management section might contain:
 - Custom hooks allow us to extract reusable React logic into functions whose names begin with the word use.
 
 This allows us to share behaviour without duplicating implementation across multiple components."
+
+#### Visual direction
+
+- Folder structure diagram grouping components by feature with shared ui components.
+- Repeated fetch logic in two components extracted into a useFetch custom hook.
+- Container and presentational components drawn as two layers.
 
 #### Code demonstration
 
@@ -720,6 +880,20 @@ function Sidebar() {
 
 Refactor an oversized component into smaller reusable components and extract at least one custom hook.
 
+#### Knowledge check
+
+1. What is a custom hook?
+
+2. Do two components that use the same custom hook share state?
+
+3. Why separate data-fetching logic from presentational components?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A function whose name starts with use that calls other hooks to package reusable stateful logic.
+2. No. Each call to the hook has its own independent state.
+3. Presentational components become simpler, reusable and easy to test with sample data, while the data logic can change in one place.
+
 **Competency:** `REACT_ARCHITECTURE_01`
 
 ### Lesson 10: Introduction to TypeScript with React
@@ -756,6 +930,12 @@ It does not automatically validate incoming data at runtime.
 
 External data must still be validated when necessary."
 
+#### Visual direction
+
+- A props interface shown beside a component, with an editor error appearing when a required prop is missing.
+- Typed useState for a list of products, with autocomplete suggesting the correct fields.
+- Event handler typed with React.ChangeEvent<HTMLInputElement>.
+
 #### Code demonstration
 
 ```tsx
@@ -788,6 +968,20 @@ function CustomerCard({
 #### Practical exercise
 
 Convert an existing JavaScript React component into a TypeScript component.
+
+#### Knowledge check
+
+1. How do you type a component's props in TypeScript?
+
+2. What is the difference between an optional and a required prop?
+
+3. Why avoid the any type?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Define a type or interface for the props and annotate the function parameter, for example function Card({ title }: CardProps).
+2. An optional prop is marked with ? and may be undefined. A required prop must always be passed or TypeScript reports an error.
+3. It switches off type checking for that value, so errors TypeScript would normally catch can reach production.
 
 **Competency:** `REACT_TYPESCRIPT_01`
 
@@ -824,6 +1018,12 @@ These allow us to represent different possible states of an application in a way
 For example, a data request should be in a loading state, an error state or a successful state.
 
 By modelling these states carefully, we can write clearer and more reliable frontend code."
+
+#### Visual direction
+
+- Union type for an order status drawn as a set of allowed values, with an invalid value rejected.
+- A discriminated union for request state (loading, success, error) narrowing in a switch.
+- Generic List component reused for products and customers with type safety.
 
 #### Code demonstration
 
@@ -863,6 +1063,20 @@ function TransactionStatus({
 
 Define TypeScript models for customers, products, transactions and API request states.
 
+#### Knowledge check
+
+1. What is a discriminated union?
+
+2. What do generics allow you to do?
+
+3. What do the Partial<T> and Pick<T, K> utility types produce?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. A union of object types that share a literal field, such as status, which TypeScript uses to narrow to the correct type.
+2. Write functions, components or types that work with many types while keeping type safety, for example List<T>.
+3. Partial<T> makes every property of T optional. Pick<T, K> creates a type with only the chosen keys of T.
+
 **Competency:** `TYPESCRIPT_APPLICATIONS_01`
 
 ### Lesson 12: Introduction to Next.js
@@ -898,6 +1112,12 @@ Next.js also provides tools for optimising images, managing metadata and buildin
 
 Throughout this module, we will use the App Router architecture."
 
+#### Visual direction
+
+- Comparison of client-side rendering and server rendering timelines showing when content becomes visible.
+- Terminal capture creating a Next.js project and opening the generated folder structure.
+- A page source view showing server-rendered HTML present before JavaScript loads.
+
 #### Code demonstration
 
 Create a project:
@@ -927,6 +1147,20 @@ npm run dev
 #### Practical exercise
 
 Create a working Next.js project and customise its initial homepage.
+
+#### Knowledge check
+
+1. What does Next.js add on top of React?
+
+2. What is one benefit of server rendering?
+
+3. Which folder holds routes in a project using the App Router?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. File-based routing, server rendering and static generation, server components, data fetching patterns, API routes and an optimised build pipeline.
+2. Content is sent as HTML, so it appears faster and is readable by search engines before JavaScript runs.
+3. The app directory.
 
 **Competency:** `NEXTJS_FOUNDATIONS_01`
 
@@ -963,6 +1197,12 @@ We can create a shared layout containing the navigation sidebar and header.
 Each page then displays its own content inside that shared structure.
 
 This approach helps us build consistent multi-page applications without duplicating the same interface elements."
+
+#### Visual direction
+
+- The app folder tree mapped to URLs, with each page.tsx lighting up its route.
+- A shared layout persisting while navigation swaps the page inside it.
+- Dynamic segment [id] resolving to a real order number in the address bar.
 
 #### Example structure
 
@@ -1013,6 +1253,20 @@ export default function Navigation() {
 
 Create four routes and a shared application layout.
 
+#### Knowledge check
+
+1. What file makes a folder in the app directory into a route?
+
+2. What is the purpose of layout.tsx?
+
+3. How do you create a route such as /orders/123?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. page.tsx (or page.js).
+2. It wraps the pages below it with shared interface, such as navigation, and persists across navigation between those pages.
+3. Create app/orders/[id]/page.tsx and read the id from the route parameters.
+
 **Competency:** `NEXTJS_ROUTING_01`
 
 ### Lesson 14: Server and Client Components
@@ -1052,6 +1306,12 @@ A common mistake is marking an entire application as a client component unnecess
 Instead, we should keep interactive components as small and focused as practical.
 
 Server and client components can be composed together, but the boundary between them must be understood."
+
+#### Visual direction
+
+- Two-column diagram of server components and client components, listing what each can do.
+- The use client boundary drawn as a line in the component tree.
+- Bundle size comparison when an interactive widget is moved into a small client component.
 
 #### Code demonstration
 
@@ -1102,6 +1362,20 @@ export default function MenuButton() {
 
 Take a dashboard page and separate server-rendered content from interactive client components.
 
+#### Knowledge check
+
+1. When must a component be a client component?
+
+2. Why are server components the default in the App Router?
+
+3. Can a server component import a client component?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. When it uses state, effects, event handlers or browser-only APIs.
+2. They run on the server, can access data directly and send no component JavaScript to the browser, which reduces bundle size.
+3. Yes. A client component cannot import a server component directly, but it can receive one as children.
+
 **Competency:** `NEXTJS_RENDERING_01`
 
 ### Lesson 15: API Integration and Data Management
@@ -1148,6 +1422,12 @@ A record might not exist.
 Professional frontend applications must account for these situations.
 
 We will therefore build interfaces that explicitly manage loading, error, empty and successful states."
+
+#### Visual direction
+
+- Data flow diagram from database or API through a server component to rendered HTML.
+- Mutation flow: form submit, server action or API call, revalidation, updated list.
+- Network tab showing cached and uncached requests.
 
 #### Code demonstration
 
@@ -1256,6 +1536,20 @@ Environment variables prefixed with NEXT_PUBLIC_ can be exposed to the browser. 
 
 Connect a customer page to a mock API and implement loading, error, empty and successful states.
 
+#### Knowledge check
+
+1. Where should secret API keys be used in a Next.js application?
+
+2. Why does data need revalidating after a mutation?
+
+3. What three states should an interface handle for every request?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Only in server-side code, such as server components, route handlers or server actions, never in client components.
+2. Cached data would otherwise remain stale, so the interface would not show the change the user just made.
+3. Loading, success and error.
+
 **Competency:** `FRONTEND_API_INTEGRATION_01`
 
 ### Lesson 16: Authentication Interfaces and Application Permissions
@@ -1299,6 +1593,12 @@ In this module, we will build the authentication experience and understand its r
 
 Actual authentication infrastructure, secure sessions and backend authorisation will be developed in the backend module."
 
+#### Visual direction
+
+- Login flow diagram from form to API, session cookie and redirect to the dashboard.
+- Two dashboard views for an owner and a staff member, with permitted actions highlighted.
+- A hidden button in the interface beside a direct API request still being rejected by the server.
+
 #### Code demonstration
 
 ```tsx
@@ -1334,6 +1634,20 @@ The example controls what the interface displays. It does not secure the setting
 #### Practical exercise
 
 Build a login page, authentication state display, logout interface and administrator/staff navigation variations.
+
+#### Knowledge check
+
+1. Is hiding a button enough to stop an unauthorised user from performing an action?
+
+2. Why are httpOnly cookies often used for session tokens?
+
+3. What should happen when an unauthenticated user visits a protected page?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. No. Hiding it only improves the interface. The server must check permissions on every request.
+2. JavaScript cannot read them, which reduces the risk of tokens being stolen through cross-site scripting.
+3. They should be redirected to the login page, ideally with a return path so they come back after signing in.
 
 **Competency:** `FRONTEND_AUTH_UI_01`
 
@@ -1374,6 +1688,12 @@ We should also ensure that dashboard components work on smaller screens.
 The objective is not simply to make a dashboard look attractive.
 
 It is to communicate information accurately and efficiently."
+
+#### Visual direction
+
+- A dashboard assembled tile by tile: summary cards, a sales chart, a recent orders table.
+- Table with sorting, filtering and pagination controls driven by URL search parameters.
+- Skeleton loading placeholders replaced by data.
 
 #### Code demonstration
 
@@ -1416,6 +1736,20 @@ Build a dashboard with:
 - Revenue chart.
 
 Use mock data initially. Real data integration will follow in the backend module.
+
+#### Knowledge check
+
+1. Why store table filters and page numbers in the URL?
+
+2. Why paginate large tables instead of loading every row?
+
+3. What should a dashboard show when there is no data yet?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. Users can bookmark, share and refresh the view without losing it, and the back button works as expected.
+2. It reduces load time, memory and server work, and keeps the interface usable.
+3. A clear empty state explaining that no data exists and, where possible, an action to add the first record.
 
 **Competency:** `FRONTEND_DASHBOARDS_01`
 
@@ -1468,6 +1802,12 @@ Recommended testing stack:
 - React Testing Library for component tests.
 - Playwright for browser-based end-to-end tests.
 
+#### Visual direction
+
+- Test runner output for component tests using React Testing Library.
+- Keyboard-only navigation through a form with focus outlines visible.
+- Accessibility audit report showing a contrast issue fixed and rechecked.
+
 #### Code demonstration
 
 ```tsx
@@ -1494,6 +1834,20 @@ describe("Greeting", () => {
 #### Practical exercise
 
 Write tests for a customer form, navigation component and dashboard summary card.
+
+#### Knowledge check
+
+1. Why does React Testing Library encourage finding elements by role or label?
+
+2. Name two checks for keyboard accessibility.
+
+3. Why is colour alone not enough to show an error?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. It tests the component the way users and assistive technology find elements, which makes tests more meaningful and less tied to implementation details.
+2. Every interactive element can be reached with Tab in a logical order, and focus is clearly visible. Controls can be activated with Enter or Space.
+3. Some users cannot distinguish colours. Errors also need text, and often an icon.
 
 **Competency:** `FRONTEND_QUALITY_01`
 
@@ -1543,6 +1897,12 @@ Performance is not achieved through one trick.
 
 It is the result of good architectural decisions, measurement and continuous improvement."
 
+#### Visual direction
+
+- Lighthouse report before and after optimisation, with scores and key metrics highlighted.
+- Image optimisation demonstration comparing an unoptimised image with next/image.
+- Production build output listing route sizes.
+
 #### Practical exercise
 
 Students must:
@@ -1555,6 +1915,20 @@ Students must:
 - Measure performance using Lighthouse.
 - Document improvements.
 
+#### Knowledge check
+
+1. Why should performance be measured in a production build rather than the development server?
+
+2. Name two ways to reduce the JavaScript sent to the browser.
+
+3. What is a production readiness checklist used for?
+
+**Answer key** (instructors and AI tutor; hidden from students until submission)
+
+1. The development server adds debugging tools and skips optimisations, so its performance does not reflect what users experience.
+2. Keep components on the server where possible, and load heavy client components lazily with dynamic import.
+3. To confirm that a build passes tests, has no console errors, handles errors and loading states, uses correct environment variables and meets performance and accessibility targets before release.
+
 **Competency:** `FRONTEND_PERFORMANCE_01`
 
 ## 5. Final lesson and practical project
@@ -1564,6 +1938,12 @@ Students must:
 *Major practical assessment*
 
 Project duration: 3-5 days of focused work, approximately 10-15 hours.
+
+#### Visual direction
+
+- Opening montage of the finished dashboard: login, overview cards, customers, products, invoices.
+- Architecture diagram of the project structure, routes and data flow.
+- Checklist overlay of the required sections ticking off during the walkthrough.
 
 #### Project objective
 

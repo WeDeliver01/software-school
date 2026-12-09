@@ -1,0 +1,191 @@
+@01
+Q: What responsibilities does a backend have that a frontend should not?
+A: Enforcing business rules and permissions, validating all input, storing and retrieving data securely, protecting secrets and integrating with other services.
+Q: Why can the backend not trust data sent by the frontend?
+A: Anyone can send requests directly to the API with any data, bypassing the frontend entirely.
+Q: What is an API?
+A: An application programming interface: a defined set of requests a program accepts and the responses it returns, which lets other software use its functionality.
+@02
+V: Event loop diagram: requests arriving, I/O handed off, callbacks returning to a single thread.
+V: Terminal capture running a script with node and installing a package with npm.
+V: package.json opened with dependencies, devDependencies and scripts labelled.
+Q: What is Node.js?
+A: A runtime that executes JavaScript outside the browser, commonly used to build servers and command-line tools.
+Q: Why is blocking work dangerous in Node.js?
+A: Node runs JavaScript on a single main thread. Long synchronous work stops it from handling other requests until it finishes.
+Q: What is the difference between dependencies and devDependencies?
+A: dependencies are needed to run the application. devDependencies are only needed during development and testing, such as TypeScript and test runners.
+@03
+V: Project setup sequence: npm init, install TypeScript, tsconfig.json, src folder, build and start scripts.
+V: A type error caught in the editor before the server runs.
+V: Compiled output in dist shown beside the source in src.
+Q: What does tsc do?
+A: It type-checks TypeScript code and compiles it to JavaScript.
+Q: What setting in tsconfig.json enables the strictest type checks?
+A: "strict": true.
+Q: Why use a tool such as tsx during development?
+A: It runs TypeScript directly and restarts on changes, so you do not need a separate compile step each time.
+@04
+V: An HTTP request and response drawn as envelopes, labelled with method, path, headers, body and status code.
+V: curl capture showing a raw request and the response headers.
+V: Status code families laid out as cards: 2xx, 3xx, 4xx, 5xx.
+Q: What is the difference between a 4xx and a 5xx status code?
+A: 4xx means the client sent a request that cannot be processed, such as bad input or missing authorisation. 5xx means the server failed while handling a valid request.
+Q: What does it mean for HTTP to be stateless?
+A: Each request is independent and carries everything the server needs. The server does not remember previous requests unless state is stored, for example in a session.
+Q: What is the Content-Type header used for?
+A: It tells the receiver the format of the body, such as application/json.
+@05
+V: Resource tree for customers and their invoices mapped to URL paths.
+V: Table of HTTP methods against actions: GET read, POST create, PATCH update, DELETE remove.
+V: Good and poor endpoint names compared side by side.
+Q: Why should REST URLs use nouns rather than verbs?
+A: The URL identifies a resource and the HTTP method expresses the action, for example POST /customers rather than /createCustomer.
+Q: Which status code should a successful create return?
+A: 201 Created, usually with the new resource in the body or a Location header.
+Q: What is the difference between PUT and PATCH?
+A: PUT replaces the whole resource. PATCH applies a partial update.
+@06
+V: Layered diagram: route, controller, service, repository, database, with a request passing through each layer.
+V: A single bloated route handler refactored live into controller and service.
+V: Test for a service function running without starting an HTTP server.
+Q: What is the responsibility of a controller?
+A: Translating HTTP into application calls: reading the request, calling the service and returning an HTTP response.
+Q: Why should business logic live in a service rather than a route handler?
+A: It can be reused and tested without HTTP, and the rules stay in one place.
+Q: What does a repository layer hide from the rest of the application?
+A: The details of data storage, such as SQL queries or ORM calls.
+@07
+V: Request pipeline drawn as a series of gates: logging, JSON parsing, authentication, validation, route handler.
+V: Code view of a middleware function calling next().
+V: Request stopped at the authentication gate with a 401 response.
+Q: What is middleware?
+A: A function that runs during request processing, before the route handler or between steps, and can read or change the request, end the response or pass control on.
+Q: What happens if a middleware neither sends a response nor calls next()?
+A: The request hangs until the client times out.
+Q: Why does middleware order matter?
+A: Middleware runs in the order it is registered, so, for example, body parsing must run before validation, and authentication before protected routes.
+@08
+V: An incoming request body passing through a Zod schema, with invalid fields rejected and listed.
+V: Error response JSON showing field-level messages.
+V: Type inference from a schema shown in the editor.
+Q: Why use a schema library such as Zod for validation?
+A: It validates data at runtime and produces TypeScript types from the same schema, so rules and types stay in sync.
+Q: What status code should invalid input usually return?
+A: 400 Bad Request, or 422 Unprocessable Content, with details of which fields failed.
+Q: Why should unknown fields be stripped or rejected?
+A: To stop clients setting fields they should not control, such as role or businessId (mass assignment).
+@09
+V: Error flow diagram: thrown error, central error handler, safe client response, detailed server log.
+V: Comparison of a leaked stack trace in a response and a safe error message.
+V: Structured JSON log lines filtered by request ID.
+Q: Why should internal error details not be returned to clients?
+A: Stack traces and database messages can reveal implementation details that help attackers. Clients receive a safe message, and details go to the logs.
+Q: What is the benefit of a central error handler?
+A: All errors are handled and formatted consistently in one place, and are not duplicated in every route.
+Q: Why is structured logging useful?
+A: Logs in a consistent format such as JSON can be searched, filtered and analysed by tools, for example by request ID or level.
+@10
+V: Full CRUD cycle for products demonstrated with an API client, with the data store updating after each call.
+V: 404 response for a missing product and 400 for invalid input.
+V: Pagination parameters in a list request with metadata in the response.
+Q: What should GET /products/999 return if the product does not exist?
+A: 404 Not Found with an error body.
+Q: What should a successful DELETE usually return?
+A: 204 No Content, or 200 with a confirmation body.
+Q: Why should list endpoints support pagination?
+A: Returning every record becomes slow and memory-heavy as data grows. Pagination keeps responses fast and predictable.
+@11
+V: Registration and login flow: password hashed with bcrypt or argon2, session or token issued, protected request.
+V: Database table view showing hashes rather than plain passwords.
+V: Comparison card for session cookies and JSON Web Tokens.
+Q: Why must passwords be hashed and not encrypted or stored as plain text?
+A: A hash is one-way, so even if the database leaks, the original passwords cannot easily be recovered. Slow, salted algorithms such as argon2 or bcrypt resist guessing.
+Q: What is the difference between authentication and authorisation?
+A: Authentication confirms who the user is. Authorisation decides what that user is allowed to do.
+Q: Why should login error messages not say whether the email or the password was wrong?
+A: It would let attackers find out which email addresses have accounts.
+@12
+V: Permission matrix of roles (owner, manager, staff) against actions.
+V: A request from one business trying to read another business's invoice, rejected with 404 or 403.
+V: Middleware checking role and membership before the handler runs.
+Q: What is role-based access control?
+A: Granting permissions to roles and assigning roles to users, so access is managed by role rather than per user.
+Q: What is an insecure direct object reference?
+A: When an API returns or changes a record by ID without checking that the user is allowed to access it.
+Q: Why must every query in a multi-tenant system be scoped to the user's business?
+A: Otherwise a user could read or change another business's data by changing an ID.
+@13
+V: OWASP risk cards for injection, broken access control, misconfiguration and SSRF.
+V: SQL injection attempt shown failing against a parameterised query.
+V: Response headers set by Helmet, plus a rate limiter returning 429.
+Q: How do parameterised queries prevent SQL injection?
+A: User input is sent as data separately from the SQL text, so it cannot change the structure of the query.
+Q: Why add rate limiting to a login endpoint?
+A: To slow down brute-force and credential-stuffing attacks.
+Q: What is server-side request forgery?
+A: When an attacker makes the server send requests to destinations they choose, such as internal services, usually through a user-supplied URL.
+@14
+V: Upload flow: client, validation of size and type, storage, database record with a reference.
+V: Rejected upload of an oversized or wrong-type file.
+V: Signed URL granting time-limited access to a private file.
+Q: Why should file type be checked by content, not only by extension?
+A: Extensions are easy to fake. Checking the actual content, such as magic bytes, catches disguised files.
+Q: Why store uploaded files in object storage rather than in the database?
+A: Object storage is designed for large files and is cheaper and easier to scale. The database stores metadata and a reference.
+Q: Why generate a new file name for uploads instead of using the original?
+A: Original names can collide, contain unsafe characters or attempt path traversal.
+@15
+V: Sequence diagram of the backend calling a payment or email provider and handling the response.
+V: Timeout and retry with backoff shown on a timeline.
+V: Webhook arriving with a signature verified before processing.
+Q: Why should external API calls have timeouts?
+A: Without them, a slow provider can tie up the server indefinitely and cause cascading failures.
+Q: Why must webhook signatures be verified?
+A: Anyone can send a request to the webhook URL. The signature proves it came from the provider and was not altered.
+Q: What does idempotency mean for retried requests?
+A: Repeating the same request has the same effect as sending it once, so retries do not create duplicate payments or records.
+@16
+V: Request that sends email synchronously compared with one that queues a job and responds immediately.
+V: Queue diagram with producer, queue, worker and retry path.
+V: Failed job moving to a dead-letter list after maximum attempts.
+Q: Why move slow tasks such as sending emails to background jobs?
+A: The API responds quickly, and the slow work happens separately, with retries if it fails.
+Q: What happens to a job that keeps failing?
+A: After a maximum number of retries, it is moved to a failed or dead-letter list for investigation instead of retrying forever.
+Q: Why should background jobs be idempotent?
+A: Jobs can run more than once after retries or crashes, and they must not cause duplicate effects.
+@17
+V: OpenAPI document rendered as interactive documentation with a live try-it request.
+V: Versioned routes /v1 and /v2 serving different response shapes.
+V: Changelog entry announcing a deprecation with a timeline.
+Q: What is OpenAPI used for?
+A: Describing an API's endpoints, parameters, request and response formats in a standard machine-readable document from which documentation, clients and tests can be generated.
+Q: What is a breaking change in an API?
+A: A change that can make existing clients fail, such as removing a field, renaming an endpoint or making an optional field required.
+Q: Why version an API?
+A: So clients can keep using an older version while they migrate after a breaking change.
+@18
+V: Test pyramid for the API: many service unit tests, fewer endpoint tests, a few end-to-end tests.
+V: Vitest and Supertest run showing a passing endpoint test.
+V: Debugger paused on a breakpoint in a route handler with variables inspected.
+Q: What does Supertest allow you to do?
+A: Send HTTP requests to the application in tests without starting a real network server, and assert on the responses.
+Q: Why should tests use a separate test database?
+A: Tests create and delete data. A separate database keeps them isolated and repeatable, and protects real data.
+Q: Name three cases an endpoint test should cover.
+A: A successful request, invalid input and an unauthorised or forbidden request, plus not found where it applies.
+@19
+V: Production readiness checklist covering configuration, health checks, logging, error handling and graceful shutdown.
+V: Health endpoint returning status and dependency checks.
+V: Configuration loaded and validated at start-up, failing fast on a missing variable.
+Q: Why should configuration be validated when the application starts?
+A: A missing or invalid setting causes a clear failure immediately, rather than an obscure error later while serving users.
+Q: What is a health check endpoint used for?
+A: Load balancers, orchestrators and monitoring use it to confirm the application is running and able to serve requests.
+Q: What is graceful shutdown?
+A: On a stop signal, the application stops accepting new requests, finishes in-flight work and closes connections before exiting.
+@20
+V: Opening shot of the API documentation with the full endpoint list.
+V: Request walkthrough in an API client: register, log in, create customer, create invoice, report.
+V: Test suite and coverage summary on screen as the final check.

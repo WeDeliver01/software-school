@@ -1,0 +1,181 @@
+@01
+A: To store data persistently and in an organised way so it can be retrieved, updated and protected reliably by many users at once.
+A: Temporary memory (RAM) loses its contents when a program stops or the machine restarts. Persistent storage keeps data until it is deliberately changed or deleted.
+A: Business data is related (customers, invoices, payments), and a relational database enforces those relationships, keeps data consistent with constraints and transactions, and answers questions with SQL.
+@02
+Q: What is the difference between a table, a row and a column?
+A: A table stores one kind of entity. Each row is one record, and each column is one attribute of every record.
+Q: What is a primary key?
+A: A column, or set of columns, whose value uniquely identifies each row in a table.
+Q: Why does a relational database separate data into several related tables?
+A: To avoid duplication and inconsistency. Each fact is stored once and linked through keys.
+@03
+V: psql session running SELECT queries on a customers table, with results appearing as a grid.
+V: The same query rewritten from SELECT * to named columns, with the result narrowing.
+V: Anatomy labels on a query: SELECT list, FROM, WHERE, ORDER BY.
+A: SELECT * returns every column, which wastes bandwidth, can expose data and breaks when columns change. Selecting named columns returns only what is needed and makes the query's intent clear.
+Q: In what order does the database logically process FROM, WHERE and SELECT?
+A: FROM first, then WHERE, then SELECT. This is why a column alias defined in SELECT cannot be used in WHERE.
+Q: Do SQL keywords have to be written in uppercase?
+A: No. Keywords are case-insensitive. Uppercase is a convention that makes queries easier to read.
+@04
+V: CREATE TABLE statement typed in an editor while the empty table appears in a database browser.
+V: Naming conventions card: plural snake_case table names, id primary key, created_at timestamps.
+V: ALTER TABLE adding a column and DROP TABLE shown with a warning label.
+Q: What does CREATE TABLE IF NOT EXISTS do?
+A: It creates the table only if one with that name does not already exist, so the script can be run more than once without failing.
+Q: Why is DROP TABLE dangerous in production?
+A: It permanently deletes the table and all its data. It cannot be undone without a backup.
+Q: Why should schema changes be written as scripts or migrations rather than typed by hand?
+A: Scripts can be reviewed, version controlled and repeated exactly in every environment.
+@05
+V: Column types laid out as labelled containers: integer, numeric, text, boolean, date, timestamptz, uuid.
+V: Insert attempts rejected by NOT NULL, UNIQUE and CHECK constraints, each with its error message.
+V: Floating point rounding error on a money calculation, then corrected with NUMERIC.
+Q: Why should money be stored as NUMERIC rather than a floating point type?
+A: Floating point types cannot represent many decimal values exactly, which causes rounding errors. NUMERIC stores exact decimal values.
+Q: What does a CHECK constraint do?
+A: It rejects any row where a given condition is false, for example CHECK (quantity >= 0).
+Q: Why enforce rules in the database as well as in the application?
+A: The database is the last line of defence. Constraints protect data from bugs, scripts and other applications that bypass the application's checks.
+@06
+V: INSERT, SELECT, UPDATE and DELETE run in sequence against a products table, with the table updating after each.
+V: UPDATE without WHERE shown changing every row, with a warning overlay.
+V: RETURNING clause showing the inserted row's new id.
+Q: What happens if you run UPDATE or DELETE without a WHERE clause?
+A: Every row in the table is updated or deleted.
+Q: What does RETURNING do in PostgreSQL?
+A: It returns column values from the rows affected by INSERT, UPDATE or DELETE, such as a generated id.
+Q: How can you check which rows a DELETE will affect before running it?
+A: Run a SELECT with the same WHERE clause first, or run the DELETE inside a transaction and roll back if the result is wrong.
+@07
+V: A product list filtered by WHERE conditions, then sorted with ORDER BY, then cut into pages with LIMIT and OFFSET.
+V: LIKE and ILIKE matching highlighted on sample names.
+V: Comparison of offset pagination and keyset pagination on a large table.
+Q: What is the difference between LIKE and ILIKE?
+A: LIKE is case-sensitive. ILIKE, a PostgreSQL extension, is case-insensitive.
+Q: Why should paginated queries always include ORDER BY?
+A: Without it, the row order is not guaranteed, so pages can repeat or skip rows.
+Q: How do you test for a missing value in SQL?
+A: With IS NULL or IS NOT NULL. Comparing with = NULL never returns true.
+@08
+V: Two tables, customers and invoices, linked by an arrow from invoices.customer_id to customers.id.
+V: Insert of an invoice for a non-existent customer rejected by the foreign key.
+V: ON DELETE options compared: RESTRICT, CASCADE, SET NULL.
+Q: What does a foreign key enforce?
+A: That a value in one table matches an existing primary key in another table, so references cannot point to missing rows.
+Q: What does ON DELETE CASCADE do?
+A: Deleting a parent row automatically deletes the child rows that reference it.
+Q: How is a many-to-many relationship represented?
+A: With a junction table that holds foreign keys to both tables, such as business_members linking users and businesses.
+@09
+Q: What is the difference between an INNER JOIN and a LEFT JOIN?
+A: An INNER JOIN returns only rows with a match in both tables. A LEFT JOIN returns every row from the left table, with NULLs where no match exists.
+Q: How would you find customers who have no invoices?
+A: LEFT JOIN invoices on the customer id and filter WHERE invoices.id IS NULL.
+Q: Why should joined columns be qualified with table names or aliases?
+A: Both tables may have columns with the same name, such as id, so qualification removes ambiguity and makes the query clear.
+@10
+V: Invoice rows grouped by customer into buckets with totals calculated per bucket.
+V: Aggregate functions shown as cards: COUNT, SUM, AVG, MIN, MAX.
+V: WHERE filtering rows before grouping compared with HAVING filtering groups afterwards.
+Q: What is the difference between WHERE and HAVING?
+A: WHERE filters rows before grouping. HAVING filters groups after aggregation.
+Q: What does COUNT(*) count compared with COUNT(column)?
+A: COUNT(*) counts all rows. COUNT(column) counts only rows where that column is not NULL.
+Q: Which columns may appear in SELECT alongside aggregates when using GROUP BY?
+A: Columns listed in GROUP BY, or columns inside aggregate functions.
+@11
+V: A single wide table with repeated customer details split step by step into normalised tables.
+V: Update anomaly shown: a customer's address changed in one row but not another.
+V: First, second and third normal form rules on cards with a one-line example each.
+Q: What problem does normalisation solve?
+A: Duplicated data, which causes update, insert and delete anomalies and inconsistent records.
+Q: What does first normal form require?
+A: Each column holds a single, atomic value and there are no repeating groups.
+Q: When might a team deliberately denormalise?
+A: For read-heavy reporting where a measured performance gain justifies duplicated data and the extra work of keeping it consistent.
+@12
+V: PostgreSQL architecture overview: server, databases, schemas, tables, roles.
+V: Terminal capture of psql meta-commands such as \l, \dt and \d customers.
+V: PostgreSQL running in a Docker container with a connection from a GUI client.
+Q: What does \d tablename show in psql?
+A: The table's columns, types, defaults, indexes and constraints.
+Q: What is a schema in PostgreSQL?
+A: A namespace inside a database that groups tables and other objects. The default is public.
+Q: Why is running PostgreSQL in Docker useful for development?
+A: Every developer gets the same version and configuration, and it can be created and reset quickly without installing PostgreSQL on the machine.
+@13
+V: Roles diagram: superuser, migration role, application role with limited privileges.
+V: GRANT and REVOKE commands with the resulting permissions table.
+V: Monitoring views such as pg_stat_activity showing active connections.
+Q: Why should an application not connect as a superuser?
+A: A bug or injection flaw would then have full control of the database. A limited role restricts the damage.
+Q: What does GRANT SELECT ON customers TO reporting do?
+A: It allows the reporting role to read the customers table and nothing else on it.
+Q: What can pg_stat_activity tell you?
+A: Which connections are open, what queries they are running, their state and how long they have been running.
+@14
+V: Connection flow from Node.js through a pool to PostgreSQL.
+V: Parameterised query with $1 placeholders compared with a string-concatenated query.
+V: DATABASE_URL loaded from the environment, never hard-coded.
+Q: Why use a connection pool?
+A: Opening connections is slow. A pool reuses a limited set of open connections and controls how many the application uses.
+Q: Why must values be passed as query parameters rather than concatenated into SQL?
+A: Concatenation allows SQL injection. Parameters keep data separate from the query text.
+Q: Where should the database connection string be stored?
+A: In an environment variable or secrets manager, never in source code or version control.
+@15
+V: A Drizzle schema in TypeScript beside the SQL table it generates.
+V: Migration lifecycle: change schema, generate migration, review SQL, apply, commit.
+V: Typed query results with autocomplete in the editor.
+Q: What is a database migration?
+A: A versioned script that changes the database schema in a controlled, repeatable way.
+Q: Why review generated migration SQL before applying it?
+A: Generated changes can drop or rewrite columns and lose data. Reviewing catches destructive changes.
+Q: Why should migrations be committed to version control?
+A: So every environment applies the same schema changes in the same order, and the history is auditable.
+@16
+V: Money transfer between two accounts with a crash in the middle, without and with a transaction.
+V: ACID properties on four cards with a one-line example each.
+V: Two sessions updating the same stock record, showing locking and the final correct value.
+Q: What does atomicity guarantee?
+A: All statements in a transaction succeed together or none take effect.
+Q: When should you use a transaction?
+A: When several changes must succeed or fail together, such as creating an invoice with its line items and reducing stock.
+Q: What does ROLLBACK do?
+A: It undoes every change made in the current transaction.
+@17
+V: EXPLAIN ANALYZE output showing a sequential scan, then an index scan after an index is added, with times compared.
+V: B-tree index drawn as a sorted tree guiding the lookup.
+V: Cost card listing the write overhead and storage of each extra index.
+Q: What does an index improve, and what does it cost?
+A: It speeds up lookups, joins and sorts on the indexed columns. It costs storage and slows inserts, updates and deletes.
+Q: What does EXPLAIN ANALYZE show?
+A: The plan the database chose for a query, with actual row counts and execution time for each step.
+Q: Which columns are good candidates for an index?
+A: Columns used often in WHERE filters, joins and ORDER BY on large tables, such as foreign keys and business_id.
+@18
+V: Layered database security diagram: network access, roles, least privilege, encryption, backups.
+V: pg_dump and restore run into a fresh database, with row counts compared.
+V: Backup schedule calendar with retention and an off-site copy.
+Q: What is the principle of least privilege?
+A: Each user or service receives only the permissions it needs to do its job.
+Q: What is the difference between a logical backup and a physical backup?
+A: A logical backup, such as pg_dump, exports schema and data as SQL or an archive. A physical backup copies the database files, which supports point-in-time recovery.
+Q: Why is a backup not trusted until it has been restored?
+A: A backup can be incomplete, corrupt or impossible to restore. Only a successful test restore proves it works.
+@19
+V: Troubleshooting flowchart for slow queries, connection errors and lock waits.
+V: Lock wait shown with two sessions and pg_locks output.
+V: Architecture review of the business platform schema, with weak points circled and fixed.
+Q: What should you check first when the application reports too many connections?
+A: Pool size settings, connections that are never released and the database's max_connections, using pg_stat_activity.
+Q: What causes a deadlock?
+A: Two transactions each holding a lock the other needs, so neither can continue. The database aborts one of them.
+Q: How do you approach a query that has suddenly become slow?
+A: Reproduce it, run EXPLAIN ANALYZE, check for missing indexes, changed data volume, outdated statistics or locks, then change one thing at a time and measure.
+@20
+V: Entity relationship diagram of the full business database drawn table by table.
+V: Migration run creating the schema in a fresh database, followed by seed data.
+V: Report queries run live, with results matching the expected totals.

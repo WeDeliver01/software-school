@@ -1,0 +1,168 @@
+@01
+A: Building before the problem is understood produces software that solves the wrong problem, and rework after implementation is far more expensive than clarifying requirements first.
+A: Software keeps changing after release: bugs are fixed, dependencies and security patches are updated and features evolve. Most of a system's cost is usually spent after its first release.
+A: No. Teams adapt the lifecycle to their context, such as Scrum, Kanban or a regulated, document-heavy process, but the core activities of planning, building, testing, releasing and maintaining remain.
+@02
+V: Two boards side by side: a Scrum sprint board with a fixed sprint goal and a Kanban board with work-in-progress limits.
+V: Sprint calendar showing planning, daily stand-ups, review and retrospective.
+V: A card moving across the Kanban columns while cycle time is measured.
+A: A sprint-based workflow plans a fixed set of work for a fixed time box, usually one to two weeks, and reviews it at the end. A continuous-flow workflow such as Kanban pulls work one item at a time as capacity allows, limiting work in progress, with no fixed iteration.
+Q: What is the purpose of a retrospective?
+A: For the team to review how it worked and agree specific improvements for the next iteration.
+Q: Why do Kanban boards limit work in progress?
+A: Fewer items in progress means each finishes faster, bottlenecks become visible and context switching is reduced.
+@03
+V: A vague request, "make it fast", transformed on screen into a measurable requirement with a number, a condition and a test environment.
+V: Two columns sorting sample requirements into functional and non-functional.
+V: Stakeholder interview notes highlighted and converted into requirement statements.
+A: It can be tested and verified. Everyone agrees on what done means, and the team can prove whether the system meets it.
+Q: Give an example of a non-functional requirement.
+A: For example: the invoice list page loads within two seconds for 1,000 invoices on the reference environment, or customer data is visible only to members of the same business.
+Q: Why involve stakeholders when writing requirements?
+A: They hold the knowledge of the business problem. Involving them early avoids building on wrong assumptions.
+@04
+V: User story card in the "As a, I want, so that" format, flipped to show acceptance criteria on the back.
+V: Given, When, Then scenario turned directly into an automated test outline.
+V: INVEST checklist ticking against a sample story.
+A: A user story describes who needs something and why. Acceptance criteria define the specific, testable conditions the story must meet to be accepted as done.
+Q: What does the Given, When, Then format describe?
+A: The starting context, the action taken and the expected outcome of one scenario.
+Q: Why should large stories be split?
+A: Small stories are easier to estimate, build, test and deliver within one iteration, and give feedback sooner.
+@05
+V: Layered architecture diagram for the business platform: interface, API, services, data access, database.
+V: A request traced through each layer with the responsibility of each labelled.
+V: A tangled single-file design compared with the separated layers.
+A: HTTP handling and data access change for different reasons. Separating them keeps each part simpler, lets business logic be tested without a database or server and means a storage change does not ripple through request handling.
+Q: What is a monolith, and is it always a bad choice?
+A: A single deployable application containing all features. It is not bad by default. A well-structured modular monolith is often the right choice for a small team.
+Q: What does separation of concerns mean?
+A: Each part of the system has one clear responsibility and does not mix in unrelated work.
+@06
+V: C4 diagrams zooming from system context to containers to components for the business platform.
+V: An architecture decision record document opened, with each section highlighted.
+V: Decision log timeline showing a later decision superseding an earlier one.
+A: The context, the decision taken, the options considered, the reasons for the choice and the consequences, together with its date and status.
+Q: Why keep architecture decisions in the repository?
+A: They are versioned with the code, easy to find and reviewed through the same process as code changes.
+Q: What is the purpose of a system context diagram?
+A: To show the system as one box with its users and the external systems it interacts with, without internal details.
+@07
+V: A long if and else chain for payment methods refactored into Strategy classes sharing one interface.
+V: Class diagram of the pattern with the context and interchangeable strategies.
+V: A new payment method added by writing one class, without touching existing code.
+A: It lets an algorithm be chosen at runtime from interchangeable implementations behind a common interface, which removes long conditional chains and makes new behaviour easy to add.
+Q: When can a design pattern make code worse?
+A: When it is applied without a real need, adding layers and indirection that make simple code harder to understand.
+Q: What does the Repository pattern provide?
+A: An interface for storing and retrieving domain objects that hides the database details from business logic.
+@08
+V: A poorly named function renamed step by step until its purpose is obvious.
+V: Cohesion and coupling drawn as tidy modules with few links beside a knot of cross-dependencies.
+V: Linter and formatter run in the editor, fixing issues automatically.
+A: Cohesion is how closely related the responsibilities inside a module are. High cohesion is good. Coupling is how much a module depends on other modules. Low coupling is good.
+Q: Why should functions be small and do one thing?
+A: They are easier to name, understand, test and reuse.
+Q: Why is code read more often than it is written?
+A: Every change, review and debugging session requires reading existing code, so clarity saves time over the whole life of the code.
+@09
+V: Before and after view of a long function refactored by Extract Function, with tests running green after each step.
+V: Code smells shown as cards: long function, duplicated code, large class, long parameter list.
+V: Commit history showing small refactoring steps.
+A: Tests before refactoring confirm the code works and capture its current behaviour. Tests after prove the refactoring did not change that behaviour.
+Q: What is the difference between refactoring and rewriting?
+A: Refactoring changes structure in small, safe steps without changing behaviour. Rewriting replaces the code, which carries much higher risk.
+Q: What is a code smell?
+A: A surface sign, such as duplication or a very long function, that suggests a deeper design problem worth investigating.
+@10
+V: Test pyramid with unit, integration and end-to-end layers, showing speed and cost.
+V: The same bug caught at each level with the time to feedback shown.
+V: Test report summarising pass and fail counts per type.
+A: Each type catches different problems at different cost. Unit tests are fast and precise, integration tests check that parts work together, and end-to-end tests confirm real user journeys.
+Q: Why does the test pyramid recommend many unit tests and few end-to-end tests?
+A: Unit tests are fast and stable. End-to-end tests are slow and brittle, so they are used for the most important journeys.
+Q: What is a flaky test?
+A: A test that sometimes passes and sometimes fails without any code change, often because of timing, shared state or external dependencies.
+@11
+V: A unit test written in Arrange, Act, Assert sections, with each section highlighted.
+V: A function under test with its dependency replaced by a mock.
+V: Coverage report showing tested and untested branches.
+A: It gives every test the same readable shape: set up the data, perform one action and check the result, which makes tests easier to write, read and debug.
+Q: What should a unit test focus on?
+A: One behaviour of a small unit of code, independent of databases, networks and other external systems.
+Q: Does 100% code coverage mean the code has no bugs?
+A: No. Coverage shows which lines ran, not whether the assertions check the right behaviour or whether all important cases are tested.
+@12
+V: An API endpoint test running against a real test database, with data created and cleaned up.
+V: Diagram showing which components are real and which are replaced in integration tests.
+V: A failing integration test revealing a mismatch between a query and the schema.
+A: Unit tests check parts in isolation, often with mocks. An integration test exercises the real connections, so it can reveal wrong queries, configuration errors or mismatched data formats between components.
+Q: Why should each integration test start from a known database state?
+A: So tests are repeatable and do not depend on data left behind by other tests.
+Q: What is a typical subject of an integration test in a web API?
+A: An endpoint together with its validation, services and real database, checking the HTTP response and the stored data.
+@13
+V: Playwright running a login and invoice-creation journey in a visible browser.
+V: Trace viewer showing each step, screenshot and network call of a failed run.
+V: Selector comparison: a fragile CSS path compared with a role-based locator.
+A: An end-to-end test drives the whole running application through the real interface as a user would. An integration test checks a few components working together, usually below the interface.
+Q: Why should end-to-end tests use role or label locators?
+A: They match how users find elements and survive changes to styling and markup.
+Q: Why keep the number of end-to-end tests small?
+A: They are slow, more brittle and expensive to maintain, so they cover only the most important user journeys.
+@14
+V: The red, green, refactor cycle drawn as a loop with a timer.
+V: Screen capture of writing a failing test, the minimum code to pass and then a refactor.
+V: Test list growing as each requirement is added.
+A: A failing test proves the test can detect the missing behaviour. If it passes before the code exists, it is not testing what you think.
+Q: What happens in the refactor step of TDD?
+A: The code is improved without changing behaviour, while all tests stay green.
+Q: Name one benefit of TDD beyond catching bugs.
+A: It shapes testable, simple designs and gives fast feedback while you work.
+@15
+V: Debugging workflow: reproduce, isolate, hypothesise, test, fix, verify, prevent.
+V: Five whys diagram tracing a missing invoice back to a time zone assumption.
+V: Debugger session stepping through code and watching variables.
+A: Hiding the error leaves the defect in place, so it returns or causes worse problems elsewhere. Fixing the root cause removes it and can be protected with a regression test.
+Q: Why write a test that reproduces a bug before fixing it?
+A: It confirms you understand the bug, proves the fix works and prevents the bug from returning.
+Q: What is git bisect used for?
+A: Finding the commit that introduced a bug by binary search through the history.
+@16
+V: Branch diagram: feature branch created from main, pull request opened, reviewed and merged.
+V: Pull request page with inline review comments and requested changes.
+V: Merge conflict shown in the editor and resolved.
+A: Review catches bugs, security issues and unclear code before they reach the shared branch, spreads knowledge across the team and keeps standards consistent.
+Q: What makes a pull request easy to review?
+A: A small, focused change with a clear description, the reason for it, testing notes and passing checks.
+Q: How should review feedback be written?
+A: Specific, respectful and focused on the code, explaining the reason and suggesting an alternative where possible.
+@17
+V: OWASP Top 10 cards with the business platform's matching risks circled.
+V: Secret accidentally committed, detected by a scanner, then rotated.
+V: An API request with a changed ID rejected by a server-side permission check.
+A: Authentication verifies who a user is. Authorisation decides what that authenticated user is allowed to do.
+A: Users control the browser and can modify or bypass any frontend code, sending requests directly to the API.
+A: Git history is permanent and widely copied. A committed secret must be treated as exposed and rotated, even after it is deleted.
+@18
+V: Profiler flame chart identifying a slow function.
+V: Load test graph showing response time rising with concurrent users.
+V: Timeout, retry and circuit breaker drawn on a request between two services.
+A: Without measurement, effort goes to code that is not the bottleneck. Measuring identifies the real slow point and proves whether a change helped.
+Q: What is an N+1 query problem?
+A: Fetching a list with one query, then running one more query per item, which causes many round trips. It is fixed with a join or a batched query.
+Q: Why add timeouts to calls between services?
+A: A slow dependency could otherwise hold resources indefinitely and spread failure through the system.
+@19
+V: README sections built up on screen: purpose, setup, configuration, scripts, testing, deployment.
+V: A new developer following the README from clone to a running application, with timing shown.
+V: Generated API reference beside hand-written guides.
+A: What the project does, prerequisites, setup and run instructions, configuration and environment variables, how to run tests, the project structure and how to contribute or deploy.
+Q: Why should documentation be stored with the code?
+A: It is versioned and reviewed with the code, so it stays accurate as the code changes.
+Q: Who is the main audience for a runbook?
+A: The people operating the system, often under pressure during an incident, who need clear step-by-step procedures.
+@20
+V: Opening tour of the supplied messy codebase, with problems flagged as they are found.
+V: Progress board tracking audit findings, tests added, refactors and fixes.
+V: Before and after metrics: failing tests, lint errors, security findings, documentation coverage.

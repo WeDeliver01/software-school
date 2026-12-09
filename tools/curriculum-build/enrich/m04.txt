@@ -1,0 +1,191 @@
+@01
+Q: What problems does a component-based frontend framework solve compared with manual DOM manipulation?
+A: It keeps the interface in sync with data automatically, breaks the interface into reusable, testable components and makes large applications easier to organise.
+Q: What is the difference between a library such as React and a framework such as Next.js?
+A: React handles building user interfaces from components. Next.js builds on React and adds routing, server rendering, data fetching and build tooling.
+Q: Why do modern frontend projects use a build step?
+A: To compile JSX and TypeScript, bundle modules, optimise assets and produce efficient files for production.
+@02
+V: A web page decomposed into a tree of labelled components: App, Header, ProductList, ProductCard, Footer.
+V: Diagram of state changing and React re-rendering only the affected component.
+V: Terminal capture creating a new React project with Vite and running the development server.
+Q: What is a React component?
+A: A function that returns a description of part of the user interface, written in JSX, which can be reused and composed with other components.
+Q: Why must component names start with a capital letter?
+A: React treats lowercase tags as built-in HTML elements and capitalised tags as components.
+Q: What does React do when a component's data changes?
+A: It re-renders the component, compares the result with the previous output and updates only the parts of the DOM that changed.
+@03
+V: JSX on the left compiling to React.createElement calls on the right.
+V: Callouts showing curly braces embedding expressions, className and self-closing tags.
+V: A large component split live into three smaller components.
+Q: Why does JSX use className instead of class?
+A: class is a reserved word in JavaScript, and JSX compiles to JavaScript.
+Q: What can be placed inside curly braces in JSX?
+A: Any JavaScript expression, such as a variable, a calculation or a function call. Statements such as if and for cannot be used directly.
+Q: Why must a component return a single root element?
+A: A function returns one value. Several siblings must be wrapped in one element or a fragment (<>...</>).
+@04
+V: Data flowing down a component tree as labelled props, from a parent ProductList into each ProductCard.
+V: A Card component wrapping different content through children.
+V: A callback prop shown travelling down and an event travelling back up to the parent.
+Q: Can a child component change the props it receives?
+A: No. Props are read-only. A child asks the parent to change data by calling a function passed as a prop.
+Q: What is the children prop used for?
+A: To pass nested content into a component, so layout components such as Card or Modal can wrap any content.
+Q: What is prop drilling, and why can it become a problem?
+A: Passing props through several layers of components that do not use them. It makes components tightly coupled and harder to change.
+@05
+V: A counter component with its state value shown in a box that updates on each click, triggering a re-render flash.
+V: Incorrect direct mutation of state shown failing to update the screen, then fixed with the setter.
+V: Updater function example adding three times in one click, comparing stale and correct results.
+Q: Why must state be updated with the setter function instead of being changed directly?
+A: React only re-renders when the setter is called. Changing the value directly does not notify React, so the screen does not update.
+Q: When should you pass a function to a state setter, as in setCount(c => c + 1)?
+A: When the new value depends on the previous value, so the update uses the latest state even when several updates are batched.
+Q: How should an array in state be updated to add an item?
+A: By creating a new array, for example setItems([...items, newItem]), rather than calling push on the existing array.
+@06
+V: Component lifecycle timeline showing mount, update and unmount, with useEffect running after render.
+V: Dependency array variations shown side by side: no array, empty array, array with values.
+V: A data fetch inside useEffect with a cleanup function cancelling a stale request.
+Q: When does a useEffect with an empty dependency array run?
+A: Once, after the component first renders.
+Q: What is the purpose of an effect's cleanup function?
+A: To undo what the effect set up, such as removing listeners, clearing timers or cancelling requests, before the effect runs again or the component unmounts.
+Q: What are the rules of hooks?
+A: Call hooks only at the top level of a component or custom hook, never inside conditions or loops, and only from React functions.
+@07
+V: An array of orders rendered into a list with map, each item tagged with its key.
+V: Reorder animation showing why index keys cause the wrong item to keep its state.
+V: Loading, empty and populated states of the same list shown with conditional rendering.
+Q: Why does React need a key on list items?
+A: Keys identify each item between renders, so React can update, reorder and keep state for the correct item.
+Q: Why is an array index usually a poor key?
+A: If items are added, removed or reordered, the index changes, so React may attach state to the wrong item.
+Q: What is a risk of writing {count && <Badge />} when count can be 0?
+A: When count is 0, React renders the 0 itself. Use {count > 0 && <Badge />} instead.
+@08
+V: A controlled input with its value flowing from state and each keystroke updating state.
+V: Form submit flow: validate, show field errors, disable the button while submitting, show a success message.
+V: Comparison of controlled and uncontrolled inputs.
+Q: What is a controlled input?
+A: An input whose value comes from React state and is updated through an onChange handler, so React is the single source of truth.
+Q: Why disable a submit button while a request is in progress?
+A: To prevent duplicate submissions and show the user that the action is being processed.
+Q: Where should form validation happen in a React application with an API?
+A: In the browser for immediate feedback, and again on the server, which is the authority.
+@09
+V: Folder structure diagram grouping components by feature with shared ui components.
+V: Repeated fetch logic in two components extracted into a useFetch custom hook.
+V: Container and presentational components drawn as two layers.
+Q: What is a custom hook?
+A: A function whose name starts with use that calls other hooks to package reusable stateful logic.
+Q: Do two components that use the same custom hook share state?
+A: No. Each call to the hook has its own independent state.
+Q: Why separate data-fetching logic from presentational components?
+A: Presentational components become simpler, reusable and easy to test with sample data, while the data logic can change in one place.
+@10
+V: A props interface shown beside a component, with an editor error appearing when a required prop is missing.
+V: Typed useState for a list of products, with autocomplete suggesting the correct fields.
+V: Event handler typed with React.ChangeEvent<HTMLInputElement>.
+Q: How do you type a component's props in TypeScript?
+A: Define a type or interface for the props and annotate the function parameter, for example function Card({ title }: CardProps).
+Q: What is the difference between an optional and a required prop?
+A: An optional prop is marked with ? and may be undefined. A required prop must always be passed or TypeScript reports an error.
+Q: Why avoid the any type?
+A: It switches off type checking for that value, so errors TypeScript would normally catch can reach production.
+@11
+V: Union type for an order status drawn as a set of allowed values, with an invalid value rejected.
+V: A discriminated union for request state (loading, success, error) narrowing in a switch.
+V: Generic List component reused for products and customers with type safety.
+Q: What is a discriminated union?
+A: A union of object types that share a literal field, such as status, which TypeScript uses to narrow to the correct type.
+Q: What do generics allow you to do?
+A: Write functions, components or types that work with many types while keeping type safety, for example List<T>.
+Q: What do the Partial<T> and Pick<T, K> utility types produce?
+A: Partial<T> makes every property of T optional. Pick<T, K> creates a type with only the chosen keys of T.
+@12
+V: Comparison of client-side rendering and server rendering timelines showing when content becomes visible.
+V: Terminal capture creating a Next.js project and opening the generated folder structure.
+V: A page source view showing server-rendered HTML present before JavaScript loads.
+Q: What does Next.js add on top of React?
+A: File-based routing, server rendering and static generation, server components, data fetching patterns, API routes and an optimised build pipeline.
+Q: What is one benefit of server rendering?
+A: Content is sent as HTML, so it appears faster and is readable by search engines before JavaScript runs.
+Q: Which folder holds routes in a project using the App Router?
+A: The app directory.
+@13
+V: The app folder tree mapped to URLs, with each page.tsx lighting up its route.
+V: A shared layout persisting while navigation swaps the page inside it.
+V: Dynamic segment [id] resolving to a real order number in the address bar.
+Q: What file makes a folder in the app directory into a route?
+A: page.tsx (or page.js).
+Q: What is the purpose of layout.tsx?
+A: It wraps the pages below it with shared interface, such as navigation, and persists across navigation between those pages.
+Q: How do you create a route such as /orders/123?
+A: Create app/orders/[id]/page.tsx and read the id from the route parameters.
+@14
+V: Two-column diagram of server components and client components, listing what each can do.
+V: The use client boundary drawn as a line in the component tree.
+V: Bundle size comparison when an interactive widget is moved into a small client component.
+Q: When must a component be a client component?
+A: When it uses state, effects, event handlers or browser-only APIs.
+Q: Why are server components the default in the App Router?
+A: They run on the server, can access data directly and send no component JavaScript to the browser, which reduces bundle size.
+Q: Can a server component import a client component?
+A: Yes. A client component cannot import a server component directly, but it can receive one as children.
+@15
+V: Data flow diagram from database or API through a server component to rendered HTML.
+V: Mutation flow: form submit, server action or API call, revalidation, updated list.
+V: Network tab showing cached and uncached requests.
+Q: Where should secret API keys be used in a Next.js application?
+A: Only in server-side code, such as server components, route handlers or server actions, never in client components.
+Q: Why does data need revalidating after a mutation?
+A: Cached data would otherwise remain stale, so the interface would not show the change the user just made.
+Q: What three states should an interface handle for every request?
+A: Loading, success and error.
+@16
+V: Login flow diagram from form to API, session cookie and redirect to the dashboard.
+V: Two dashboard views for an owner and a staff member, with permitted actions highlighted.
+V: A hidden button in the interface beside a direct API request still being rejected by the server.
+Q: Is hiding a button enough to stop an unauthorised user from performing an action?
+A: No. Hiding it only improves the interface. The server must check permissions on every request.
+Q: Why are httpOnly cookies often used for session tokens?
+A: JavaScript cannot read them, which reduces the risk of tokens being stolen through cross-site scripting.
+Q: What should happen when an unauthenticated user visits a protected page?
+A: They should be redirected to the login page, ideally with a return path so they come back after signing in.
+@17
+V: A dashboard assembled tile by tile: summary cards, a sales chart, a recent orders table.
+V: Table with sorting, filtering and pagination controls driven by URL search parameters.
+V: Skeleton loading placeholders replaced by data.
+Q: Why store table filters and page numbers in the URL?
+A: Users can bookmark, share and refresh the view without losing it, and the back button works as expected.
+Q: Why paginate large tables instead of loading every row?
+A: It reduces load time, memory and server work, and keeps the interface usable.
+Q: What should a dashboard show when there is no data yet?
+A: A clear empty state explaining that no data exists and, where possible, an action to add the first record.
+@18
+V: Test runner output for component tests using React Testing Library.
+V: Keyboard-only navigation through a form with focus outlines visible.
+V: Accessibility audit report showing a contrast issue fixed and rechecked.
+Q: Why does React Testing Library encourage finding elements by role or label?
+A: It tests the component the way users and assistive technology find elements, which makes tests more meaningful and less tied to implementation details.
+Q: Name two checks for keyboard accessibility.
+A: Every interactive element can be reached with Tab in a logical order, and focus is clearly visible. Controls can be activated with Enter or Space.
+Q: Why is colour alone not enough to show an error?
+A: Some users cannot distinguish colours. Errors also need text, and often an icon.
+@19
+V: Lighthouse report before and after optimisation, with scores and key metrics highlighted.
+V: Image optimisation demonstration comparing an unoptimised image with next/image.
+V: Production build output listing route sizes.
+Q: Why should performance be measured in a production build rather than the development server?
+A: The development server adds debugging tools and skips optimisations, so its performance does not reflect what users experience.
+Q: Name two ways to reduce the JavaScript sent to the browser.
+A: Keep components on the server where possible, and load heavy client components lazily with dynamic import.
+Q: What is a production readiness checklist used for?
+A: To confirm that a build passes tests, has no console errors, handles errors and loading states, uses correct environment variables and meets performance and accessibility targets before release.
+@20
+V: Opening montage of the finished dashboard: login, overview cards, customers, products, invoices.
+V: Architecture diagram of the project structure, routes and data flow.
+V: Checklist overlay of the required sections ticking off during the walkthrough.
