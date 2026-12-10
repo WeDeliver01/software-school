@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Golden Crust Bakery</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Golden Crust Bakery</a>
+    <!-- TODO: navigation with links to all four pages, on every page -->
+    <button id="theme-toggle" type="button">Dark mode</button>
+  </header>
+  <main>
+    <h1>Our products</h1>
+    <!-- Keep these ids and data-testid attributes: the tests use them. -->
+    <form class="product-tools" role="search" onsubmit="return false">
+      <label for="search">Search products</label>
+      <input id="search" type="search" autocomplete="off">
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">All categories</option>
+      </select>
+    </form>
+    <div id="product-status" role="status"></div>
+    <ul id="product-list" class="product-grid"></ul>
+  </main>
+  <footer class="site-footer">
+    <p>Golden Crust Bakery, 12 Long Street, Cape Town</p>
+  </footer>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+:root {
+  --colour-text: #2b2118;
+  --colour-background: #fbf8f3;
+  --colour-accent: #a5541c;
+  --colour-error: #b00020;
+  --space: 1rem;
+  --radius: 6px;
+}
+[data-theme="dark"] {
+  --colour-text: #f3ede4;
+  --colour-background: #1d1915;
+}

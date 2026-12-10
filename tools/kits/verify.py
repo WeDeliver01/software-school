@@ -46,7 +46,7 @@ def verify(kit: Path) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / kit.name
         shutil.copytree(kit, work, ignore=shutil.ignore_patterns(
-            "node_modules", ".venv", "__pycache__", ".pytest_cache", "data"))
+            "node_modules", ".venv", "__pycache__", ".pytest_cache", "test-results"))
         for step in cfg.get("setup", []):
             code, out = run(step, work)
             if code:

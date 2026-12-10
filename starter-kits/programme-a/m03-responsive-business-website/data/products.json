@@ -1,0 +1,14 @@
+[
+  {"id": "b-01", "name": "Sourdough loaf", "category": "Bread", "price": 65.00, "description": "Slow fermented over 24 hours with a crisp crust.", "image": "images/placeholder.svg"},
+  {"id": "b-02", "name": "Seeded rye", "category": "Bread", "price": 58.00, "description": "Dense rye with sunflower and flax seeds.", "image": "images/placeholder.svg"},
+  {"id": "b-03", "name": "Ciabatta", "category": "Bread", "price": 42.00, "description": "Open crumb, olive oil, baked every morning.", "image": "images/placeholder.svg"},
+  {"id": "b-04", "name": "Butter croissant", "category": "Pastries", "price": 28.00, "description": "Laminated by hand with cultured butter.", "image": "images/placeholder.svg"},
+  {"id": "b-05", "name": "Pain au chocolat", "category": "Pastries", "price": 32.00, "description": "Two bars of dark chocolate in buttery pastry.", "image": "images/placeholder.svg"},
+  {"id": "b-06", "name": "Koeksister", "category": "Pastries", "price": 15.00, "description": "Plaited, fried and dipped in cold syrup.", "image": "images/placeholder.svg"},
+  {"id": "b-07", "name": "Carrot cake", "category": "Cakes", "price": 320.00, "description": "Whole cake with cream cheese icing, serves 12.", "image": "images/placeholder.svg"},
+  {"id": "b-08", "name": "Chocolate cake", "category": "Cakes", "price": 360.00, "description": "Three layers with ganache, serves 12.", "image": "images/placeholder.svg"},
+  {"id": "b-09", "name": "Milk tart", "category": "Cakes", "price": 180.00, "description": "Classic cinnamon-topped milk tart, serves 8.", "image": "images/placeholder.svg"},
+  {"id": "b-10", "name": "Oat and raisin cookies", "category": "Biscuits", "price": 55.00, "description": "Pack of six chewy cookies.", "image": "images/placeholder.svg"},
+  {"id": "b-11", "name": "Rusks", "category": "Biscuits", "price": 75.00, "description": "Buttermilk rusks for dunking, 500g.", "image": "images/placeholder.svg"},
+  {"id": "b-12", "name": "Ginger biscuits", "category": "Biscuits", "price": 48.00, "description": "Crisp and spicy, pack of twelve.", "image": "images/placeholder.svg"}
+]

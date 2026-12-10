@@ -1,0 +1,4 @@
+body { color: var(--colour-text); background: var(--colour-background); font-family: system-ui, sans-serif; line-height: 1.5; }
+main { padding: var(--space); max-width: 72rem; margin: 0 auto; }
+.site-header, .site-footer { padding: var(--space); }
+/* TODO: responsive layout for desktop, tablet and mobile */

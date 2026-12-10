@@ -1,0 +1,11 @@
+{
+  "name": "responsive-business-website",
+  "private": true,
+  "scripts": {
+    "start": "node tests/server.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
