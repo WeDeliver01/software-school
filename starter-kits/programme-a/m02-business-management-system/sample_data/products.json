@@ -1,0 +1,122 @@
+[
+  {
+    "product_id": "SKU-701",
+    "name": "Cordless drill 18V",
+    "price": 1299.0,
+    "stock": 15
+  },
+  {
+    "product_id": "SKU-712",
+    "name": "Angle grinder 115mm",
+    "price": 699.0,
+    "stock": 15
+  },
+  {
+    "product_id": "SKU-723",
+    "name": "Claw hammer 450g",
+    "price": 189.0,
+    "stock": 30
+  },
+  {
+    "product_id": "SKU-734",
+    "name": "Screwdriver set 12 piece",
+    "price": 249.0,
+    "stock": 24
+  },
+  {
+    "product_id": "SKU-745",
+    "name": "Wood screws 4x40mm box of 200",
+    "price": 89.0,
+    "stock": 90
+  },
+  {
+    "product_id": "SKU-756",
+    "name": "Wall plugs 8mm pack of 100",
+    "price": 49.0,
+    "stock": 90
+  },
+  {
+    "product_id": "SKU-767",
+    "name": "PVA paint white 20L",
+    "price": 899.0,
+    "stock": 18
+  },
+  {
+    "product_id": "SKU-778",
+    "name": "Enamel paint black 5L",
+    "price": 429.0,
+    "stock": 18
+  },
+  {
+    "product_id": "SKU-789",
+    "name": "Paint roller 230mm",
+    "price": 99.0,
+    "stock": 45
+  },
+  {
+    "product_id": "SKU-800",
+    "name": "Pine plank 22x152x2400mm",
+    "price": 159.0,
+    "stock": 120
+  },
+  {
+    "product_id": "SKU-811",
+    "name": "Shutterply 18mm sheet",
+    "price": 549.0,
+    "stock": 30
+  },
+  {
+    "product_id": "SKU-822",
+    "name": "Extension cord 10m",
+    "price": 199.0,
+    "stock": 30
+  },
+  {
+    "product_id": "SKU-833",
+    "name": "LED bulb 9W pack of 4",
+    "price": 129.0,
+    "stock": 60
+  },
+  {
+    "product_id": "SKU-844",
+    "name": "Garden hose 20m",
+    "price": 329.0,
+    "stock": 24
+  },
+  {
+    "product_id": "SKU-855",
+    "name": "Wheelbarrow 65L",
+    "price": 799.0,
+    "stock": 12
+  },
+  {
+    "product_id": "SKU-866",
+    "name": "Safety goggles",
+    "price": 69.0,
+    "stock": 45
+  },
+  {
+    "product_id": "SKU-877",
+    "name": "Work gloves pair",
+    "price": 59.0,
+    "stock": 60
+  },
+  {
+    "product_id": "SKU-888",
+    "name": "Silicone sealant clear 300ml",
+    "price": 79.0,
+    "stock": 60
+  },
+  {
+    "product_id": "SKU-899",
+    "name": "Cement 50kg",
+    "price": 119.0,
+    "stock": 150
+  },
+  {
+    "product_id": "SKU-910",
+    "name": "Builders sand 40kg bag",
+    "price": 69.0,
+    "stock": 120
+  }
+]

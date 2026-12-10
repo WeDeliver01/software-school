@@ -1,0 +1,32 @@
+[
+  {
+    "customer_id": "C-101",
+    "name": "Thandi Dlamini",
+    "email": "thandi.dlamini@example.test"
+  },
+  {
+    "customer_id": "C-102",
+    "name": "Sipho Nkosi",
+    "email": "sipho.nkosi@example.test"
+  },
+  {
+    "customer_id": "C-103",
+    "name": "Ayesha Pillay",
+    "email": "ayesha.pillay@example.test"
+  },
+  {
+    "customer_id": "C-104",
+    "name": "Botha Builders",
+    "email": "accounts@botha-builders.example.test"
+  },
+  {
+    "customer_id": "C-105",
+    "name": "Pieter Botha",
+    "email": "pieter.botha@example.test"
+  },
+  {
+    "customer_id": "C-106",
+    "name": "Zulu Renovations",
+    "email": "info@zulu-renovations.example.test"
+  }
+]
