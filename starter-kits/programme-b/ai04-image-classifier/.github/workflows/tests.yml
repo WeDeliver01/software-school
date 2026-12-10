@@ -1,0 +1,19 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make setup
+      - run: make test
+      - name: End-to-end on synthetic images
+        run: |
+          make data-synthetic
+          make train CONFIG=configs/synthetic.yaml
+          make export RUN=models/synthetic
+          make evaluate RUN=models/synthetic SPLIT=test
+          make bench RUN=models/synthetic

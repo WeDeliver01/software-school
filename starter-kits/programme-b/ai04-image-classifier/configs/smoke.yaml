@@ -1,0 +1,14 @@
+# Training smoke test: one epoch on a 60-image subset, CPU only.
+run_name: smoke
+data_dir: data/images
+output_dir: models
+arch: small_cnn
+pretrained: false
+freeze_backbone: false
+image_size: 64
+batch_size: 16
+epochs: 1
+lr: 0.003
+patience: 1
+subset: 60
+seed: 0

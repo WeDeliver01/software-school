@@ -1,0 +1,20 @@
+# For the procedural stand-in images (scripts/download_data.py --synthetic).
+# A small CNN trained from scratch at 64 pixels: fast on CPU, no downloads.
+run_name: synthetic
+data_dir: data/images
+output_dir: models
+arch: small_cnn
+pretrained: false
+freeze_backbone: false
+image_size: 64
+batch_size: 32
+epochs: 12
+lr: 0.003
+weight_decay: 0.0001
+patience: 4
+seed: 42
+augment:
+  horizontal_flip: true
+  random_resized_crop_scale: [0.75, 1.0]
+  color_jitter: 0.15
+  rotation_degrees: 15

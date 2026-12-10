@@ -1,0 +1,8 @@
+{
+  "name": "marketplace-products-v1",
+  "description": "Product photos in six categories, licensed for teaching use. The course team issues the download URL and checksum with the project brief.",
+  "url": null,
+  "sha256": null,
+  "layout": "zip archive with one folder per category, or with train/val/test folders each holding one folder per category",
+  "split": {"train": 0.7, "val": 0.15, "test": 0.15, "seed": 42}
+}

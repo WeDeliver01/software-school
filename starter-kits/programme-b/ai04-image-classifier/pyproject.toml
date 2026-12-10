@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-image-classifier"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Install CPU builds of torch and torchvision first (see the README), then: pip install -e ".[dev]"
+dependencies = [
+  "torch>=2.6",
+  "torchvision>=0.21",
+  "onnx>=1.17",
+  "onnxscript>=0.2",
+  "onnxruntime>=1.20",
+  "numpy>=2.0",
+  "pillow>=11",
+  "pyyaml>=6",
+  "matplotlib>=3.9",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,24 @@
+{
+  "model_version": "placeholder-untrained",
+  "arch": "placeholder",
+  "image_size": 64,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "categories": [
+    "books",
+    "clothing",
+    "electronics",
+    "furniture",
+    "kitchenware",
+    "toys"
+  ],
+  "review_threshold": 0.5
+}
