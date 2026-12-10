@@ -1647,7 +1647,7 @@ Use a capable model for judging, often more capable than the one being judged, a
 
 Now the step that many teams skip. A judge is a model, and it must be validated. You cannot simply trust its scores.
 
-Label fifty to a hundred answers by hand, carefully, using the same criteria. Then run the judge on the same answers and compare. Report agreement: the share of answers where the judge and the human agree. You learned about better agreement measures, such as Cohen's kappa, in AI 02's statistics lessons, and you will use them in AI 09.
+Label fifty to a hundred answers by hand, carefully, using the same criteria. Then run the judge on the same answers and compare. Report agreement: the share of answers where the judge and the human agree. Raw agreement can flatter a judge when one label is common, so in AI 09 you will learn a better measure, Cohen's kappa.
 
 Look at the disagreements. Often they reveal problems in the rubric: a criterion the judge interprets differently, or an edge case the rubric does not cover. Improve the rubric until agreement is acceptable, then check again on a fresh set of labelled answers, so you are not just tuning to the first set.
 
