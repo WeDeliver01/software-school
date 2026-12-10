@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bizseed"
+version = "1.0.0"
+description = "Synthetic data for three fictional South African small businesses, for teaching."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+bizseed = "bizseed.cli:main"
+
+[tool.setuptools]
+packages = ["bizseed"]
+
+[tool.setuptools.package-data]
+bizseed = ["schema.sql", "scenarios/*.json"]

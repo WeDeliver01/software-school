@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Private assessment material (hidden tests, evaluation sets, exam banks). Never commit.
+assessments-private/

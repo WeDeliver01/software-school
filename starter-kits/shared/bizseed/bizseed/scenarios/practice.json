@@ -1,0 +1,22 @@
+{
+  "description": "Practice scenarios planted in the public seed data. These are the problems the lessons and demonstrations refer to. Assessments use different, private scenario files.",
+  "scenarios": [
+    {"business": "hardware", "type": "misrouted_delivery", "sku": "SKU-778", "quantity": 18,
+     "date": "2026-02-17", "recorded_branch": "Main", "actual_branch": "Pinetown"},
+    {"business": "hardware", "type": "shrinkage", "sku": "SKU-723", "branch": "Pinetown", "quantity": 6},
+    {"business": "hardware", "type": "missing_supplier", "sku": "SKU-866"},
+    {"business": "hardware", "type": "below_reorder", "skus": ["SKU-712", "SKU-822"], "days": 45},
+    {"business": "hardware", "type": "duplicate_expense", "category": "Fuel"},
+    {"business": "hardware", "type": "outlier_expense", "category": "Repairs", "date": "2026-03-08",
+     "multiplier": 6, "description": "Generator repair, emergency call-out"},
+    {"business": "hardware", "type": "duplicate_customer", "count": 3},
+    {"business": "catering", "type": "below_reorder", "skus": ["CAT-211"], "days": 30},
+    {"business": "catering", "type": "duplicate_expense", "category": "Ingredients"},
+    {"business": "catering", "type": "outlier_expense", "category": "Equipment", "date": "2026-03-14",
+     "multiplier": 5, "description": "Combi oven"},
+    {"business": "clothing", "type": "below_reorder", "skus": ["NT-2001", "NT-2089"], "days": 40},
+    {"business": "clothing", "type": "shrinkage", "sku": "NT-2045", "branch": "Shop", "quantity": 4},
+    {"business": "clothing", "type": "outlier_expense", "category": "Online advertising",
+     "date": "2026-03-21", "multiplier": 4, "description": "Social media campaign"}
+  ]
+}
